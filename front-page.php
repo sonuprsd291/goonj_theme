@@ -19,7 +19,7 @@ foreach ( $instructors as $ins ) {
 <section class="hero">
 	<div class="container hero__grid">
 		<div class="hero__copy">
-			<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Music Academy · Online & Offline', 'goonjtheme' ); ?></p>
+			<p class="eyebrow eyebrow--light"><?php esc_html_e( 'The Guitar Gurukul · Online & Offline', 'goonjtheme' ); ?></p>
 			<h1 class="hero__title"><?php echo wp_kses( __( 'Learn music that <em>resonates</em>.', 'goonjtheme' ), array( 'em' => array() ) ); ?></h1>
 			<p class="hero__lead"><?php esc_html_e( 'Guitar, keys, vocals, production and DJing — taught by certified, working musicians. Join a small group or go 1-on-1, at our studio or from home.', 'goonjtheme' ); ?></p>
 			<div class="hero__actions">

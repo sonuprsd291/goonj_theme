@@ -16,12 +16,12 @@ function goonj_seo_plugin_active() {
 
 function goonj_meta_description() {
 	if ( is_front_page() ) {
-		return __( 'Goonj Music Academy — learn guitar, electric guitar, ukulele, keyboard, piano, vocals, music production, DJing and music theory. Online and offline classes, group or 1-on-1, with experienced mentors. Instruments provided.', 'goonjtheme' );
+		return __( 'Goonj The Guitar Gurukul — learn guitar, electric guitar, ukulele, keyboard, piano, vocals, music production, DJing and music theory. Online and offline classes, group or 1-on-1, with experienced mentors. Instruments provided.', 'goonjtheme' );
 	}
 	if ( is_singular( 'course' ) ) {
 		$c    = goonj_course();
 		$desc = get_the_excerpt() ? get_the_excerpt() : $c['tagline'];
-		return sprintf( '%s at Goonj Music Academy. %s', get_the_title(), $desc );
+		return sprintf( '%s at Goonj The Guitar Gurukul. %s', get_the_title(), $desc );
 	}
 	if ( is_singular() ) {
 		$ex = get_the_excerpt();

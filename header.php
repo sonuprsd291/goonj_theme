@@ -22,7 +22,7 @@
 				<?php echo wp_kses_post( wp_get_attachment_image( get_theme_mod( 'custom_logo' ), 'full', false, array( 'class' => 'brand__logo', 'loading' => 'eager' ) ) ); ?>
 			<?php else : ?>
 				<span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span>
-				<span class="brand__name">Goonj<small><?php esc_html_e( 'Music Academy', 'goonjtheme' ); ?></small></span>
+				<span class="brand__name">Goonj<small><?php esc_html_e( 'The Guitar Gurukul', 'goonjtheme' ); ?></small></span>
 			<?php endif; ?>
 		</a>
 

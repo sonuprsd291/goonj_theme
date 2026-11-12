@@ -12,7 +12,7 @@
 		<div class="site-footer__brand">
 			<a class="brand brand--light" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 				<span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span>
-				<span class="brand__name">Goonj<small><?php esc_html_e( 'Music Academy', 'goonjtheme' ); ?></small></span>
+				<span class="brand__name">Goonj<small><?php esc_html_e( 'The Guitar Gurukul', 'goonjtheme' ); ?></small></span>
 			</a>
 			<p><?php esc_html_e( 'Guitar, keys, vocals, production and DJing — taught by working musicians. Online and at our studio.', 'goonjtheme' ); ?></p>
 			<div class="socials">

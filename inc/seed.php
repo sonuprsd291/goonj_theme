@@ -148,7 +148,7 @@ function goonj_seed() {
 	}
 
 	if ( 'Just another WordPress site' === get_option( 'blogdescription' ) || '' === get_option( 'blogdescription' ) ) {
-		update_option( 'blogdescription', 'Music Academy — Online & Offline Classes' );
+		update_option( 'blogdescription', 'Music Classes — Online & Offline' );
 	}
 
 	update_option( 'goonj_seeded', GOONJ_VERSION );
@@ -169,6 +169,14 @@ function goonj_migrate() {
 			}
 		}
 		update_option( 'goonj_db_version', '1.0.1' );
+	}
+	if ( version_compare( (string) get_option( 'goonj_db_version' ), '1.0.2', '<' ) ) {
+		update_option( 'blogname', 'Goonj The Guitar Gurukul' );
+		$desc = get_option( 'blogdescription' );
+		if ( '' === $desc || 'Just another WordPress site' === $desc || false !== strpos( $desc, 'Music Academy — Online' ) ) {
+			update_option( 'blogdescription', 'Music Classes — Online & Offline' );
+		}
+		update_option( 'goonj_db_version', '1.0.2' );
 	}
 }
 add_action( 'admin_init', 'goonj_migrate', 20 );
