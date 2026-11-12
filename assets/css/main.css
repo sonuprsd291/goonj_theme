@@ -1161,3 +1161,31 @@ body { letter-spacing: -.005em; }
 @media (max-width: 900px) {
 	.enquiry-layout--split { grid-template-columns: 1fr; grid-template-areas: "head" "form" "why"; row-gap: 24px; }
 }
+
+/* Closing CTA (inner pages) v2 ----------------------------------------- */
+.btn--glass { background: color-mix(in srgb, #fff 8%, transparent); color: #fff; border-color: color-mix(in srgb, #fff 18%, transparent); }
+.btn--glass:hover { background: color-mix(in srgb, #fff 14%, transparent); }
+.cta-band { padding: var(--section) 0; background: var(--paper); }
+.section--tint + .cta-band { background: var(--paper); }
+.cta-band__inner {
+	display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 320px); gap: 32px 56px; align-items: center;
+	padding: clamp(28px, 5vw, 56px); border-radius: 28px; overflow: hidden; color: var(--on-dark);
+	background:
+		radial-gradient(520px 260px at 100% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 65%),
+		radial-gradient(420px 260px at 0% 100%, color-mix(in srgb, var(--glow-2) 14%, transparent), transparent 65%),
+		var(--ink);
+}
+.cta-band__title { font-size: clamp(1.9rem, 3.6vw, 2.8rem); max-width: 20ch; color: #fff; margin-bottom: 12px; }
+.cta-band p { color: var(--on-dark-2); margin: 0; max-width: 38rem; }
+.cta-band__trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.cta-band__trust li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: .82rem; font-weight: 600; color: var(--on-dark-2); background: color-mix(in srgb, var(--on-dark) 8%, transparent); }
+.cta-band__trust li > span { color: #f4b400; letter-spacing: 1px; }
+.cta-band__trust .icon { width: 14px; height: 14px; color: var(--gold); }
+.cta-band__side { display: grid; gap: 10px; }
+.cta-band__side .btn { width: 100%; }
+.cta-band__call { display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font-size: .92rem; font-weight: 600; color: var(--on-dark-2); text-decoration: none; }
+.cta-band__call:hover { color: #fff; }
+.cta-band__call .icon { width: 16px; height: 16px; color: var(--gold); }
+@media (max-width: 860px) { .cta-band__inner { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .cta-band__inner { padding: 26px 20px; border-radius: 22px; } .cta-band__trust { margin-top: 16px; } }
+.section:not(.section--dark):not(.section--tint) + .cta-band { padding-top: 0; }
