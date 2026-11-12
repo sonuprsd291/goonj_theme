@@ -120,7 +120,7 @@
 		var name = form.querySelector('[name="name"]');
 		if (name && !name.value.trim()) { name.reportValidity ? name.reportValidity() : name.focus(); return; }
 
-		var labels = { name: 'Name', phone: 'Phone', course: 'Course', mode: 'Mode', format: 'Format', message: 'Message' };
+		var labels = { name: 'Name', phone: 'Phone', course: 'Course / instrument', mode: 'Mode', format: 'Format', budget: 'Budget', message: 'Message' };
 		var lines = [btn.getAttribute('data-wa-intro') || 'Hi Goonj!'];
 		var data = new FormData(form);
 		Object.keys(labels).forEach(function (k) {

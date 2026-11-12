@@ -68,7 +68,7 @@ function goonj_course_box( $post ) {
 			<label><?php esc_html_e( 'Class mode', 'goonjtheme' ); ?></label>
 			<label style="font-weight:400;display:inline-block;margin-right:12px"><input type="checkbox" name="goonj[online]" value="1" <?php checked( $c['online'] ); ?>> Online</label>
 			<label style="font-weight:400;display:inline-block;margin-right:12px"><input type="checkbox" name="goonj[offline]" value="1" <?php checked( $c['offline'] ); ?>> Offline (studio)</label>
-			<label style="font-weight:400;display:inline-block"><input type="checkbox" name="goonj[instrument]" value="1" <?php checked( $c['instrument'] ); ?>> Instrument provided</label>
+			<label style="font-weight:400;display:inline-block"><input type="checkbox" name="goonj[instrument]" value="1" <?php checked( $c['instrument'] ); ?>> Show instrument-buying help</label>
 		</p>
 
 		<fieldset class="full">

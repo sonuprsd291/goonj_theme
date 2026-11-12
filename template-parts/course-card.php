@@ -32,7 +32,7 @@ $cats  = $terms && ! is_wp_error( $terms ) ? implode( ' ', wp_list_pluck( $terms
 			<span class="course-card__go" aria-hidden="true"><?php goonj_e_icon( 'arrow' ); ?></span>
 		</div>
 		<?php if ( $c['instrument'] ) : ?>
-			<span class="course-card__badge"><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Instrument provided', 'goonjtheme' ); ?></span>
+			<span class="course-card__badge"><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Instrument buying help', 'goonjtheme' ); ?></span>
 		<?php endif; ?>
 	</a>
 </article>

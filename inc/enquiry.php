@@ -25,12 +25,12 @@ function goonj_handle_enquiry() {
 	}
 
 	$f = array();
-	foreach ( array( 'name', 'phone', 'email', 'course', 'mode', 'format', 'type' ) as $k ) {
+	foreach ( array( 'name', 'phone', 'email', 'course', 'mode', 'format', 'budget', 'type' ) as $k ) {
 		$f[ $k ] = isset( $_POST[ $k ] ) ? sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) : '';
 	}
 	$f['message'] = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
 	$f['email']   = sanitize_email( $f['email'] );
-	$f['type']    = 'instrument' === $f['type'] ? 'Instrument request' : 'Course enquiry';
+	$f['type']    = 'instrument' === $f['type'] ? 'Instrument advice request' : 'Course enquiry';
 	$f['page']    = esc_url_raw( $back );
 	$digits       = preg_replace( '/\D/', '', $f['phone'] );
 
@@ -55,7 +55,7 @@ function goonj_handle_enquiry() {
 	$to      = goonj_opt( 'email' );
 	$subject = sprintf( '[Goonj] %s — %s', $f['type'], $f['name'] );
 	$lines   = array();
-	foreach ( array( 'type' => 'Type', 'name' => 'Name', 'phone' => 'Phone', 'email' => 'Email', 'course' => 'Course / Instrument', 'mode' => 'Mode', 'format' => 'Format', 'message' => 'Message', 'page' => 'Page' ) as $k => $label ) {
+	foreach ( array( 'type' => 'Type', 'name' => 'Name', 'phone' => 'Phone', 'email' => 'Email', 'course' => 'Course / Instrument', 'mode' => 'Mode', 'format' => 'Format', 'budget' => 'Budget', 'message' => 'Message', 'page' => 'Page' ) as $k => $label ) {
 		if ( '' !== $f[ $k ] ) {
 			$lines[] = $label . ': ' . $f[ $k ];
 		}

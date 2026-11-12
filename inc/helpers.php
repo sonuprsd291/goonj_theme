@@ -326,7 +326,7 @@ function goonj_render_faqs( $faqs ) {
 function goonj_home_faqs() {
 	return array(
 		array( 'q' => 'Are your music classes online or offline?', 'a' => 'Both. Every course — guitar, electric guitar, ukulele, keyboard, piano, vocals, music production, DJ and music theory — is available at our studio and as live online classes.' ),
-		array( 'q' => 'I don’t have an instrument. Can I still join?', 'a' => 'Yes. We provide instruments to our students, so you can start learning right away and buy your own instrument later.' ),
+		array( 'q' => 'I don’t have an instrument. Can I still join?', 'a' => 'Yes. Tell us what you want to learn and your budget, and we’ll help you find the best instrument for you.' ),
 		array( 'q' => 'What are the fees for guitar classes?', 'a' => 'Group guitar classes are ₹3,000 per month in a batch of 4 students. Individual (1-on-1) guitar classes are ₹750 per class.' ),
 		array( 'q' => 'What is the difference between group and individual classes?', 'a' => 'Group classes have a maximum of 4 students and are the most affordable way to learn. Individual classes give you the mentor’s full attention and a fully personalised plan.' ),
 		array( 'q' => 'How long is the DJ course and what does it cost?', 'a' => 'The DJ course has three levels: Beginner (1 month, ₹25,000), Intermediate (2 months, ₹35,000) and Advanced (2.5 months, ₹45,000).' ),
@@ -360,4 +360,45 @@ function goonj_rating_badge( $variant = '' ) {
  */
 function goonj_areas() {
 	return array_values( array_filter( array_map( 'trim', explode( ',', (string) goonj_opt( 'areas' ) ) ) ) );
+}
+
+/**
+ * Photo slots (set in Customize → Goonj Settings → Photos).
+ */
+function goonj_photo_slots() {
+	return array(
+		'hero_1'   => array( __( 'Hero — main photo (portrait)', 'goonjtheme' ), 'guitar', __( 'A class in progress', 'goonjtheme' ) ),
+		'hero_2'   => array( __( 'Hero — small photo (square)', 'goonjtheme' ), 'keyboard', __( 'Keys at the studio', 'goonjtheme' ) ),
+		'studio_1' => array( __( 'Studio gallery 1 (large)', 'goonjtheme' ), 'guitar', __( 'Guitar lessons', 'goonjtheme' ) ),
+		'studio_2' => array( __( 'Studio gallery 2', 'goonjtheme' ), 'vocal', __( 'Vocal training', 'goonjtheme' ) ),
+		'studio_3' => array( __( 'Studio gallery 3', 'goonjtheme' ), 'dj', __( 'DJ sessions', 'goonjtheme' ) ),
+		'studio_4' => array( __( 'Studio gallery 4', 'goonjtheme' ), 'piano', __( 'Keys and piano', 'goonjtheme' ) ),
+		'about'    => array( __( 'About — background behind गूंज', 'goonjtheme' ), 'note', '' ),
+	);
+}
+
+/**
+ * Output a photo slot, or a designed placeholder tile when no photo is set.
+ */
+function goonj_photo( $slot, $size = 'large', $class = '' ) {
+	$slots = goonj_photo_slots();
+	$cfg   = isset( $slots[ $slot ] ) ? $slots[ $slot ] : array( '', 'note', '' );
+	$id    = (int) get_theme_mod( 'goonj_img_' . $slot );
+	if ( $id && wp_attachment_is_image( $id ) ) {
+		$alt = get_post_meta( $id, '_wp_attachment_image_alt', true );
+		echo wp_get_attachment_image( $id, $size, false, array( 'class' => trim( 'photo ' . $class ), 'loading' => 'lazy', 'decoding' => 'async', 'alt' => $alt ? $alt : $cfg[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		return;
+	}
+	echo '<span class="' . esc_attr( trim( 'photo photo--ph ' . $class ) ) . '" aria-hidden="true">';
+	echo '<span class="photo__strings"></span>';
+	goonj_e_icon( $cfg[1], 'icon photo__icon' );
+	if ( current_user_can( 'customize' ) ) {
+		echo '<span class="photo__admin">' . esc_html__( 'Add photo: Customize → Goonj Settings → Photos', 'goonjtheme' ) . '</span>';
+	}
+	echo '</span>';
+}
+
+function goonj_has_photo( $slot ) {
+	$id = (int) get_theme_mod( 'goonj_img_' . $slot );
+	return $id && wp_attachment_is_image( $id );
 }

@@ -37,6 +37,7 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 
 <section class="hm-hero">
 	<div class="container">
+		<div class="hm-hero__grid">
 		<div class="hm-hero__copy">
 			<a class="hm-pill" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener">
 				<span class="hm-pill__stars" aria-hidden="true">★★★★★</span>
@@ -48,6 +49,13 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 				<a class="btn btn--primary btn--lg" href="#courses"><?php esc_html_e( 'Explore courses', 'goonjtheme' ); ?></a>
 				<a class="btn btn--glass btn--lg" href="<?php echo esc_url( goonj_wa_link( $wa_text ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'WhatsApp us', 'goonjtheme' ); ?></a>
 			</div>
+		</div>
+
+		<div class="hm-shots" aria-hidden="<?php echo goonj_has_photo( 'hero_1' ) ? 'false' : 'true'; ?>">
+			<div class="hm-shots__main"><?php goonj_photo( 'hero_1', 'large' ); ?></div>
+			<div class="hm-shots__small"><?php goonj_photo( 'hero_2', 'medium_large' ); ?></div>
+			<span class="hm-shots__tag"><span class="hm-sound__dot is-live" aria-hidden="true"></span><?php echo esc_html( 'Studio' . goonj_loc( ' in %s' ) ); ?></span>
+		</div>
 		</div>
 
 		<figure class="hm-guitar">
@@ -158,14 +166,14 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 		<div class="hm-bento">
 			<div class="hm-card hm-card--lend">
 				<span class="hm-card__icon"><?php goonj_e_icon( 'guitar' ); ?></span>
-				<h3><?php esc_html_e( 'Don’t own an instrument? Use ours.', 'goonjtheme' ); ?></h3>
-				<p><?php esc_html_e( 'Start learning on our guitars, keyboards and DJ gear. Buy your own later, when your teacher can help you choose.', 'goonjtheme' ); ?></p>
+				<h3><?php esc_html_e( 'Need an instrument? We’ll help you choose.', 'goonjtheme' ); ?></h3>
+				<p><?php esc_html_e( 'Tell us your level, style and budget. We’ll suggest the right guitar, keyboard or DJ controller and help you buy it, so you buy once and buy right.', 'goonjtheme' ); ?></p>
 				<ul class="hm-tags">
 					<?php foreach ( goonj_instrument_options() as $name ) : ?>
 						<li><?php echo esc_html( 'DJ Course' === $name ? 'DJ controller' : $name ); ?></li>
 					<?php endforeach; ?>
 				</ul>
-				<button class="btn btn--primary" type="button" data-open-instrument><?php esc_html_e( 'Ask for an instrument', 'goonjtheme' ); ?></button>
+				<button class="btn btn--primary" type="button" data-open-instrument><?php esc_html_e( 'Get instrument advice', 'goonjtheme' ); ?></button>
 			</div>
 			<div class="hm-card">
 				<span class="hm-card__icon"><?php goonj_e_icon( 'users' ); ?></span>
@@ -181,6 +189,26 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 				<h3><?php esc_html_e( 'Studio or online', 'goonjtheme' ); ?></h3>
 				<p><?php echo esc_html( 'Come to the studio' . goonj_loc( ' in %s' ) . ', or join live from home. Same teachers, same plan, and you can switch any time.' ); ?></p>
 			</div>
+		</div>
+	</div>
+</section>
+
+<section class="hm-sec hm-sec--gallery">
+	<div class="container">
+		<div class="hm-head">
+			<h2><?php esc_html_e( 'Inside the studio', 'goonjtheme' ); ?></h2>
+			<p><?php echo esc_html( 'Classes at our studio' . goonj_loc( ' in %s' ) . '.' ); ?></p>
+		</div>
+		<div class="hm-gallery">
+			<?php
+			$slots = goonj_photo_slots();
+			foreach ( array( 'studio_1', 'studio_2', 'studio_3', 'studio_4' ) as $i => $slot ) :
+				?>
+				<figure class="hm-gallery__item hm-gallery__item--<?php echo (int) $i + 1; ?>">
+					<?php goonj_photo( $slot, 0 === $i ? 'large' : 'medium_large' ); ?>
+					<figcaption><?php echo esc_html( $slots[ $slot ][2] ); ?></figcaption>
+				</figure>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
@@ -216,7 +244,10 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 
 <section class="hm-sec hm-sec--soft">
 	<div class="container hm-about">
-		<div class="hm-about__word" aria-hidden="true">
+		<div class="hm-about__word<?php echo goonj_has_photo( 'about' ) ? ' has-photo' : ''; ?>" aria-hidden="true">
+			<?php if ( goonj_has_photo( 'about' ) ) : ?>
+				<?php goonj_photo( 'about', 'large', 'hm-about__bg' ); ?>
+			<?php endif; ?>
 			<span lang="hi">गूंज</span>
 			<small><?php esc_html_e( 'goonj: an echo, a sound that stays', 'goonjtheme' ); ?></small>
 		</div>

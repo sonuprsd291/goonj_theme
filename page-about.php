@@ -58,8 +58,8 @@ $instructors = get_posts( array( 'post_type' => 'instructor', 'numberposts' => -
 			</div>
 			<div class="value reveal">
 				<span class="value__icon"><?php goonj_e_icon( 'guitar' ); ?></span>
-				<h3><?php esc_html_e( 'Instruments provided', 'goonjtheme' ); ?></h3>
-				<p><?php esc_html_e( 'No instrument? No problem. Start learning first, buy later.', 'goonjtheme' ); ?></p>
+				<h3><?php esc_html_e( 'Help choosing an instrument', 'goonjtheme' ); ?></h3>
+				<p><?php esc_html_e( 'We help you pick the right instrument for your level, style and budget.', 'goonjtheme' ); ?></p>
 			</div>
 		</div>
 	</div>

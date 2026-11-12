@@ -154,7 +154,7 @@ function goonj_enquiry_metabox() {
 		'goonj_enquiry_details',
 		__( 'Enquiry Details', 'goonjtheme' ),
 		function ( $post ) {
-			$fields = array( 'type' => 'Type', 'phone' => 'Phone', 'email' => 'Email', 'course' => 'Course / Instrument', 'mode' => 'Mode', 'format' => 'Format', 'message' => 'Message', 'page' => 'Submitted from' );
+			$fields = array( 'type' => 'Type', 'phone' => 'Phone', 'email' => 'Email', 'course' => 'Course / Instrument', 'mode' => 'Mode', 'format' => 'Format', 'budget' => 'Budget', 'message' => 'Message', 'page' => 'Submitted from' );
 			echo '<table class="widefat striped"><tbody>';
 			foreach ( $fields as $k => $label ) {
 				$v = get_post_meta( $post->ID, '_enq_' . $k, true );

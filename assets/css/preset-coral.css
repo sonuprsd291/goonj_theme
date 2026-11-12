@@ -1,0 +1,39 @@
+/* Style preset: coral */
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(../fonts/inter-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900; src: url(../fonts/inter-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Serif"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/instrument-serif-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Charcoal & Coral — warm charcoal, coral accents, Instrument Serif headlines with Inter text. */
+:root {
+	--font-display: "Instrument Serif", Georgia, serif;
+	--font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--h-weight: 400;
+	--h-track: -.01em;
+
+	--ink: #1f1d24;
+	--ink-2: #29262f;
+	--ink-3: #36323d;
+	--ink-deep: #151318;
+	--text: #1f1d24;
+	--muted: #615d68;
+	--line: #e7e5ea;
+	--line-strong: #d4d1da;
+	--cream: #f5f4f7;
+	--gold: #ff8a65;
+	--grad-brass: linear-gradient(180deg, #ff9a78 0%, #f47249 100%);
+	--accent: #b9431f;
+	--accent-strong: #973414;
+	--accent-soft: #fde9e1;
+	--on-dark: #f2eff4;
+	--on-dark-2: #c4bfca;
+	--on-dark-3: #99939f;
+	--glow-2: #7a5cff;
+}
+/* Serif headlines only — keep small UI headings in Inter. */
+.hm-hero__title, .hm-head h2, .hm-about__text h2, .hm-visit__info h2, .hm-cta h2, .page-hero__title, .section__title, .h-head__title, .prose h2 {
+	font-family: var(--font-display); font-weight: 400 !important; letter-spacing: -.01em !important;
+}
+.hm-hero__title { font-size: clamp(2.9rem, 6.4vw, 5.4rem); line-height: 1; }
+h3, .h3, .hm-course__name, .hm-teacher__name, .hm-card h3 { font-family: var(--font-body); font-weight: 650; letter-spacing: -.02em; }
+.btn--primary { color: #fff; }
+.action-bar__cta { color: #fff !important; }

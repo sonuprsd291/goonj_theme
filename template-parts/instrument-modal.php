@@ -1,6 +1,6 @@
 <?php
 /**
- * "We provide instruments" popup.
+ * "We help you choose an instrument" popup.
  *
  * @package goonjtheme
  */
@@ -25,9 +25,8 @@ $instruments = goonj_instrument_options();
 		</div>
 
 		<div class="modal__body">
-			<p class="eyebrow"><?php esc_html_e( 'Instruments provided', 'goonjtheme' ); ?></p>
-			<h2 id="instrument-modal-title" class="modal__title"><?php esc_html_e( 'Don’t own an instrument? Start anyway.', 'goonjtheme' ); ?></h2>
-			<p class="modal__lead"><?php esc_html_e( 'We provide instruments for our students, so you can begin learning before you buy. Tell us what you need and we’ll arrange it.', 'goonjtheme' ); ?></p>
+			<h2 id="instrument-modal-title" class="modal__title"><?php esc_html_e( 'Need an instrument? We’ll help you find the best one.', 'goonjtheme' ); ?></h2>
+			<p class="modal__lead"><?php esc_html_e( 'Tell us what you want to learn and your budget. We’ll suggest the right instrument for your level and help you buy it.', 'goonjtheme' ); ?></p>
 
 			<form class="form form--compact" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" data-wa-form>
 				<input type="hidden" name="action" value="goonj_enquiry">
@@ -50,21 +49,24 @@ $instruments = goonj_instrument_options();
 						<span><?php esc_html_e( 'Instrument', 'goonjtheme' ); ?></span>
 						<select name="course" required>
 							<?php foreach ( $instruments as $name ) : ?>
-								<option><?php echo esc_html( $name ); ?></option>
+								<option><?php echo esc_html( 'DJ Course' === $name ? 'DJ controller' : $name ); ?></option>
 							<?php endforeach; ?>
 						</select>
 					</label>
 					<label class="field">
-						<span><?php esc_html_e( 'Class mode', 'goonjtheme' ); ?></span>
-						<select name="mode">
-							<option><?php esc_html_e( 'Offline (studio)', 'goonjtheme' ); ?></option>
-							<option><?php esc_html_e( 'Online', 'goonjtheme' ); ?></option>
+						<span><?php esc_html_e( 'Budget', 'goonjtheme' ); ?></span>
+						<select name="budget">
+							<option><?php esc_html_e( 'Not sure yet', 'goonjtheme' ); ?></option>
+							<option>Under ₹5,000</option>
+							<option>₹5,000 – ₹10,000</option>
+							<option>₹10,000 – ₹20,000</option>
+							<option>Above ₹20,000</option>
 						</select>
 					</label>
 				</div>
 				<div class="form__actions">
-					<button class="btn btn--primary" type="submit"><?php esc_html_e( 'Request instrument', 'goonjtheme' ); ?></button>
-					<button class="btn btn--ghost" type="button" data-wa-submit data-wa-number="<?php echo esc_attr( wp_parse_url( goonj_wa_link(), PHP_URL_PATH ) ); ?>" data-wa-intro="<?php esc_attr_e( 'Hi Goonj! I need an instrument for classes.', 'goonjtheme' ); ?>"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'Send on WhatsApp', 'goonjtheme' ); ?></button>
+					<button class="btn btn--primary" type="submit"><?php esc_html_e( 'Get instrument advice', 'goonjtheme' ); ?></button>
+					<button class="btn btn--ghost" type="button" data-wa-submit data-wa-number="<?php echo esc_attr( wp_parse_url( goonj_wa_link(), PHP_URL_PATH ) ); ?>" data-wa-intro="<?php esc_attr_e( 'Hi Goonj! Please help me choose an instrument.', 'goonjtheme' ); ?>"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'Send on WhatsApp', 'goonjtheme' ); ?></button>
 				</div>
 			</form>
 		</div>

@@ -14,6 +14,23 @@ function goonj_customize_register( $wp_customize ) {
 
 	$wp_customize->add_panel( 'goonj_panel', array( 'title' => __( 'Goonj Settings', 'goonjtheme' ), 'priority' => 30 ) );
 
+	$wp_customize->add_section( 'goonj_style_section', array( 'title' => __( 'Style (colours & fonts)', 'goonjtheme' ), 'panel' => 'goonj_panel', 'priority' => 1 ) );
+	$wp_customize->add_setting( 'goonj_style', array( 'default' => 'peacock', 'sanitize_callback' => function ( $v ) { return in_array( $v, array( 'peacock', 'midnight', 'coral' ), true ) ? $v : 'peacock'; } ) );
+	$wp_customize->add_control(
+		'goonj_style',
+		array(
+			'label'       => __( 'Style preset', 'goonjtheme' ),
+			'description' => __( 'Switch to preview each one live, then Publish the one you like.', 'goonjtheme' ),
+			'section'     => 'goonj_style_section',
+			'type'        => 'radio',
+			'choices'     => array(
+				'peacock'  => __( 'Peacock & Marigold — teal, marigold, Plus Jakarta Sans', 'goonjtheme' ),
+				'midnight' => __( 'Midnight & Brass — indigo, brass, Archivo', 'goonjtheme' ),
+				'coral'    => __( 'Charcoal & Coral — charcoal, coral, Instrument Serif + Inter', 'goonjtheme' ),
+			),
+		)
+	);
+
 	$wp_customize->add_section( 'goonj_contact', array( 'title' => __( 'Contact Details', 'goonjtheme' ), 'panel' => 'goonj_panel' ) );
 	$contact = array(
 		'city'       => array( __( 'City / area (for SEO, e.g. "Delhi" → "Guitar Classes in Delhi")', 'goonjtheme' ), 'text' ),
@@ -36,6 +53,12 @@ function goonj_customize_register( $wp_customize ) {
 		$sanitize = 'email' === $cfg[1] ? 'sanitize_email' : ( 'url' === $cfg[1] ? 'esc_url_raw' : ( 'textarea' === $cfg[1] ? 'sanitize_textarea_field' : 'sanitize_text_field' ) );
 		$wp_customize->add_setting( 'goonj_' . $key, array( 'default' => $d[ $key ], 'sanitize_callback' => $sanitize ) );
 		$wp_customize->add_control( 'goonj_' . $key, array( 'label' => $cfg[0], 'section' => 'goonj_contact', 'type' => $cfg[1] ) );
+	}
+
+	$wp_customize->add_section( 'goonj_photos', array( 'title' => __( 'Photos', 'goonjtheme' ), 'panel' => 'goonj_panel', 'priority' => 2, 'description' => __( 'Real photos of the studio, classes and teachers. Until a photo is added, a designed placeholder shows (visible to visitors as artwork).', 'goonjtheme' ) ) );
+	foreach ( goonj_photo_slots() as $slot => $cfg ) {
+		$wp_customize->add_setting( 'goonj_img_' . $slot, array( 'default' => '', 'sanitize_callback' => 'absint' ) );
+		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'goonj_img_' . $slot, array( 'label' => $cfg[0], 'section' => 'goonj_photos', 'mime_type' => 'image' ) ) );
 	}
 
 	$wp_customize->add_section( 'goonj_social', array( 'title' => __( 'Social Links', 'goonjtheme' ), 'panel' => 'goonj_panel' ) );

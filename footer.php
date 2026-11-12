@@ -76,7 +76,7 @@
 <!-- Floating actions -->
 <button class="instrument-pill" type="button" data-open-instrument>
 	<?php goonj_e_icon( 'guitar' ); ?>
-	<span><?php esc_html_e( 'No instrument? We provide one', 'goonjtheme' ); ?></span>
+	<span><?php esc_html_e( 'Need an instrument? We’ll help you choose', 'goonjtheme' ); ?></span>
 </button>
 <a class="wa-fab" href="<?php echo esc_url( goonj_wa_link( 'Hi Goonj! I want to know more about your music classes.' ) ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Chat on WhatsApp', 'goonjtheme' ); ?>">
 	<?php goonj_e_icon( 'whatsapp' ); ?>

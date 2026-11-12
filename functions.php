@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GOONJ_VERSION', '1.1.0' );
+define( 'GOONJ_VERSION', '1.2.0' );
 define( 'GOONJ_DIR', get_template_directory() );
 define( 'GOONJ_URI', get_template_directory_uri() );
 
@@ -49,10 +49,12 @@ add_action( 'after_setup_theme', 'goonj_setup' );
  */
 function goonj_assets() {
 	wp_enqueue_style( 'goonj-main', GOONJ_URI . '/assets/css/main.css', array(), filemtime( GOONJ_DIR . '/assets/css/main.css' ) );
+	$preset = goonj_style();
+	wp_enqueue_style( 'goonj-preset', GOONJ_URI . '/assets/css/preset-' . $preset . '.css', array( 'goonj-main' ), filemtime( GOONJ_DIR . '/assets/css/preset-' . $preset . '.css' ) );
 	wp_enqueue_script( 'goonj-main', GOONJ_URI . '/assets/js/main.js', array(), filemtime( GOONJ_DIR . '/assets/js/main.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 	if ( is_front_page() ) {
-		wp_enqueue_style( 'goonj-home', GOONJ_URI . '/assets/css/home.css', array( 'goonj-main' ), filemtime( GOONJ_DIR . '/assets/css/home.css' ) );
+		wp_enqueue_style( 'goonj-home', GOONJ_URI . '/assets/css/home.css', array( 'goonj-preset' ), filemtime( GOONJ_DIR . '/assets/css/home.css' ) );
 		wp_enqueue_script( 'goonj-home', GOONJ_URI . '/assets/js/home.js', array(), filemtime( GOONJ_DIR . '/assets/js/home.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
 
@@ -66,8 +68,21 @@ function goonj_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'goonj_assets', 20 );
 
+/**
+ * Active style preset (colours + fonts), chosen in Customize → Goonj Settings → Style.
+ */
+function goonj_style() {
+	$style = get_theme_mod( 'goonj_style', 'peacock' );
+	return in_array( $style, array( 'peacock', 'midnight', 'coral' ), true ) ? $style : 'peacock';
+}
+
 function goonj_preload_font() {
-	printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( GOONJ_URI . '/assets/fonts/archivo-latin-wdth-normal.woff2' ) );
+	$files = array(
+		'peacock'  => 'plus-jakarta-sans-latin-wght-normal.woff2',
+		'midnight' => 'archivo-latin-wdth-normal.woff2',
+		'coral'    => 'inter-latin-wght-normal.woff2',
+	);
+	printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( GOONJ_URI . '/assets/fonts/' . $files[ goonj_style() ] ) );
 }
 add_action( 'wp_head', 'goonj_preload_font', 1 );
 

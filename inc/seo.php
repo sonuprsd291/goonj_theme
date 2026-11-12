@@ -16,7 +16,7 @@ function goonj_seo_plugin_active() {
 
 function goonj_meta_description() {
 	if ( is_front_page() ) {
-		return sprintf( 'Guitar, keyboard, piano, ukulele, singing, DJ and music production classes%s at Goonj The Guitar Gurukul. Online & offline, group (₹3,000/month) or 1-on-1. Certified mentors. Instruments provided.', goonj_loc() );
+		return sprintf( 'Guitar, keyboard, piano, ukulele, singing, DJ and music production classes%s at Goonj The Guitar Gurukul. Online & offline, group (₹3,000/month) or 1-on-1. Certified mentors. Help choosing your instrument.', goonj_loc() );
 	}
 	if ( is_singular( 'course' ) ) {
 		$c    = goonj_course();

@@ -154,7 +154,7 @@ function goonj_seed() {
 	update_option( 'blogname', 'Goonj The Guitar Gurukul' );
 	update_option( 'goonj_seeded', GOONJ_VERSION );
 	goonj_apply_content();
-	update_option( 'goonj_db_version', '1.1.0' );
+	update_option( 'goonj_db_version', '1.2.0' );
 	flush_rewrite_rules();
 }
 
@@ -294,6 +294,53 @@ function goonj_migrate() {
 		}
 		update_option( 'goonj_db_version', '1.1.0' );
 	}
+	if ( get_option( 'goonj_seeded' ) && version_compare( (string) get_option( 'goonj_db_version' ), '1.2.0', '<' ) ) {
+		// Instruments are not lent out: rewrite old "we provide instruments" copy to "we help you choose".
+		$map   = goonj_instrument_copy_map();
+		$items = get_posts( array( 'post_type' => array( 'course', 'page', 'post', 'instructor' ), 'numberposts' => -1, 'post_status' => 'any' ) );
+		foreach ( $items as $p ) {
+			$new = strtr( $p->post_content, $map );
+			if ( $new !== $p->post_content ) {
+				wp_update_post( array( 'ID' => $p->ID, 'post_content' => $new ) );
+			}
+			if ( 'course' === $p->post_type ) {
+				$faqs = (string) get_post_meta( $p->ID, '_goonj_faqs', true );
+				$nf   = strtr( $faqs, $map );
+				if ( $nf !== $faqs ) {
+					update_post_meta( $p->ID, '_goonj_faqs', $nf );
+				}
+			}
+		}
+		update_option( 'goonj_db_version', '1.2.0' );
+	}
+}
+
+/**
+ * Old → new instrument copy.
+ */
+function goonj_instrument_copy_map() {
+	return array(
+		'No guitar? We provide one' => 'Need a guitar? We’ll help you choose',
+		'You do not need to buy a guitar before you start. We provide instruments to our students, so you can learn first and buy the right guitar later — with your mentor’s advice on what to pick.' => 'Not sure which guitar to buy? We help you find the right one for your level, hands and budget, so you don’t waste money on an instrument that’s hard to play.',
+		'No. We provide instruments to our students, so you can start immediately and buy your own guitar later.' => 'You’ll need a guitar to practise at home. If you don’t have one yet, we’ll help you pick the right guitar for your level and budget before you buy.',
+		'Instrument provided' => 'Help choosing your gear',
+		'Don’t own an electric guitar or amp yet? We provide instruments to our students so you can start learning straight away.' => 'Don’t own an electric guitar or amp yet? We’ll help you choose the right guitar, amp and pedals for your style and budget.',
+		'No. We provide instruments to our students, so you can start right away.' => 'You’ll need one to practise. Ukuleles are affordable, and we’ll help you pick a good one for your budget.',
+		'Do you provide a keyboard?' => 'Which keyboard should I buy?',
+		'Yes. We provide instruments to our students so you can start before buying your own.' => 'It depends on your goals and budget. We’ll help you choose a keyboard with the right number of keys and features for your course.',
+		'and we provide instruments to students who don’t have one yet.' => 'and we can help you choose one that suits your budget.',
+		'Equipment provided' => 'Help choosing your DJ gear',
+		'You don’t need your own DJ setup to start — we provide equipment for training.' => 'Need a DJ controller? We’ll help you choose the right setup for your level and budget.',
+		'No. Equipment is provided for training. Your mentor can also advise you on what to buy when you are ready.' => 'You’ll need one to practise at home. Your mentor will help you choose the right controller for your level and budget.',
+		'and we provide instruments so you can start right away.' => 'and we help you find the right guitar for your budget.',
+		'If you are still unsure, try both: at Goonj we provide instruments to students, so you can learn first and buy later.' => 'If you are still unsure, talk to us — we’ll help you find the guitar that suits you best.',
+		'At Goonj, we provide instruments to our students, so you can learn for a while, discover what you like and then buy with your mentor’s advice.' => 'At Goonj, we help every student find the right instrument for their level and budget, so you buy once and buy right.',
+		'Not to start. A good DJ school provides equipment for training, and your mentor can advise you on what to buy when you are ready.' => 'You’ll want a controller to practise at home. A good mentor will help you choose one that fits your level and budget.',
+		'Start without an instrument' => 'Help choosing the right instrument',
+		'Many people put off learning music because they don’t own an instrument. We remove that barrier by providing instruments to our students, so you can start learning now and buy the right instrument later with your mentor’s advice.' => 'Buying a first instrument is confusing. We help every student find the right guitar, keyboard or DJ controller for their level, style and budget, so you buy once and buy right.',
+		'Access to studio instruments and DJ equipment' => 'Hands-on time on studio gear during class',
+		'Yes. We provide instruments to our students, so you can start learning right away and buy your own instrument later.' => 'Yes. Tell us what you want to learn and your budget, and we’ll help you find the best instrument for you.',
+	);
 }
 add_action( 'admin_init', 'goonj_migrate', 20 );
 

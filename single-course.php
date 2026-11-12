@@ -36,7 +36,7 @@ while ( have_posts() ) :
 					<?php if ( $c['online'] ) : ?><li><?php goonj_e_icon( 'globe' ); ?><?php esc_html_e( 'Online', 'goonjtheme' ); ?></li><?php endif; ?>
 					<?php if ( $c['offline'] ) : ?><li><?php goonj_e_icon( 'studio' ); ?><?php echo esc_html( 'Studio' . goonj_loc( ' in %s' ) ); ?></li><?php endif; ?>
 					<?php if ( 'class' === $c['pricing_type'] ) : ?><li><?php goonj_e_icon( 'users' ); ?><?php esc_html_e( 'Group or 1-on-1', 'goonjtheme' ); ?></li><?php endif; ?>
-					<?php if ( $c['instrument'] ) : ?><li><button type="button" class="link-btn" data-open-instrument data-instrument="<?php echo esc_attr( $title ); ?>"><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Instrument provided', 'goonjtheme' ); ?></button></li><?php endif; ?>
+					<?php if ( $c['instrument'] ) : ?><li><button type="button" class="link-btn" data-open-instrument data-instrument="<?php echo esc_attr( $title ); ?>"><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Help choosing an instrument', 'goonjtheme' ); ?></button></li><?php endif; ?>
 				</ul>
 			</div>
 			<div class="page-hero__icon" aria-hidden="true">
@@ -89,7 +89,7 @@ while ( have_posts() ) :
 					<ul class="book-card__trust">
 						<?php if ( $c['online'] && $c['offline'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Online & studio classes', 'goonjtheme' ); ?></li><?php endif; ?>
 						<?php if ( 'class' === $c['pricing_type'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Max 4 students per batch', 'goonjtheme' ); ?></li><?php endif; ?>
-						<?php if ( $c['instrument'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Instrument provided', 'goonjtheme' ); ?></li><?php endif; ?>
+						<?php if ( $c['instrument'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Help choosing your instrument', 'goonjtheme' ); ?></li><?php endif; ?>
 						<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Beginners welcome', 'goonjtheme' ); ?></li>
 					</ul>
 
@@ -147,10 +147,10 @@ while ( have_posts() ) :
 					<div class="instrument-note">
 						<span class="instrument-note__icon"><?php goonj_e_icon( $c['icon'] ); ?></span>
 						<div>
-							<h3><?php esc_html_e( 'Don’t have an instrument?', 'goonjtheme' ); ?></h3>
-							<p><?php esc_html_e( 'We provide instruments for this course. Start learning now and buy your own later.', 'goonjtheme' ); ?></p>
+							<h3><?php esc_html_e( 'Need an instrument?', 'goonjtheme' ); ?></h3>
+							<p><?php esc_html_e( 'We’ll help you choose the right one for this course, your level and your budget.', 'goonjtheme' ); ?></p>
 						</div>
-						<button class="btn btn--primary" type="button" data-open-instrument data-instrument="<?php echo esc_attr( $title ); ?>"><?php esc_html_e( 'Request one', 'goonjtheme' ); ?></button>
+						<button class="btn btn--primary" type="button" data-open-instrument data-instrument="<?php echo esc_attr( $title ); ?>"><?php esc_html_e( 'Get advice', 'goonjtheme' ); ?></button>
 					</div>
 				<?php endif; ?>
 

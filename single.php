@@ -36,7 +36,7 @@ while ( have_posts() ) :
 			</div>
 			<aside class="post-cta">
 				<h2 class="h3"><?php esc_html_e( 'Ready to start learning?', 'goonjtheme' ); ?></h2>
-				<p><?php esc_html_e( 'Join a small group or 1-on-1 class — online or at our studio. Instruments provided.', 'goonjtheme' ); ?></p>
+				<p><?php esc_html_e( 'Join a small group or 1-on-1 class — online or at our studio.', 'goonjtheme' ); ?></p>
 				<div class="form__actions">
 					<a class="btn btn--primary" href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'See courses & fees', 'goonjtheme' ); ?></a>
 					<a class="btn btn--ghost" href="<?php echo esc_url( goonj_wa_link( 'Hi Goonj! I read your blog and want to know more about classes.' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> WhatsApp</a>

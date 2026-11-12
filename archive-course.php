@@ -13,7 +13,7 @@ $terms = get_terms( array( 'taxonomy' => 'course_category', 'hide_empty' => true
 	<div class="container">
 		<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Courses', 'goonjtheme' ); ?></p>
 		<h1 class="page-hero__title"><?php echo esc_html( sprintf( 'Music courses & fees%s', goonj_loc() ) ); ?></h1>
-		<p class="page-hero__lead"><?php esc_html_e( 'Every course runs online and offline. Learn in a small group or 1-on-1 — and if you don’t own an instrument, we’ll provide one.', 'goonjtheme' ); ?></p>
+		<p class="page-hero__lead"><?php esc_html_e( 'Every course runs online and offline. Learn in a small group or one-on-one, and we’ll help you choose the right instrument.', 'goonjtheme' ); ?></p>
 	</div>
 	<div class="rings rings--hero" aria-hidden="true"><span></span><span></span><span></span></div>
 </section>
