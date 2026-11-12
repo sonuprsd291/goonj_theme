@@ -369,10 +369,9 @@ function goonj_photo_slots() {
 	return array(
 		'hero_1'   => array( __( 'Hero — main photo (portrait)', 'goonjtheme' ), 'guitar', __( 'A class in progress', 'goonjtheme' ) ),
 		'hero_2'   => array( __( 'Hero — small photo (square)', 'goonjtheme' ), 'keyboard', __( 'Keys at the studio', 'goonjtheme' ) ),
-		'studio_1' => array( __( 'Studio gallery 1 (large)', 'goonjtheme' ), 'guitar', __( 'Guitar lessons', 'goonjtheme' ) ),
-		'studio_2' => array( __( 'Studio gallery 2', 'goonjtheme' ), 'vocal', __( 'Vocal training', 'goonjtheme' ) ),
-		'studio_3' => array( __( 'Studio gallery 3', 'goonjtheme' ), 'dj', __( 'DJ sessions', 'goonjtheme' ) ),
-		'studio_4' => array( __( 'Studio gallery 4', 'goonjtheme' ), 'piano', __( 'Keys and piano', 'goonjtheme' ) ),
+		'studio_1' => array( __( 'Studio gallery 1 (large)', 'goonjtheme' ), 'guitar', __( 'The practice room', 'goonjtheme' ) ),
+		'studio_2' => array( __( 'Studio gallery 2', 'goonjtheme' ), 'vocal', __( 'Where every class happens', 'goonjtheme' ) ),
+		'studio_3' => array( __( 'Studio gallery 3 (replaces the logo tile)', 'goonjtheme' ), 'dj', __( 'In class', 'goonjtheme' ) ),
 		'about'    => array( __( 'About — background behind गूंज', 'goonjtheme' ), 'note', '' ),
 	);
 }
@@ -380,13 +379,38 @@ function goonj_photo_slots() {
 /**
  * Output a photo slot, or a designed placeholder tile when no photo is set.
  */
-function goonj_photo( $slot, $size = 'large', $class = '' ) {
+/**
+ * Photos bundled with the theme (from the client), used until a slot gets its own upload.
+ */
+function goonj_default_photos() {
+	return array(
+		'hero_1'   => array( 'class-guitar', 'Guitar class at Goonj The Guitar Gurukul' ),
+		'hero_2'   => array( 'studio-corner', 'Guitar and amp in the Goonj studio' ),
+		'studio_1' => array( 'studio-wide', 'The Goonj practice room in Palam, Delhi' ),
+		'studio_2' => array( 'studio-front', 'Guitar, amp and rock legends on the studio wall' ),
+	);
+}
+
+function goonj_photo( $slot, $size = 'large', $class = '', $eager = false ) {
 	$slots = goonj_photo_slots();
 	$cfg   = isset( $slots[ $slot ] ) ? $slots[ $slot ] : array( '', 'note', '' );
 	$id    = (int) get_theme_mod( 'goonj_img_' . $slot );
+	$load  = $eager ? 'eager' : 'lazy';
 	if ( $id && wp_attachment_is_image( $id ) ) {
 		$alt = get_post_meta( $id, '_wp_attachment_image_alt', true );
-		echo wp_get_attachment_image( $id, $size, false, array( 'class' => trim( 'photo ' . $class ), 'loading' => 'lazy', 'decoding' => 'async', 'alt' => $alt ? $alt : $cfg[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo wp_get_attachment_image( $id, $size, false, array( 'class' => trim( 'photo ' . $class ), 'loading' => $load, 'decoding' => 'async', 'alt' => $alt ? $alt : $cfg[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+		return;
+	}
+	$defaults = goonj_default_photos();
+	if ( isset( $defaults[ $slot ] ) ) {
+		$base = GOONJ_URI . '/assets/img/' . $defaults[ $slot ][0];
+		printf(
+			'<img class="%1$s" src="%2$s-800.webp" srcset="%2$s-480.webp 480w, %2$s-800.webp 765w" sizes="(max-width: 720px) 80vw, 40vw" alt="%3$s" loading="%4$s" decoding="async">',
+			esc_attr( trim( 'photo ' . $class ) ),
+			esc_url( $base ),
+			esc_attr( $defaults[ $slot ][1] ),
+			esc_attr( $load )
+		);
 		return;
 	}
 	echo '<span class="' . esc_attr( trim( 'photo photo--ph ' . $class ) ) . '" aria-hidden="true">';
@@ -398,7 +422,18 @@ function goonj_photo( $slot, $size = 'large', $class = '' ) {
 	echo '</span>';
 }
 
-function goonj_has_photo( $slot ) {
+function goonj_has_photo( $slot, $include_default = true ) {
 	$id = (int) get_theme_mod( 'goonj_img_' . $slot );
-	return $id && wp_attachment_is_image( $id );
+	if ( $id && wp_attachment_is_image( $id ) ) {
+		return true;
+	}
+	return $include_default && isset( goonj_default_photos()[ $slot ] );
+}
+
+/**
+ * Brand logo image (light version for dark backgrounds).
+ */
+function goonj_logo_img( $variant = 'light', $type = 'header', $class = '' ) {
+	$file = 'logo' . ( 'light' === $variant ? '-light' : '' ) . ( 'header' === $type ? '-header' : '' ) . '.webp';
+	printf( '<img class="%s" src="%s" alt="%s" decoding="async">', esc_attr( $class ), esc_url( GOONJ_URI . '/assets/img/' . $file ), esc_attr__( 'Goonj The Guitar Gurukul', 'goonjtheme' ) );
 }

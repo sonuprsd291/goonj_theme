@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GOONJ_VERSION', '1.2.0' );
+define( 'GOONJ_VERSION', '1.3.0' );
 define( 'GOONJ_DIR', get_template_directory() );
 define( 'GOONJ_URI', get_template_directory_uri() );
 
@@ -72,12 +72,13 @@ add_action( 'wp_enqueue_scripts', 'goonj_assets', 20 );
  * Active style preset (colours + fonts), chosen in Customize → Goonj Settings → Style.
  */
 function goonj_style() {
-	$style = get_theme_mod( 'goonj_style', 'peacock' );
-	return in_array( $style, array( 'peacock', 'midnight', 'coral' ), true ) ? $style : 'peacock';
+	$style = get_theme_mod( 'goonj_style', 'gurukul' );
+	return in_array( $style, array( 'gurukul', 'peacock', 'midnight', 'coral' ), true ) ? $style : 'gurukul';
 }
 
 function goonj_preload_font() {
 	$files = array(
+		'gurukul'  => 'plus-jakarta-sans-latin-wght-normal.woff2',
 		'peacock'  => 'plus-jakarta-sans-latin-wght-normal.woff2',
 		'midnight' => 'archivo-latin-wdth-normal.woff2',
 		'coral'    => 'inter-latin-wght-normal.woff2',

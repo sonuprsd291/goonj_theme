@@ -1063,3 +1063,9 @@ body { letter-spacing: -.005em; }
 	position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 6px 10px; border-radius: 8px;
 	background: rgba(0, 0, 0, .55); color: #fff; font-size: .72rem; font-weight: 600; text-align: center;
 }
+
+/* Brand logo */
+.brand__img { display: block; height: 58px; width: auto; }
+.brand__img--footer { height: auto; width: 190px; }
+.site-footer__hindi { margin-top: 4px; }
+@media (max-width: 720px) { .brand__img { height: 48px; } }

@@ -15,7 +15,7 @@ function goonj_customize_register( $wp_customize ) {
 	$wp_customize->add_panel( 'goonj_panel', array( 'title' => __( 'Goonj Settings', 'goonjtheme' ), 'priority' => 30 ) );
 
 	$wp_customize->add_section( 'goonj_style_section', array( 'title' => __( 'Style (colours & fonts)', 'goonjtheme' ), 'panel' => 'goonj_panel', 'priority' => 1 ) );
-	$wp_customize->add_setting( 'goonj_style', array( 'default' => 'peacock', 'sanitize_callback' => function ( $v ) { return in_array( $v, array( 'peacock', 'midnight', 'coral' ), true ) ? $v : 'peacock'; } ) );
+	$wp_customize->add_setting( 'goonj_style', array( 'default' => 'gurukul', 'sanitize_callback' => function ( $v ) { return in_array( $v, array( 'gurukul', 'peacock', 'midnight', 'coral' ), true ) ? $v : 'gurukul'; } ) );
 	$wp_customize->add_control(
 		'goonj_style',
 		array(
@@ -24,6 +24,7 @@ function goonj_customize_register( $wp_customize ) {
 			'section'     => 'goonj_style_section',
 			'type'        => 'radio',
 			'choices'     => array(
+				'gurukul'  => __( 'Gurukul — maroon & bronze from the logo, Marcellus + Plus Jakarta Sans', 'goonjtheme' ),
 				'peacock'  => __( 'Peacock & Marigold — teal, marigold, Plus Jakarta Sans', 'goonjtheme' ),
 				'midnight' => __( 'Midnight & Brass — indigo, brass, Archivo', 'goonjtheme' ),
 				'coral'    => __( 'Charcoal & Coral — charcoal, coral, Instrument Serif + Inter', 'goonjtheme' ),

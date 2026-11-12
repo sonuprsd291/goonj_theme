@@ -11,8 +11,7 @@
 	<div class="container site-footer__grid">
 		<div class="site-footer__brand">
 			<a class="brand brand--light" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span>
-				<span class="brand__name">Goonj<small><?php esc_html_e( 'The Guitar Gurukul', 'goonjtheme' ); ?></small></span>
+				<?php goonj_logo_img( 'light', 'full', 'brand__img brand__img--footer' ); ?>
 			</a>
 			<p lang="hi" class="site-footer__hindi">गूंज - द गिटार गुरुकुल</p>
 			<p><?php echo esc_html( 'Guitar, keys, vocals, production and DJing — taught by working musicians. Online and at our studio' . goonj_loc( ' in %s' ) . '.' ); ?></p>

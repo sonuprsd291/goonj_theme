@@ -51,8 +51,8 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 			</div>
 		</div>
 
-		<div class="hm-shots" aria-hidden="<?php echo goonj_has_photo( 'hero_1' ) ? 'false' : 'true'; ?>">
-			<div class="hm-shots__main"><?php goonj_photo( 'hero_1', 'large' ); ?></div>
+		<div class="hm-shots">
+			<div class="hm-shots__main"><?php goonj_photo( 'hero_1', 'large', '', true ); ?></div>
 			<div class="hm-shots__small"><?php goonj_photo( 'hero_2', 'medium_large' ); ?></div>
 			<span class="hm-shots__tag"><span class="hm-sound__dot is-live" aria-hidden="true"></span><?php echo esc_html( 'Studio' . goonj_loc( ' in %s' ) ); ?></span>
 		</div>
@@ -200,15 +200,25 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 			<p><?php echo esc_html( 'Classes at our studio' . goonj_loc( ' in %s' ) . '.' ); ?></p>
 		</div>
 		<div class="hm-gallery">
-			<?php
-			$slots = goonj_photo_slots();
-			foreach ( array( 'studio_1', 'studio_2', 'studio_3', 'studio_4' ) as $i => $slot ) :
-				?>
-				<figure class="hm-gallery__item hm-gallery__item--<?php echo (int) $i + 1; ?>">
-					<?php goonj_photo( $slot, 0 === $i ? 'large' : 'medium_large' ); ?>
-					<figcaption><?php echo esc_html( $slots[ $slot ][2] ); ?></figcaption>
+			<?php $slots = goonj_photo_slots(); ?>
+			<figure class="hm-gallery__item hm-gallery__item--1">
+				<?php goonj_photo( 'studio_1', 'large' ); ?>
+				<figcaption><?php echo esc_html( $slots['studio_1'][2] ); ?></figcaption>
+			</figure>
+			<figure class="hm-gallery__item hm-gallery__item--2">
+				<?php goonj_photo( 'studio_2', 'medium_large' ); ?>
+				<figcaption><?php echo esc_html( $slots['studio_2'][2] ); ?></figcaption>
+			</figure>
+			<?php if ( goonj_has_photo( 'studio_3', false ) ) : ?>
+				<figure class="hm-gallery__item hm-gallery__item--3">
+					<?php goonj_photo( 'studio_3', 'medium_large' ); ?>
+					<figcaption><?php echo esc_html( $slots['studio_3'][2] ); ?></figcaption>
 				</figure>
-			<?php endforeach; ?>
+			<?php else : ?>
+				<figure class="hm-gallery__item hm-gallery__item--3 hm-gallery__brand">
+					<?php goonj_logo_img( 'light', 'full', 'hm-gallery__logo' ); ?>
+				</figure>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>
