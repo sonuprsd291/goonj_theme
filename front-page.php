@@ -20,7 +20,7 @@ foreach ( $instructors as $ins ) {
 	<div class="container hero__grid">
 		<div class="hero__copy">
 			<p class="eyebrow eyebrow--light"><?php esc_html_e( 'The Guitar Gurukul · Online & Offline', 'goonjtheme' ); ?></p>
-			<h1 class="hero__title"><?php echo wp_kses( __( 'Learn music that <em>resonates</em>.', 'goonjtheme' ), array( 'em' => array() ) ); ?></h1>
+			<h1 class="hero__title"><?php echo wp_kses( sprintf( 'Guitar &amp; music classes%s that <em>resonate</em>.', esc_html( goonj_loc() ) ), array( 'em' => array() ) ); ?></h1>
 			<p class="hero__lead"><?php esc_html_e( 'Guitar, keys, vocals, production and DJing — taught by certified, working musicians. Join a small group or go 1-on-1, at our studio or from home.', 'goonjtheme' ); ?></p>
 			<div class="hero__actions">
 				<a class="btn btn--primary btn--lg" href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'Explore courses', 'goonjtheme' ); ?> <?php goonj_e_icon( 'arrow' ); ?></a>
@@ -94,6 +94,22 @@ foreach ( $instructors as $ins ) {
 			<p><?php esc_html_e( 'We provide instruments to our students — so you can learn first and buy later, once you know what suits you.', 'goonjtheme' ); ?></p>
 		</div>
 		<button class="btn btn--primary btn--lg" type="button" data-open-instrument><?php esc_html_e( 'Request an instrument', 'goonjtheme' ); ?></button>
+	</div>
+</section>
+
+<!-- SEO intro -->
+<section class="section">
+	<div class="container seo-intro">
+		<div class="seo-intro__head">
+			<p class="eyebrow"><?php esc_html_e( 'Goonj The Guitar Gurukul', 'goonjtheme' ); ?></p>
+			<h2 class="section__title"><?php echo esc_html( sprintf( 'A music school%s for every kind of learner', goonj_loc( ' in %s' ) ) ); ?></h2>
+		</div>
+		<div class="seo-intro__body prose">
+			<p><?php echo wp_kses_post( sprintf( 'Goonj The Guitar Gurukul offers <strong>guitar classes%1$s</strong> along with <a href="%2$s">electric guitar</a>, <a href="%3$s">ukulele</a>, <a href="%4$s">keyboard</a>, <a href="%5$s">piano</a>, <a href="%6$s">singing</a>, <a href="%7$s">music production</a>, <a href="%8$s">DJ training</a> and <a href="%9$s">music theory</a>. Every course is available as <strong>offline classes at our studio</strong> and as <strong>live online music classes</strong>, so you can learn from anywhere.', esc_html( goonj_loc() ), esc_url( home_url( '/courses/electric-guitar/' ) ), esc_url( home_url( '/courses/ukulele/' ) ), esc_url( home_url( '/courses/keyboard/' ) ), esc_url( home_url( '/courses/piano/' ) ), esc_url( home_url( '/courses/vocals/' ) ), esc_url( home_url( '/courses/music-production/' ) ), esc_url( home_url( '/courses/dj-course/' ) ), esc_url( home_url( '/courses/western-music-theory/' ) ) ) ); ?></p>
+			<p><?php echo wp_kses_post( '<strong>Guitar lessons for beginners</strong> start with posture, tuning and your first chords, and progress to strumming, fingerpicking, barre chords and lead guitar. Our <strong>electric guitar classes</strong> are led by a Rockschool London certified guitarist, and our <strong>keyboard, piano and Western vocal classes</strong> by a Gandharva Mahavidyalaya graduate who has taught 300+ students.' ); ?></p>
+			<p><?php echo wp_kses_post( 'Prefer singing? Choose <strong>classical or Western vocal classes</strong> to build pitch, breath control and range. Want to create music? Our <strong>music production course</strong> teaches DAW, recording, arrangement and mixing, and our <strong>DJ course</strong> runs in Beginner, Intermediate and Advanced levels with a DJ who has managed celebrity events.' ); ?></p>
+			<p><?php echo wp_kses_post( 'Learn in a <strong>small group of up to 4 students</strong> from ₹2,500 per month, or take <strong>1-on-1 music classes</strong> from ₹650 per class. And if you don’t own an instrument yet, <strong>we provide one</strong>.' ); ?></p>
+		</div>
 	</div>
 </section>
 
@@ -184,32 +200,39 @@ foreach ( $instructors as $ins ) {
 	<div class="container container--narrow">
 		<div class="section__head section__head--center">
 			<p class="eyebrow"><?php esc_html_e( 'FAQ', 'goonjtheme' ); ?></p>
-			<h2 class="section__title"><?php esc_html_e( 'Good questions', 'goonjtheme' ); ?></h2>
+			<h2 class="section__title"><?php esc_html_e( 'Music classes — frequently asked questions', 'goonjtheme' ); ?></h2>
 		</div>
-		<div class="faq">
-			<details>
-				<summary><?php esc_html_e( 'Are classes online or offline?', 'goonjtheme' ); ?></summary>
-				<p><?php esc_html_e( 'Both. Every course is available online and at our studio — choose whatever fits your routine.', 'goonjtheme' ); ?></p>
-			</details>
-			<details>
-				<summary><?php esc_html_e( 'I don’t have an instrument. Can I still join?', 'goonjtheme' ); ?></summary>
-				<p><?php esc_html_e( 'Yes. We provide instruments to our students, so you can start learning right away and buy one later.', 'goonjtheme' ); ?> <button type="button" class="link-btn link-btn--accent" data-open-instrument><?php esc_html_e( 'Request an instrument', 'goonjtheme' ); ?></button></p>
-			</details>
-			<details>
-				<summary><?php esc_html_e( 'What is the difference between group and individual classes?', 'goonjtheme' ); ?></summary>
-				<p><?php esc_html_e( 'Group classes have a maximum of 4 students and are the most affordable way to learn. Individual (1-on-1) classes give you the mentor’s full attention and a fully personalised plan.', 'goonjtheme' ); ?></p>
-			</details>
-			<details>
-				<summary><?php esc_html_e( 'How long is the DJ course?', 'goonjtheme' ); ?></summary>
-				<p><?php esc_html_e( 'It runs in three levels: Beginner (1 month), Intermediate (2 months) and Advanced (2.5 months).', 'goonjtheme' ); ?></p>
-			</details>
-			<details>
-				<summary><?php esc_html_e( 'I’m a complete beginner. Is that okay?', 'goonjtheme' ); ?></summary>
-				<p><?php esc_html_e( 'Absolutely. Most of our students start from zero. Your mentor will begin at your level and build up step by step.', 'goonjtheme' ); ?></p>
-			</details>
-		</div>
+		<?php goonj_render_faqs( goonj_home_faqs() ); ?>
 	</div>
 </section>
+
+<?php
+$latest = get_posts( array( 'numberposts' => 3 ) );
+if ( $latest ) :
+	?>
+	<section class="section section--tint">
+		<div class="container">
+			<div class="section__head">
+				<div>
+					<p class="eyebrow"><?php esc_html_e( 'From the blog', 'goonjtheme' ); ?></p>
+					<h2 class="section__title"><?php esc_html_e( 'Tips for learning music', 'goonjtheme' ); ?></h2>
+				</div>
+				<?php if ( get_option( 'page_for_posts' ) ) : ?>
+					<a class="btn btn--ghost" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ); ?>"><?php esc_html_e( 'All articles', 'goonjtheme' ); ?> <?php goonj_e_icon( 'arrow' ); ?></a>
+				<?php endif; ?>
+			</div>
+			<div class="post-grid">
+				<?php
+				foreach ( $latest as $post ) : // phpcs:ignore WordPress.WP.GlobalVariablesOverride
+					setup_postdata( $post );
+					get_template_part( 'template-parts/post-card' );
+				endforeach;
+				wp_reset_postdata();
+				?>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>
 
 <?php get_template_part( 'template-parts/cta-band' ); ?>
 

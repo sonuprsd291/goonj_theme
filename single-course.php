@@ -22,7 +22,7 @@ while ( have_posts() ) :
 					<span aria-hidden="true">/</span>
 					<a href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'Courses', 'goonjtheme' ); ?></a>
 				</nav>
-				<h1 class="page-hero__title"><?php the_title(); ?></h1>
+				<h1 class="page-hero__title"><?php echo esc_html( $c['keyword'] . goonj_loc() ); ?></h1>
 				<?php if ( $c['tagline'] ) : ?>
 					<p class="page-hero__lead"><?php echo esc_html( $c['tagline'] ); ?></p>
 				<?php endif; ?>
@@ -87,12 +87,12 @@ while ( have_posts() ) :
 				<?php endif; ?>
 
 				<?php if ( get_the_content() ) : ?>
-					<div class="prose">
+					<div class="prose prose--course">
 						<?php the_content(); ?>
 					</div>
 				<?php endif; ?>
 
-				<?php if ( $c['highlights'] ) : ?>
+				<?php if ( $c['highlights'] && ! get_the_content() ) : ?>
 					<h2 class="h3"><?php esc_html_e( 'What you’ll learn', 'goonjtheme' ); ?></h2>
 					<ul class="learn-list">
 						<?php foreach ( $c['highlights'] as $h ) : ?>
@@ -142,7 +142,19 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
-	<section class="section section--tint" id="enquiry">
+	<?php if ( $c['faqs'] ) : ?>
+		<section class="section section--tint">
+			<div class="container container--narrow">
+				<div class="section__head section__head--center">
+					<p class="eyebrow"><?php esc_html_e( 'FAQ', 'goonjtheme' ); ?></p>
+					<h2 class="section__title"><?php /* translators: %s: course keyword */ printf( esc_html__( '%s — common questions', 'goonjtheme' ), esc_html( $c['keyword'] ) ); ?></h2>
+				</div>
+				<?php goonj_render_faqs( $c['faqs'] ); ?>
+			</div>
+		</section>
+	<?php endif; ?>
+
+	<section class="section<?php echo $c['faqs'] ? '' : ' section--tint'; ?>" id="enquiry">
 		<div class="container enquiry-layout">
 			<div>
 				<p class="eyebrow"><?php esc_html_e( 'Enquire', 'goonjtheme' ); ?></p>

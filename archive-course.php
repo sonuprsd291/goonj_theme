@@ -12,7 +12,7 @@ $terms = get_terms( array( 'taxonomy' => 'course_category', 'hide_empty' => true
 <section class="page-hero">
 	<div class="container">
 		<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Courses', 'goonjtheme' ); ?></p>
-		<h1 class="page-hero__title"><?php esc_html_e( 'Find the course that fits you', 'goonjtheme' ); ?></h1>
+		<h1 class="page-hero__title"><?php echo esc_html( sprintf( 'Music courses & fees%s', goonj_loc() ) ); ?></h1>
 		<p class="page-hero__lead"><?php esc_html_e( 'Every course runs online and offline. Learn in a small group or 1-on-1 — and if you don’t own an instrument, we’ll provide one.', 'goonjtheme' ); ?></p>
 	</div>
 	<div class="rings rings--hero" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -93,6 +93,17 @@ $terms = get_terms( array( 'taxonomy' => 'course_category', 'hide_empty' => true
 				</tbody>
 			</table>
 		</div>
+	</div>
+</section>
+
+<section class="section">
+	<div class="container container--narrow prose prose--lg">
+		<h2><?php esc_html_e( 'How to choose the right music course', 'goonjtheme' ); ?></h2>
+		<p><?php echo wp_kses_post( 'If you want to sing along to your favourite songs, start with <strong>acoustic guitar</strong> or <strong>ukulele</strong> — ukulele is the quickest to pick up, guitar the most versatile. Love rock, blues and solos? Go straight to <strong>electric guitar</strong>. For melodies and chords on keys, choose <strong>keyboard</strong>; for a classical foundation and graded exams, choose <strong>piano</strong>.' ); ?></p>
+		<p><?php echo wp_kses_post( 'Want to improve your voice? Our <strong>vocal classes</strong> cover both classical and Western singing. If you want to create your own tracks, the <strong>music production course</strong> teaches recording, arrangement and mixing, while the <strong>DJ course</strong> trains you to mix and perform live. <strong>Western music theory</strong> pairs well with any instrument and helps you progress faster.' ); ?></p>
+		<h2><?php esc_html_e( 'Group or 1-on-1?', 'goonjtheme' ); ?></h2>
+		<p><?php echo wp_kses_post( '<strong>Group classes</strong> (maximum 4 students) are the most affordable way to learn — from ₹2,500 per month — and you get to play alongside others. <strong>Individual classes</strong> give you your mentor’s full attention, flexible pacing and a fully personalised plan, from ₹650 per class.' ); ?></p>
+		<p><?php echo wp_kses_post( 'Still not sure? <a href="' . esc_url( goonj_page_url( 'contact' ) ) . '#enquiry">Send us an enquiry</a> or WhatsApp us and we will recommend the right course, batch and instructor.' ); ?></p>
 	</div>
 </section>
 

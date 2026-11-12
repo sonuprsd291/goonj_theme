@@ -151,8 +151,91 @@ function goonj_seed() {
 		update_option( 'blogdescription', 'Music Classes — Online & Offline' );
 	}
 
+	update_option( 'blogname', 'Goonj The Guitar Gurukul' );
 	update_option( 'goonj_seeded', GOONJ_VERSION );
+	goonj_apply_content();
+	update_option( 'goonj_db_version', '1.0.3' );
 	flush_rewrite_rules();
+}
+
+/**
+ * Fill long-form content, FAQs, keywords, bios, About text and blog articles.
+ * Only fills empty fields or untouched default text — never overwrites the client's edits.
+ */
+function goonj_apply_content() {
+	list( $instructors ) = goonj_seed_data();
+
+	foreach ( goonj_course_content() as $slug => $c ) {
+		$p = get_page_by_path( $slug, OBJECT, 'course' );
+		if ( ! $p ) {
+			continue;
+		}
+		if ( '' === trim( $p->post_content ) ) {
+			wp_update_post( array( 'ID' => $p->ID, 'post_content' => goonj_blocks( $c['body'] ) ) );
+		}
+		if ( '' === (string) get_post_meta( $p->ID, '_goonj_keyword', true ) ) {
+			update_post_meta( $p->ID, '_goonj_keyword', $c['keyword'] );
+		}
+		if ( '' === (string) get_post_meta( $p->ID, '_goonj_faqs', true ) ) {
+			update_post_meta( $p->ID, '_goonj_faqs', goonj_faqs_to_text( $c['faqs'] ) );
+		}
+	}
+
+	foreach ( goonj_instructor_bios() as $slug => $bio ) {
+		$p = get_page_by_path( $slug, OBJECT, 'instructor' );
+		if ( $p && ( '' === trim( $p->post_content ) || ( isset( $instructors[ $slug ] ) && trim( $p->post_content ) === $instructors[ $slug ]['content'] ) ) ) {
+			wp_update_post( array( 'ID' => $p->ID, 'post_content' => $bio ) );
+		}
+	}
+
+	$about = get_page_by_path( 'about' );
+	if ( $about && ( '' === trim( $about->post_content ) || false !== strpos( $about->post_content, 'We are a team of working musicians and certified teachers covering guitar' ) ) ) {
+		wp_update_post( array( 'ID' => $about->ID, 'post_content' => goonj_about_content() ) );
+	}
+
+	// Blog articles.
+	$author = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) );
+	foreach ( goonj_blog_posts() as $slug => $post ) {
+		if ( get_page_by_path( $slug, OBJECT, 'post' ) ) {
+			continue;
+		}
+		wp_insert_post(
+			array(
+				'post_type'    => 'post',
+				'post_status'  => 'publish',
+				'post_name'    => $slug,
+				'post_title'   => $post['title'],
+				'post_excerpt' => $post['excerpt'],
+				'post_content' => goonj_blocks( $post['body'] ),
+				'post_author'  => $author ? (int) $author[0] : 1,
+			)
+		);
+	}
+	$hello = get_page_by_path( 'hello-world', OBJECT, 'post' );
+	if ( $hello && false !== strpos( $hello->post_content, 'Welcome to WordPress' ) ) {
+		wp_trash_post( $hello->ID );
+	}
+
+	// Blog page as posts page, added to the primary menu.
+	if ( ! (int) get_option( 'page_for_posts' ) ) {
+		$blog = get_page_by_path( 'blog' );
+		$blog_id = $blog ? $blog->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Blog', 'post_name' => 'blog' ) );
+		if ( $blog_id && ! is_wp_error( $blog_id ) ) {
+			update_option( 'page_for_posts', $blog_id );
+			$locations = get_theme_mod( 'nav_menu_locations', array() );
+			if ( ! empty( $locations['primary'] ) ) {
+				$has = false;
+				foreach ( (array) wp_get_nav_menu_items( $locations['primary'] ) as $item ) {
+					if ( (int) $item->object_id === (int) $blog_id ) {
+						$has = true;
+					}
+				}
+				if ( ! $has ) {
+					wp_update_nav_menu_item( $locations['primary'], 0, array( 'menu-item-object-id' => $blog_id, 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+				}
+			}
+		}
+	}
 }
 add_action( 'after_switch_theme', 'goonj_seed' );
 // Also seed on first admin visit — covers sites where the theme was already active when this code was deployed.
@@ -177,6 +260,10 @@ function goonj_migrate() {
 			update_option( 'blogdescription', 'Music Classes — Online & Offline' );
 		}
 		update_option( 'goonj_db_version', '1.0.2' );
+	}
+	if ( get_option( 'goonj_seeded' ) && version_compare( (string) get_option( 'goonj_db_version' ), '1.0.3', '<' ) ) {
+		goonj_apply_content();
+		update_option( 'goonj_db_version', '1.0.3' );
 	}
 }
 add_action( 'admin_init', 'goonj_migrate', 20 );

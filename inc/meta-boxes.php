@@ -48,6 +48,11 @@ function goonj_course_box( $post ) {
 	</style>
 	<div class="goonj-mb">
 		<p class="full">
+			<label for="goonj_keyword"><?php esc_html_e( 'SEO keyword / page heading', 'goonjtheme' ); ?></label>
+			<input type="text" id="goonj_keyword" name="goonj[keyword]" value="<?php echo esc_attr( get_post_meta( $post->ID, '_goonj_keyword', true ) ); ?>" placeholder="e.g. Guitar Classes">
+			<span class="hint"><?php esc_html_e( 'Used as the H1 and page title. The city from Customizer is added automatically (e.g. "Guitar Classes in Delhi").', 'goonjtheme' ); ?></span>
+		</p>
+		<p class="full">
 			<label for="goonj_tagline"><?php esc_html_e( 'Tagline (shown on cards)', 'goonjtheme' ); ?></label>
 			<input type="text" id="goonj_tagline" name="goonj[tagline]" value="<?php echo esc_attr( $c['tagline'] ); ?>" placeholder="e.g. Chords, strumming and your first songs">
 		</p>
@@ -104,6 +109,11 @@ function goonj_course_box( $post ) {
 			<label for="goonj_highlights"><?php esc_html_e( 'What you will learn — one point per line', 'goonjtheme' ); ?></label>
 			<textarea id="goonj_highlights" name="goonj[highlights]" rows="5"><?php echo esc_textarea( $highlights ); ?></textarea>
 		</p>
+		<p class="full">
+			<label for="goonj_faqs"><?php esc_html_e( 'FAQs — question on one line, answer on the next, blank line between FAQs', 'goonjtheme' ); ?></label>
+			<textarea id="goonj_faqs" name="goonj[faqs]" rows="8"><?php echo esc_textarea( get_post_meta( $post->ID, '_goonj_faqs', true ) ); ?></textarea>
+			<span class="hint"><?php esc_html_e( 'Shown on the course page and added to Google FAQ structured data.', 'goonjtheme' ); ?></span>
+		</p>
 	</div>
 	<script>
 		(function(){var s=document.getElementById('goonj_pricing_type');function u(){document.querySelectorAll('.goonj-pricing').forEach(function(el){el.hidden=el.dataset.type!==s.value;});}s.addEventListener('change',u);u();})();
@@ -135,7 +145,7 @@ function goonj_save_meta( $post_id, $post ) {
 	$in = isset( $_POST['goonj'] ) ? wp_unslash( $_POST['goonj'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 
 	if ( 'course' === $post->post_type ) {
-		$text = array( 'tagline', 'icon', 'pricing_type', 'group_unit', 'individual_unit' );
+		$text = array( 'keyword', 'tagline', 'icon', 'pricing_type', 'group_unit', 'individual_unit' );
 		foreach ( $text as $k ) {
 			update_post_meta( $post_id, '_goonj_' . $k, isset( $in[ $k ] ) ? sanitize_text_field( $in[ $k ] ) : '' );
 		}
@@ -146,6 +156,7 @@ function goonj_save_meta( $post_id, $post ) {
 			update_post_meta( $post_id, '_goonj_' . $k, empty( $in[ $k ] ) ? 0 : 1 );
 		}
 		update_post_meta( $post_id, '_goonj_levels', isset( $in['levels'] ) ? sanitize_textarea_field( $in['levels'] ) : '' );
+		update_post_meta( $post_id, '_goonj_faqs', isset( $in['faqs'] ) ? sanitize_textarea_field( $in['faqs'] ) : '' );
 		update_post_meta( $post_id, '_goonj_highlights', isset( $in['highlights'] ) ? sanitize_textarea_field( $in['highlights'] ) : '' );
 		update_post_meta( $post_id, '_goonj_instructors', isset( $in['instructors'] ) ? array_map( 'absint', (array) $in['instructors'] ) : array() );
 	}

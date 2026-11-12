@@ -28,6 +28,7 @@ function goonj_defaults() {
 		'popup_enabled' => 1,
 		'popup_delay'   => 15,
 		'country_code'  => '91',
+		'city'          => '',
 	);
 }
 
@@ -120,6 +121,8 @@ function goonj_course( $post_id = null ) {
 		'instrument'       => (bool) $m( 'instrument', 1 ),
 		'highlights'       => array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\n/', (string) $m( 'highlights' ) ) ) ) ),
 		'instructors'      => $instructors,
+		'keyword'          => $m( 'keyword', get_the_title( $post_id ) ),
+		'faqs'             => goonj_parse_faqs( $m( 'faqs' ) ),
 	);
 }
 
@@ -263,4 +266,63 @@ function goonj_instrument_options() {
 		}
 	}
 	return $out;
+}
+
+/**
+ * " in {City}" when a city is set in Customizer, else "".
+ */
+function goonj_loc( $format = ' in %s' ) {
+	$city = trim( (string) goonj_opt( 'city' ) );
+	return $city ? sprintf( $format, $city ) : '';
+}
+
+/**
+ * Parse FAQ textarea: blocks separated by blank lines; first line = question, rest = answer.
+ */
+function goonj_parse_faqs( $raw ) {
+	$out = array();
+	foreach ( preg_split( '/\R\s*\R/', trim( (string) $raw ) ) as $block ) {
+		$lines = preg_split( '/\R/', trim( $block ), 2 );
+		if ( count( $lines ) === 2 && trim( $lines[0] ) && trim( $lines[1] ) ) {
+			$out[] = array( 'q' => trim( $lines[0] ), 'a' => trim( $lines[1] ) );
+		}
+	}
+	return $out;
+}
+
+/**
+ * Build FAQ textarea string from array( array( q, a ) ).
+ */
+function goonj_faqs_to_text( $faqs ) {
+	return implode( "\n\n", array_map( function ( $f ) { return $f[0] . "\n" . $f[1]; }, $faqs ) );
+}
+
+/**
+ * Render FAQ list (details/summary).
+ */
+function goonj_render_faqs( $faqs ) {
+	if ( ! $faqs ) {
+		return;
+	}
+	echo '<div class="faq">';
+	foreach ( $faqs as $f ) {
+		printf( '<details><summary>%s</summary><p>%s</p></details>', esc_html( $f['q'] ), wp_kses_post( $f['a'] ) );
+	}
+	echo '</div>';
+}
+
+/**
+ * Home page FAQs (also output as FAQPage schema).
+ */
+function goonj_home_faqs() {
+	return array(
+		array( 'q' => 'Are your music classes online or offline?', 'a' => 'Both. Every course — guitar, electric guitar, ukulele, keyboard, piano, vocals, music production, DJ and music theory — is available at our studio and as live online classes.' ),
+		array( 'q' => 'I don’t have an instrument. Can I still join?', 'a' => 'Yes. We provide instruments to our students, so you can start learning right away and buy your own instrument later.' ),
+		array( 'q' => 'What are the fees for guitar classes?', 'a' => 'Group guitar classes are ₹3,000 per month in a batch of 4 students. Individual (1-on-1) guitar classes are ₹750 per class.' ),
+		array( 'q' => 'What is the difference between group and individual classes?', 'a' => 'Group classes have a maximum of 4 students and are the most affordable way to learn. Individual classes give you the mentor’s full attention and a fully personalised plan.' ),
+		array( 'q' => 'How long is the DJ course and what does it cost?', 'a' => 'The DJ course has three levels: Beginner (1 month, ₹25,000), Intermediate (2 months, ₹35,000) and Advanced (2.5 months, ₹45,000).' ),
+		array( 'q' => 'I’m a complete beginner. Is that okay?', 'a' => 'Absolutely. Most of our students start from zero. Your mentor begins at your level and builds up step by step.' ),
+		array( 'q' => 'Do you teach classical singing?', 'a' => 'Yes. We offer classical vocals as well as Western vocals, taught by experienced vocal mentors.' ),
+		array( 'q' => 'Who are the instructors?', 'a' => 'Our mentors include Tarun Kudia (Rockschool London certified guitarist), Mayank Shanker (Gandharva Mahavidyalaya graduate, 300+ students), Malay Biswas (8 years, students across India) and DJ RudeFlex (Rishabh), who has managed celebrity events.' ),
+	);
 }

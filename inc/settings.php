@@ -16,6 +16,7 @@ function goonj_customize_register( $wp_customize ) {
 
 	$wp_customize->add_section( 'goonj_contact', array( 'title' => __( 'Contact Details', 'goonjtheme' ), 'panel' => 'goonj_panel' ) );
 	$contact = array(
+		'city'       => array( __( 'City / area (for SEO, e.g. "Delhi" → "Guitar Classes in Delhi")', 'goonjtheme' ), 'text' ),
 		'phone_1'    => array( __( 'Phone 1', 'goonjtheme' ), 'text' ),
 		'phone_2'    => array( __( 'Phone 2', 'goonjtheme' ), 'text' ),
 		'whatsapp_1' => array( __( 'WhatsApp 1 (10 digits)', 'goonjtheme' ), 'text' ),
