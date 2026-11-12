@@ -1,0 +1,46 @@
+<?php
+/**
+ * Customizer: Appearance → Customize → Goonj Settings.
+ *
+ * @package goonjtheme
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function goonj_customize_register( $wp_customize ) {
+	$d = goonj_defaults();
+
+	$wp_customize->add_panel( 'goonj_panel', array( 'title' => __( 'Goonj Settings', 'goonjtheme' ), 'priority' => 30 ) );
+
+	$wp_customize->add_section( 'goonj_contact', array( 'title' => __( 'Contact Details', 'goonjtheme' ), 'panel' => 'goonj_panel' ) );
+	$contact = array(
+		'phone_1'    => array( __( 'Phone 1', 'goonjtheme' ), 'text' ),
+		'phone_2'    => array( __( 'Phone 2', 'goonjtheme' ), 'text' ),
+		'whatsapp_1' => array( __( 'WhatsApp 1 (10 digits)', 'goonjtheme' ), 'text' ),
+		'whatsapp_2' => array( __( 'WhatsApp 2 (10 digits)', 'goonjtheme' ), 'text' ),
+		'email'      => array( __( 'Email (enquiries are sent here)', 'goonjtheme' ), 'email' ),
+		'address'    => array( __( 'Studio address', 'goonjtheme' ), 'textarea' ),
+		'hours'      => array( __( 'Class timings', 'goonjtheme' ), 'text' ),
+		'map_embed'  => array( __( 'Google Maps embed URL (src only)', 'goonjtheme' ), 'url' ),
+	);
+	foreach ( $contact as $key => $cfg ) {
+		$sanitize = 'email' === $cfg[1] ? 'sanitize_email' : ( 'url' === $cfg[1] ? 'esc_url_raw' : ( 'textarea' === $cfg[1] ? 'sanitize_textarea_field' : 'sanitize_text_field' ) );
+		$wp_customize->add_setting( 'goonj_' . $key, array( 'default' => $d[ $key ], 'sanitize_callback' => $sanitize ) );
+		$wp_customize->add_control( 'goonj_' . $key, array( 'label' => $cfg[0], 'section' => 'goonj_contact', 'type' => $cfg[1] ) );
+	}
+
+	$wp_customize->add_section( 'goonj_social', array( 'title' => __( 'Social Links', 'goonjtheme' ), 'panel' => 'goonj_panel' ) );
+	foreach ( array( 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'facebook' => 'Facebook' ) as $key => $label ) {
+		$wp_customize->add_setting( 'goonj_' . $key, array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp_customize->add_control( 'goonj_' . $key, array( 'label' => $label . ' URL', 'section' => 'goonj_social', 'type' => 'url' ) );
+	}
+
+	$wp_customize->add_section( 'goonj_popup', array( 'title' => __( 'Instrument Popup', 'goonjtheme' ), 'panel' => 'goonj_panel' ) );
+	$wp_customize->add_setting( 'goonj_popup_enabled', array( 'default' => 1, 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control( 'goonj_popup_enabled', array( 'label' => __( 'Auto-open popup once per visit', 'goonjtheme' ), 'section' => 'goonj_popup', 'type' => 'checkbox' ) );
+	$wp_customize->add_setting( 'goonj_popup_delay', array( 'default' => 15, 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control( 'goonj_popup_delay', array( 'label' => __( 'Delay before auto-open (seconds)', 'goonjtheme' ), 'section' => 'goonj_popup', 'type' => 'number' ) );
+}
+add_action( 'customize_register', 'goonj_customize_register' );

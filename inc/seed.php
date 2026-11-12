@@ -1,0 +1,168 @@
+<?php
+/**
+ * One-time content import on theme activation: instructors, courses, pages, menu.
+ * Safe to re-run: existing items (matched by slug) are never overwritten.
+ *
+ * @package goonjtheme
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function goonj_seed_data() {
+	$instructors = array(
+		'tarun-kudia'    => array(
+			'title'   => 'Tarun Kudia',
+			'role'    => 'Electric Guitar & Music Theory',
+			'exp'     => 7,
+			'creds'   => "Certified guitarist — Rockschool London\nHas taught students from overseas",
+			'content' => 'Tarun is a Rockschool London certified guitarist who brings rock, blues and contemporary styles into every lesson. He pairs hands-on technique with solid music theory so students understand what they play, not just how to play it.',
+		),
+		'mayank-shanker' => array(
+			'title'   => 'Mayank Shanker',
+			'role'    => 'Western Vocals, Keyboard, Piano & Music Production',
+			'exp'     => 12,
+			'creds'   => "Graduate — Gandharva Mahavidyalaya\n300+ students taught",
+			'content' => 'With over a decade of teaching, Mayank has guided 300+ students across vocals, keys and production. A Gandharva Mahavidyalaya graduate, he blends classical discipline with modern Western and studio techniques.',
+		),
+		'malay-biswas'   => array(
+			'title'   => 'Malay Biswas',
+			'role'    => 'Acoustic Guitar, Ukulele & Classical Vocals',
+			'exp'     => 8,
+			'creds'   => 'Has taught students from all over India',
+			'content' => 'Malay has taught learners from all over India, online and in person. His patient, step-by-step approach makes acoustic guitar, ukulele and classical vocals approachable for complete beginners.',
+		),
+		'dj-rudeflex'    => array(
+			'title'   => 'DJ RudeFlex',
+			'role'    => 'DJ Course (aka Rishabh)',
+			'exp'     => 5,
+			'creds'   => 'Has managed celebrity events',
+			'content' => 'DJ RudeFlex (Rishabh) is a working DJ who has managed celebrity events. He teaches the real-world craft — beatmatching, mixing, reading a crowd and building sets that keep the floor moving.',
+		),
+	);
+
+	$class = function ( $group, $individual ) {
+		return array( 'pricing_type' => 'class', 'group_price' => $group, 'group_size' => 4, 'individual_price' => $individual, 'individual_unit' => 'per class' );
+	};
+
+	$courses = array(
+		'guitar'               => array( 'Guitar', 'guitar', 'Instruments', array( 'malay-biswas' ), true, $class( 3000, 750 ), 'Chords, strumming and your first full songs.', "Holding the guitar, posture and tuning\nOpen chords and smooth chord changes\nStrumming and fingerpicking patterns\nReading tabs and chord charts\nPlaying complete songs end to end" ),
+		'electric-guitar'      => array( 'Electric Guitar', 'electric-guitar', 'Instruments', array( 'tarun-kudia' ), true, $class( 3000, 750 ), 'Riffs, solos and tone — rock, blues and beyond.', "Power chords, riffs and palm muting\nScales and lead playing for solos\nBends, slides, vibrato and hammer-ons\nAmp, effects and tone basics\nRockschool-style grade preparation" ),
+		'ukulele'              => array( 'Ukulele', 'ukulele', 'Instruments', array( 'malay-biswas' ), true, $class( 2500, 650 ), 'The fastest way to start making music.', "Tuning and basic chord shapes\nIsland strum and rhythm patterns\nSinging while you play\nPopular songs from week one" ),
+		'keyboard'             => array( 'Keyboard', 'keyboard', 'Instruments', array( 'mayank-shanker' ), true, $class( 3000, 750 ), 'Play melodies and chords on day one.', "Finger technique and hand independence\nMajor and minor chords, inversions\nPlaying with rhythms and styles\nBollywood and Western songs\nReading basic notation" ),
+		'piano'                => array( 'Piano', 'piano', 'Instruments', array( 'mayank-shanker' ), true, $class( 3000, 750 ), 'Classical foundations with modern repertoire.', "Posture, touch and dynamics\nScales, arpeggios and sight-reading\nClassical and contemporary pieces\nGraded exam preparation" ),
+		'vocals'               => array( 'Vocals — Classical & Western', 'vocal', 'Vocals', array( 'mayank-shanker', 'malay-biswas' ), false, $class( 3000, 750 ), 'Train your voice — Hindustani classical or Western.', "Breathing, posture and voice care\nPitch, sur and riyaaz routines\nRange, control and expression\nClassical ragas or Western pop/rock styles\nPerformance and mic technique" ),
+		'music-production'     => array( 'Music Production', 'production', 'Production & DJ', array( 'mayank-shanker' ), false, array( 'pricing_type' => 'enquire' ), 'Make, mix and release your own tracks.', "DAW workflow and session setup\nBeat making and arrangement\nRecording vocals and instruments\nMixing basics and finishing a track" ),
+		'dj-course'            => array( 'DJ Course', 'dj', 'Production & DJ', array( 'dj-rudeflex' ), true, array( 'pricing_type' => 'levels', 'levels' => "Beginner | 1 Month | 25000\nIntermediate | 2 Months | 35000\nAdvanced | 2.5 Months | 45000" ), 'Beatmatch, mix and play real sets.', "DJ controller and mixer fundamentals\nBeatmatching, phrasing and transitions\nEQ, effects and loops\nBuilding and reading the crowd\nPlaying live sets and events" ),
+		'western-music-theory' => array( 'Western Music Theory', 'theory', 'Theory', array( 'tarun-kudia' ), false, $class( 3000, 750 ), 'Understand the music you play.', "Notes, intervals and scales\nChords, keys and progressions\nRhythm and time signatures\nEar training\nTheory exam preparation" ),
+	);
+
+	return array( $instructors, $courses );
+}
+
+function goonj_seed() {
+	if ( get_option( 'goonj_seeded' ) ) {
+		return;
+	}
+
+	goonj_register_post_types();
+	list( $instructors, $courses ) = goonj_seed_data();
+
+	$ids   = array();
+	$order = 0;
+	foreach ( $instructors as $slug => $i ) {
+		$existing = get_page_by_path( $slug, OBJECT, 'instructor' );
+		if ( $existing ) {
+			$ids[ $slug ] = $existing->ID;
+			continue;
+		}
+		$id = wp_insert_post( array( 'post_type' => 'instructor', 'post_status' => 'publish', 'post_title' => $i['title'], 'post_name' => $slug, 'post_content' => $i['content'], 'menu_order' => $order++ ) );
+		if ( $id && ! is_wp_error( $id ) ) {
+			$ids[ $slug ] = $id;
+			update_post_meta( $id, '_goonj_role', $i['role'] );
+			update_post_meta( $id, '_goonj_experience', $i['exp'] );
+			update_post_meta( $id, '_goonj_credentials', $i['creds'] );
+		}
+	}
+
+	$order = 0;
+	foreach ( $courses as $slug => $c ) {
+		list( $title, $icon, $cat, $teachers, $instrument, $pricing, $tagline, $highlights ) = $c;
+		if ( get_page_by_path( $slug, OBJECT, 'course' ) ) {
+			continue;
+		}
+		$id = wp_insert_post( array( 'post_type' => 'course', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => $slug, 'post_excerpt' => $tagline, 'menu_order' => $order++ ) );
+		if ( ! $id || is_wp_error( $id ) ) {
+			continue;
+		}
+		$meta = array_merge(
+			array( 'tagline' => $tagline, 'icon' => $icon, 'online' => 1, 'offline' => 1, 'instrument' => $instrument ? 1 : 0, 'highlights' => $highlights ),
+			$pricing
+		);
+		foreach ( $meta as $k => $v ) {
+			update_post_meta( $id, '_goonj_' . $k, $v );
+		}
+		update_post_meta( $id, '_goonj_instructors', array_values( array_filter( array_map( function ( $s ) use ( $ids ) { return isset( $ids[ $s ] ) ? $ids[ $s ] : 0; }, $teachers ) ) ) );
+		wp_set_object_terms( $id, $cat, 'course_category' );
+	}
+
+	// Pages.
+	$pages = array(
+		'home'    => array( 'Home', '' ),
+		'about'   => array( 'About', "<!-- wp:paragraph -->\n<p>Goonj (गूंज) means <em>echo</em> — the sound that stays with you long after the note is played. That is what we want music to be for every student who walks through our doors or joins us online.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>We are a team of working musicians and certified teachers covering guitar, ukulele, keyboard, piano, vocals, music production and DJing. Whether you want to strum your first chord, sing with confidence, produce your own track or play your first DJ set, we build a plan around your goals and your pace.</p>\n<!-- /wp:paragraph -->" ),
+		'contact' => array( 'Contact', '' ),
+	);
+	$page_ids = array();
+	foreach ( $pages as $slug => $p ) {
+		$existing = get_page_by_path( $slug );
+		$page_ids[ $slug ] = $existing ? $existing->ID : wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $p[0], 'post_name' => $slug, 'post_content' => $p[1] ) );
+	}
+
+	if ( ! empty( $page_ids['home'] ) && 'page' !== get_option( 'show_on_front' ) ) {
+		update_option( 'show_on_front', 'page' );
+		update_option( 'page_on_front', $page_ids['home'] );
+	}
+
+	if ( '/%postname%/' !== get_option( 'permalink_structure' ) && '' === get_option( 'permalink_structure' ) ) {
+		update_option( 'permalink_structure', '/%postname%/' );
+	}
+
+	// Primary menu.
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	if ( empty( $locations['primary'] ) ) {
+		$menu_id = wp_create_nav_menu( 'Goonj Primary' );
+		if ( ! is_wp_error( $menu_id ) ) {
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'Home', 'menu-item-url' => home_url( '/' ), 'menu-item-status' => 'publish', 'menu-item-type' => 'custom' ) );
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'Courses', 'menu-item-type' => 'post_type_archive', 'menu-item-object' => 'course', 'menu-item-status' => 'publish' ) );
+			wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-title' => 'Instructors', 'menu-item-type' => 'post_type_archive', 'menu-item-object' => 'instructor', 'menu-item-status' => 'publish' ) );
+			foreach ( array( 'about', 'contact' ) as $slug ) {
+				if ( ! empty( $page_ids[ $slug ] ) ) {
+					wp_update_nav_menu_item( $menu_id, 0, array( 'menu-item-object-id' => $page_ids[ $slug ], 'menu-item-object' => 'page', 'menu-item-type' => 'post_type', 'menu-item-status' => 'publish' ) );
+				}
+			}
+			$locations['primary'] = $menu_id;
+			$locations['footer']  = $menu_id;
+			set_theme_mod( 'nav_menu_locations', $locations );
+		}
+	}
+
+	if ( 'Just another WordPress site' === get_option( 'blogdescription' ) || '' === get_option( 'blogdescription' ) ) {
+		update_option( 'blogdescription', 'Music Academy — Online & Offline Classes' );
+	}
+
+	update_option( 'goonj_seeded', GOONJ_VERSION );
+	flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'goonj_seed' );
+
+/**
+ * Flush rewrites once after theme updates that change CPT slugs.
+ */
+function goonj_maybe_flush() {
+	if ( get_option( 'goonj_rewrite_version' ) !== GOONJ_VERSION ) {
+		flush_rewrite_rules();
+		update_option( 'goonj_rewrite_version', GOONJ_VERSION );
+	}
+}
+add_action( 'init', 'goonj_maybe_flush', 99 );

@@ -1,0 +1,266 @@
+<?php
+/**
+ * Helpers: settings access, formatting, icons, links.
+ *
+ * @package goonjtheme
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Default contact settings (from client brief).
+ */
+function goonj_defaults() {
+	return array(
+		'phone_1'       => '9971504973',
+		'phone_2'       => '8789543035',
+		'whatsapp_1'    => '9971504973',
+		'whatsapp_2'    => '8789543035',
+		'email'         => 'tarunkudia123@gmail.com',
+		'address'       => '',
+		'hours'         => '',
+		'map_embed'     => '',
+		'instagram'     => '',
+		'youtube'       => '',
+		'facebook'      => '',
+		'popup_enabled' => 1,
+		'popup_delay'   => 15,
+		'country_code'  => '91',
+	);
+}
+
+/**
+ * Get a theme setting (Customizer theme_mod with default).
+ */
+function goonj_opt( $key ) {
+	$defaults = goonj_defaults();
+	return get_theme_mod( 'goonj_' . $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' );
+}
+
+/**
+ * WhatsApp link with optional prefilled text.
+ */
+function goonj_wa_link( $text = '', $which = 1 ) {
+	$num = preg_replace( '/\D+/', '', goonj_opt( 'whatsapp_' . $which ) );
+	if ( strlen( $num ) === 10 ) {
+		$num = goonj_opt( 'country_code' ) . $num;
+	}
+	$url = 'https://wa.me/' . $num;
+	if ( $text ) {
+		$url .= '?text=' . rawurlencode( $text );
+	}
+	return $url;
+}
+
+function goonj_tel_link( $which = 1 ) {
+	$num = preg_replace( '/\D+/', '', goonj_opt( 'phone_' . $which ) );
+	return 'tel:+' . ( strlen( $num ) === 10 ? goonj_opt( 'country_code' ) . $num : $num );
+}
+
+/**
+ * Format phone as 99715 04973.
+ */
+function goonj_fmt_phone( $num ) {
+	$num = preg_replace( '/\D+/', '', $num );
+	return strlen( $num ) === 10 ? '+91 ' . substr( $num, 0, 5 ) . ' ' . substr( $num, 5 ) : $num;
+}
+
+/**
+ * Indian rupee formatting: 25000 -> ₹25,000.
+ */
+function goonj_inr( $amount ) {
+	$amount = (string) (int) preg_replace( '/[^\d]/', '', (string) $amount );
+	if ( '' === $amount || '0' === $amount ) {
+		return '';
+	}
+	$last3 = substr( $amount, -3 );
+	$rest  = substr( $amount, 0, -3 );
+	if ( '' !== $rest ) {
+		$rest  = preg_replace( '/\B(?=(\d{2})+(?!\d))/', ',', $rest );
+		$last3 = ',' . $last3;
+	}
+	return '₹' . $rest . $last3;
+}
+
+/**
+ * Course meta with defaults.
+ */
+function goonj_course( $post_id = null ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	$m       = function ( $k, $d = '' ) use ( $post_id ) {
+		$v = get_post_meta( $post_id, '_goonj_' . $k, true );
+		return ( '' === $v || null === $v ) ? $d : $v;
+	};
+
+	$levels = array();
+	foreach ( preg_split( '/\r\n|\n/', (string) $m( 'levels' ) ) as $line ) {
+		$parts = array_map( 'trim', explode( '|', $line ) );
+		if ( count( $parts ) >= 3 && '' !== $parts[0] ) {
+			$levels[] = array( 'name' => $parts[0], 'duration' => $parts[1], 'price' => $parts[2] );
+		}
+	}
+
+	$instructors = $m( 'instructors', array() );
+	$instructors = is_array( $instructors ) ? array_filter( array_map( 'absint', $instructors ) ) : array();
+
+	return array(
+		'tagline'          => $m( 'tagline' ),
+		'icon'             => $m( 'icon', 'note' ),
+		'pricing_type'     => $m( 'pricing_type', 'class' ),
+		'group_price'      => $m( 'group_price' ),
+		'group_size'       => $m( 'group_size', 4 ),
+		'group_unit'       => $m( 'group_unit' ),
+		'individual_price' => $m( 'individual_price' ),
+		'individual_unit'  => $m( 'individual_unit', 'per class' ),
+		'levels'           => $levels,
+		'online'           => (bool) $m( 'online', 1 ),
+		'offline'          => (bool) $m( 'offline', 1 ),
+		'instrument'       => (bool) $m( 'instrument', 1 ),
+		'highlights'       => array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\n/', (string) $m( 'highlights' ) ) ) ) ),
+		'instructors'      => $instructors,
+	);
+}
+
+/**
+ * Lowest visible price string for cards: "From ₹650 / class".
+ */
+function goonj_price_from( $c ) {
+	if ( 'levels' === $c['pricing_type'] && $c['levels'] ) {
+		$min = min( array_map( function ( $l ) { return (int) preg_replace( '/\D/', '', $l['price'] ); }, $c['levels'] ) );
+		return array( 'label' => __( 'From', 'goonjtheme' ), 'value' => goonj_inr( $min ), 'unit' => '' );
+	}
+	if ( 'class' === $c['pricing_type'] && $c['individual_price'] ) {
+		return array( 'label' => __( '1-on-1', 'goonjtheme' ), 'value' => goonj_inr( $c['individual_price'] ), 'unit' => '/ ' . str_replace( 'per ', '', $c['individual_unit'] ) );
+	}
+	return array( 'label' => '', 'value' => __( 'Enquire', 'goonjtheme' ), 'unit' => __( 'for pricing', 'goonjtheme' ) );
+}
+
+/**
+ * Instructor meta.
+ */
+function goonj_instructor( $post_id = null ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	return array(
+		'role'        => get_post_meta( $post_id, '_goonj_role', true ),
+		'experience'  => get_post_meta( $post_id, '_goonj_experience', true ),
+		'credentials' => array_values( array_filter( array_map( 'trim', preg_split( '/\r\n|\n/', (string) get_post_meta( $post_id, '_goonj_credentials', true ) ) ) ) ),
+	);
+}
+
+/**
+ * Courses an instructor teaches.
+ */
+function goonj_instructor_courses( $instructor_id ) {
+	$out = array();
+	$q   = get_posts( array( 'post_type' => 'course', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+	foreach ( $q as $p ) {
+		$c = goonj_course( $p->ID );
+		if ( in_array( (int) $instructor_id, $c['instructors'], true ) ) {
+			$out[] = $p;
+		}
+	}
+	return $out;
+}
+
+/**
+ * Initials avatar for instructors without a photo.
+ */
+function goonj_avatar( $post_id, $size = 'goonj-portrait' ) {
+	if ( has_post_thumbnail( $post_id ) ) {
+		return get_the_post_thumbnail( $post_id, $size, array( 'loading' => 'lazy', 'decoding' => 'async' ) );
+	}
+	$name     = get_the_title( $post_id );
+	$clean    = trim( preg_replace( '/^DJ\s+/i', '', $name ) );
+	$words    = preg_split( '/\s+/', $clean );
+	$initials = strtoupper( substr( $words[0], 0, 1 ) . ( isset( $words[1] ) ? substr( $words[1], 0, 1 ) : '' ) );
+	return '<span class="avatar-fallback" aria-hidden="true"><span>' . esc_html( $initials ) . '</span></span>';
+}
+
+/**
+ * Inline SVG icons (stroke-based, inherit currentColor).
+ */
+function goonj_icon( $name, $class = 'icon' ) {
+	$p = array(
+		'guitar'          => '<path d="M14.5 9.5 20 4"/><path d="m18 2 4 4"/><path d="M11.7 8.3a4 4 0 0 0-5.6.6 3 3 0 0 1-2.2 1.1A3 3 0 0 0 2 15.6l6.4 6.4a3 3 0 0 0 5.6-1.9 3 3 0 0 1 1.1-2.2 4 4 0 0 0 .6-5.6"/><circle cx="10" cy="14" r="1.6"/><path d="m6.5 13.5 4 4"/>',
+		'electric-guitar' => '<path d="M14.5 9.5 20 4"/><path d="m18 2 4 4"/><path d="M12.5 7.5 9 9l-1-3-3 3 1.5 2.5L3 13l3 3 2-1 1 2 2 4 3-3-1-3 3-1.5 1.5-1.5-2-3"/><circle cx="10.5" cy="13.5" r="1.3"/>',
+		'ukulele'         => '<path d="M15 9 21 3"/><path d="m19 1 4 4"/><path d="M12.6 8.4a3.4 3.4 0 0 0-4.8 0 2 2 0 0 1-1.6.6 3 3 0 0 0-2.6 5l3.4 3.4a3 3 0 0 0 5-2.6 2 2 0 0 1 .6-1.6 3.4 3.4 0 0 0 0-4.8z"/><circle cx="9.5" cy="12.5" r="1.3"/>',
+		'keyboard'        => '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 6v7M10 6v7M14 6v7M18 6v7"/><path d="M2 13h20"/>',
+		'piano'           => '<path d="M4 20V9a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v11z"/><path d="M4 14h16"/><path d="M8 14v6M12 14v6M16 14v6"/>',
+		'production'      => '<path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="2" y="14" width="5" height="7" rx="1.5"/><rect x="17" y="14" width="5" height="7" rx="1.5"/>',
+		'dj'              => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 0 1 9 9"/><path d="m17 17 3 3"/>',
+		'vocal'           => '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4M8 22h8"/>',
+		'theory'          => '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+		'note'            => '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+		'whatsapp'        => '<path d="M3 21l1.6-4.8A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.5-1.5-2-1-1 1a4 4 0 0 1-2.5-2.5l1-1-1-2z"/>',
+		'phone'           => '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+		'mail'            => '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+		'pin'             => '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+		'clock'           => '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+		'arrow'           => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'check'           => '<path d="M20 6 9 17l-5-5"/>',
+		'close'           => '<path d="M18 6 6 18M6 6l12 12"/>',
+		'menu'            => '<path d="M3 7h18M3 12h18M3 17h18"/>',
+		'users'           => '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+		'user'            => '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+		'globe'           => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
+		'studio'          => '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/>',
+		'award'           => '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
+		'instagram'       => '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
+		'youtube'         => '<path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 2 2C5.2 20 12 20 12 20s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z"/><path d="m10 15 5-3-5-3z"/>',
+		'facebook'        => '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+	);
+	$inner = isset( $p[ $name ] ) ? $p[ $name ] : $p['note'];
+	return '<svg class="' . esc_attr( $class ) . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $inner . '</svg>';
+}
+
+/**
+ * Allowed tags for echoing our own SVG icons.
+ */
+function goonj_svg_kses() {
+	$common = array( 'd' => true, 'cx' => true, 'cy' => true, 'r' => true, 'x' => true, 'y' => true, 'width' => true, 'height' => true, 'rx' => true );
+	return array(
+		'svg'    => array( 'class' => true, 'viewbox' => true, 'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true, 'stroke-linejoin' => true, 'aria-hidden' => true, 'focusable' => true ),
+		'path'   => $common,
+		'circle' => $common,
+		'rect'   => $common,
+	);
+}
+
+function goonj_e_icon( $name, $class = 'icon' ) {
+	echo wp_kses( goonj_icon( $name, $class ), goonj_svg_kses() );
+}
+
+/**
+ * Page URL by slug, with fallback.
+ */
+function goonj_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	return $page ? get_permalink( $page ) : home_url( '/' . $slug . '/' );
+}
+
+/**
+ * All courses (cached per request).
+ */
+function goonj_all_courses() {
+	static $cache = null;
+	if ( null === $cache ) {
+		$cache = get_posts( array( 'post_type' => 'course', 'numberposts' => -1, 'orderby' => array( 'menu_order' => 'ASC', 'title' => 'ASC' ) ) );
+	}
+	return $cache;
+}
+
+/**
+ * Instruments list for the popup (course titles flagged instrument-provided).
+ */
+function goonj_instrument_options() {
+	$out = array();
+	foreach ( goonj_all_courses() as $p ) {
+		$c = goonj_course( $p->ID );
+		if ( $c['instrument'] ) {
+			$out[] = get_the_title( $p );
+		}
+	}
+	return $out;
+}
