@@ -1,0 +1,199 @@
+/* Home page — Goonj The Guitar Gurukul */
+
+.home .site-main { background: #fff; }
+
+.btn--brass { background: var(--gold); color: var(--ink); }
+.btn--brass:hover { background: #ecc56b; }
+.btn--ink { background: var(--ink); color: #fff; }
+.btn--ink:hover { background: var(--ink-3); }
+
+/* Hero ------------------------------------------------------------------- */
+.h-hero {
+	background: var(--ink); color: #eef0f8;
+	margin-top: -74px; padding-top: calc(74px + clamp(40px, 7vw, 88px));
+	overflow: hidden;
+}
+.h-hero__top {
+	display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+	gap: 48px; align-items: end; padding-bottom: clamp(88px, 9vw, 120px);
+}
+.h-hero__title {
+	font-size: clamp(3rem, 7.6vw, 6.6rem); font-stretch: 68%; font-weight: 800;
+	line-height: .94; letter-spacing: -.005em; word-spacing: .06em; margin: 0; max-width: 10ch; color: #fff;
+}
+.h-hero__lead { font-size: 1.12rem; line-height: 1.6; color: #c9cde2; max-width: 34em; margin-bottom: 26px; }
+.h-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+
+/* Fretboard -------------------------------------------------------------- */
+.fretboard {
+	position: relative; height: clamp(180px, 22vw, 270px);
+	margin-left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+	display: grid; grid-template-columns: 14px 1fr; cursor: crosshair; user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+.fretboard__nut { background: #e9dcc2; border-radius: 3px 0 0 3px; box-shadow: inset -2px 0 0 rgba(0, 0, 0, .15); }
+.fretboard__neck {
+	position: relative; background: linear-gradient(180deg, #141a33 0%, #10152a 100%);
+	border-top: 1px solid rgba(255, 255, 255, .06); border-bottom: 1px solid rgba(0, 0, 0, .4);
+}
+.fret { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: linear-gradient(90deg, #7d6a43, #c8ad72, #7d6a43); opacity: .85; }
+.inlay { position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #e9dcc2; opacity: .55; }
+.inlay--a { top: 30%; }
+.inlay--b { top: 70%; }
+.strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.strings path { fill: none; stroke: #d7dae8; vector-effect: non-scaling-stroke; filter: drop-shadow(0 2px 1px rgba(0, 0, 0, .45)); }
+.strings path:nth-child(n+4) { stroke: #c9b07a; }
+.fretboard__notes {
+	position: absolute; left: -26px; top: 0; bottom: 0; display: grid; grid-template-rows: repeat(6, 1fr);
+	font-size: .78rem; font-weight: 700; color: #7e86ab; align-items: center;
+}
+.fretboard__sound {
+	position: absolute; left: 0; top: -50px; display: inline-flex; align-items: center; gap: 8px;
+	padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, .16);
+	background: rgba(16, 21, 42, .85); color: #c9cde2; font-size: .85rem; font-weight: 600;
+}
+.fretboard__sound .icon { width: 16px; height: 16px; }
+.fretboard__sound[aria-pressed="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); }
+
+/* Shared heads ----------------------------------------------------------- */
+.h-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; margin-bottom: 36px; }
+.h-head__title { font-size: clamp(2rem, 4.2vw, 3.2rem); font-stretch: 72%; font-weight: 800; margin: 0; }
+.h-head__note { margin: 0; color: var(--muted); max-width: 30em; }
+.h-head__link { font-weight: 600; color: var(--accent-strong); text-underline-offset: 4px; }
+
+/* Courses price list ------------------------------------------------------ */
+.h-courses { padding: clamp(64px, 9vw, 112px) 0; }
+.price-list { border-top: 2px solid var(--ink); }
+.price-list__head, .price-list__row { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr) minmax(0, .9fr) minmax(0, .9fr); gap: 20px; align-items: center; }
+.price-list__head { padding: 12px 0; font-size: .88rem; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); }
+.price-list__head span:nth-child(n+3) { text-align: right; }
+.price-list__cat { font-size: 1rem; font-stretch: 100%; font-weight: 700; color: var(--accent); margin: 0; padding: 26px 0 6px; letter-spacing: 0; }
+.price-list__row { padding: 16px 12px; margin: 0 -12px; border-bottom: 1px solid var(--line); text-decoration: none; border-radius: 6px; transition: background-color .15s; }
+.price-list__row:hover { background: var(--cream); }
+.price-list__course { display: flex; align-items: center; gap: 16px; }
+.price-list__icon { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 6px; background: var(--ink); color: var(--gold); }
+.price-list__icon .icon { width: 22px; height: 22px; }
+.price-list__course strong { display: block; font-size: 1.28rem; font-stretch: 85%; font-weight: 700; line-height: 1.2; }
+.price-list__course small { display: block; color: var(--muted); font-size: .92rem; }
+.price-list__who { color: var(--muted); font-size: .95rem; }
+.price-list__fee { text-align: right; font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.price-list__fee small { font-size: .82rem; font-weight: 500; color: var(--muted); }
+.price-list__fee--wide { grid-column: span 2; font-size: 1rem; font-weight: 600; }
+
+/* Lend ------------------------------------------------------------------- */
+.h-lend { background: #ece2d0; padding: clamp(56px, 8vw, 96px) 0; }
+.h-lend__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.h-lend h2 { font-size: clamp(2rem, 4vw, 3rem); font-stretch: 72%; font-weight: 800; max-width: 14ch; }
+.h-lend__copy p { color: #4b4f63; font-size: 1.08rem; max-width: 34em; margin-bottom: 26px; }
+.h-lend__list { display: flex; flex-wrap: wrap; gap: 4px 0; font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-stretch: 70%; font-weight: 800; line-height: 1.15; color: var(--ink); }
+.h-lend__list li:not(:last-child)::after { content: "/"; margin: 0 .35em; color: #b49a68; font-weight: 400; }
+
+/* Teachers --------------------------------------------------------------- */
+.h-teachers { padding: clamp(64px, 9vw, 112px) 0; }
+.teachers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-left: 1px solid var(--line); }
+.teacher { display: flex; flex-direction: column; gap: 4px; padding: 0 22px 8px; border-right: 1px solid var(--line); text-decoration: none; }
+.teacher__photo { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: var(--ink); margin-bottom: 16px; }
+.teacher__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.teacher:hover .teacher__photo img { transform: scale(1.03); }
+.teacher__photo .avatar-fallback { background: var(--ink); }
+.teacher__photo .avatar-fallback::before, .teacher__photo .avatar-fallback::after { display: none; }
+.teacher__photo .avatar-fallback span { font-size: clamp(3rem, 6vw, 4.5rem); font-stretch: 70%; font-weight: 800; color: var(--gold); }
+.teacher__name { font-size: 1.35rem; font-stretch: 82%; font-weight: 800; }
+.teacher:hover .teacher__name { color: var(--accent-strong); }
+.teacher__role { font-weight: 600; font-size: .95rem; }
+.teacher__years, .teacher__cred { font-size: .9rem; color: var(--muted); }
+
+/* About ------------------------------------------------------------------ */
+.h-about { background: var(--cream); padding: clamp(64px, 9vw, 112px) 0; }
+.h-about__inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+.h-about__word span { display: block; font-family: var(--font-hindi); font-size: clamp(5rem, 13vw, 10rem); line-height: 1; color: var(--accent); }
+.h-about__word small { display: block; margin-top: 10px; color: var(--muted); font-size: 1rem; }
+.h-about__text { max-width: 62ch; }
+.h-about__text h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); font-stretch: 72%; font-weight: 800; }
+.h-about__text p { font-size: 1.06rem; color: #3a3f55; }
+.h-about__text a { color: var(--accent-strong); }
+
+/* Visit ------------------------------------------------------------------ */
+.h-visit { padding: clamp(64px, 9vw, 112px) 0; }
+.h-visit__inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 48px; align-items: stretch; }
+.h-visit h2 { font-size: clamp(2rem, 4vw, 3rem); font-stretch: 72%; font-weight: 800; }
+.h-visit address { font-style: normal; font-size: 1.08rem; line-height: 1.6; max-width: 30em; margin-bottom: 14px; }
+.h-visit__hours { color: var(--muted); }
+.h-visit__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.h-visit__areas { color: var(--muted); font-size: .95rem; max-width: 36em; }
+.h-visit__rating { display: inline-flex; align-items: center; gap: 16px; margin-top: 12px; padding-top: 20px; border-top: 1px solid var(--line); text-decoration: none; }
+.h-visit__rating strong { font-size: 3.4rem; font-stretch: 70%; font-weight: 800; line-height: 1; }
+.h-visit__rating > span { display: grid; color: var(--muted); font-size: .95rem; }
+.h-visit__rating .stars { color: #e3a008; letter-spacing: 2px; font-size: 1.1rem; }
+.h-visit__map { min-height: 380px; border-radius: 6px; overflow: hidden; background: var(--cream); }
+.h-visit__map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; }
+
+/* FAQ -------------------------------------------------------------------- */
+.h-faq { padding: clamp(64px, 9vw, 112px) 0; border-top: 1px solid var(--line); }
+.h-faq__inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+.h-faq__inner .h-head__title { position: sticky; top: 100px; max-width: 12ch; }
+.h-faq .faq { gap: 0; border-top: 1px solid var(--ink); }
+.h-faq .faq details { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; }
+.h-faq .faq summary { padding: 20px 48px 20px 0; font-family: var(--font-body); font-stretch: 100%; font-size: 1.1rem; font-weight: 600; }
+.h-faq .faq summary::after { right: 0; background: none; border: 1px solid var(--line); border-radius: 6px; }
+.h-faq .faq details[open] summary::after { background: var(--ink); color: #fff; border-color: var(--ink); }
+.h-faq .faq details p { padding: 0 48px 22px 0; }
+
+/* Blog rows -------------------------------------------------------------- */
+.h-blog { padding: 0 0 clamp(64px, 9vw, 112px); }
+.post-rows { border-top: 1px solid var(--ink); }
+.post-rows a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.post-rows__title { font-size: 1.35rem; font-stretch: 82%; font-weight: 700; line-height: 1.25; }
+.post-rows a:hover .post-rows__title { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+.post-rows__excerpt { color: var(--muted); }
+
+/* CTA -------------------------------------------------------------------- */
+.h-cta { background: var(--ink); color: #eef0f8; padding: clamp(64px, 9vw, 104px) 0; }
+.h-cta h2 { font-size: clamp(2.6rem, 6vw, 4.8rem); font-stretch: 68%; font-weight: 800; color: #fff; margin-bottom: 14px; }
+.h-cta p { color: #c9cde2; max-width: 36em; font-size: 1.08rem; }
+.h-cta__phones { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 28px 0 30px; }
+.h-cta__phones a { font-size: clamp(1.8rem, 4vw, 2.8rem); font-stretch: 75%; font-weight: 700; color: var(--gold); text-decoration: none; font-variant-numeric: tabular-nums; }
+.h-cta__phones a:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+/* Responsive ------------------------------------------------------------- */
+@media (max-width: 1000px) {
+	.h-hero__top, .h-lend__inner, .h-about__inner, .h-visit__inner, .h-faq__inner { grid-template-columns: 1fr; gap: 32px; }
+	.h-faq__inner .h-head__title { position: static; }
+	.teachers { grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 0; gap: 32px 0; }
+	.teacher:nth-child(odd) { border-left: 1px solid var(--line); }
+}
+@media (max-width: 720px) {
+	.h-hero { margin-top: -64px; padding-top: calc(64px + 32px); }
+	.h-hero__title { font-size: clamp(2.7rem, 13vw, 3.6rem); }
+	.h-hero__lead { font-size: 1rem; }
+	.h-hero__actions .btn { flex: 1 1 100%; }
+	.fretboard { height: 168px; margin-left: 30px; }
+	.fretboard__notes { left: -22px; }
+	.fretboard__sound { left: -30px; top: -46px; font-size: .78rem; padding: 7px 11px; }
+	.inlay { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+
+	.h-head { margin-bottom: 20px; }
+	.price-list__head { display: none; }
+	.price-list__row { grid-template-columns: 1fr 1fr; gap: 10px 16px; padding: 18px 0; margin: 0; border-radius: 0; }
+	.price-list__row:hover { background: none; }
+	.price-list__course { grid-column: 1 / -1; }
+	.price-list__who { grid-column: 1 / -1; font-size: .88rem; padding-left: 60px; margin-top: -6px; }
+	.price-list__who::before { content: "Taught by "; }
+	.price-list__fee { text-align: left; font-size: 1.05rem; padding-left: 60px; }
+	.price-list__fee + .price-list__fee { padding-left: 0; }
+	.price-list__fee::before { content: attr(data-label); display: block; font-size: .78rem; font-weight: 500; color: var(--muted); }
+	.price-list__fee--wide { grid-column: 1 / -1; }
+	.price-list__fee--wide::before { content: none; }
+	.price-list__course strong { font-size: 1.18rem; }
+
+	.h-lend__copy .btn { width: 100%; }
+	.teachers { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+	.teachers::-webkit-scrollbar { display: none; }
+	.teacher { flex: 0 0 72%; scroll-snap-align: start; padding: 0 16px 4px; }
+	.teacher:first-child { border-left: 1px solid var(--line); }
+	.h-visit__actions .btn { flex: 1 1 100%; }
+	.h-visit__map, .h-visit__map iframe { min-height: 260px; }
+	.post-rows a { grid-template-columns: 1fr; gap: 6px; }
+	.h-cta__phones { flex-direction: column; }
+	.h-cta .h-hero__actions .btn { flex: 1 1 100%; }
+}

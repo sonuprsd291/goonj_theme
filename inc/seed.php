@@ -154,7 +154,7 @@ function goonj_seed() {
 	update_option( 'blogname', 'Goonj The Guitar Gurukul' );
 	update_option( 'goonj_seeded', GOONJ_VERSION );
 	goonj_apply_content();
-	update_option( 'goonj_db_version', '1.0.4' );
+	update_option( 'goonj_db_version', '1.1.0' );
 	flush_rewrite_rules();
 }
 
@@ -280,6 +280,19 @@ function goonj_migrate() {
 			}
 		}
 		update_option( 'goonj_db_version', '1.0.4' );
+	}
+	if ( get_option( 'goonj_seeded' ) && version_compare( (string) get_option( 'goonj_db_version' ), '1.1.0', '<' ) ) {
+		// Restore intended course order (instruments first).
+		list( , $courses ) = goonj_seed_data();
+		$i = 0;
+		foreach ( array_keys( $courses ) as $slug ) {
+			$p = get_page_by_path( $slug, OBJECT, 'course' );
+			if ( $p && (int) $p->menu_order !== $i ) {
+				wp_update_post( array( 'ID' => $p->ID, 'menu_order' => $i ) );
+			}
+			$i++;
+		}
+		update_option( 'goonj_db_version', '1.1.0' );
 	}
 }
 add_action( 'admin_init', 'goonj_migrate', 20 );

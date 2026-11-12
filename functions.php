@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GOONJ_VERSION', '1.0.4' );
+define( 'GOONJ_VERSION', '1.1.0' );
 define( 'GOONJ_DIR', get_template_directory() );
 define( 'GOONJ_URI', get_template_directory_uri() );
 
@@ -48,9 +48,13 @@ add_action( 'after_setup_theme', 'goonj_setup' );
  * Assets: one CSS + one deferred JS, fonts preconnected.
  */
 function goonj_assets() {
-	wp_enqueue_style( 'goonj-fonts', 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;600;700&display=swap', array(), null );
 	wp_enqueue_style( 'goonj-main', GOONJ_URI . '/assets/css/main.css', array(), filemtime( GOONJ_DIR . '/assets/css/main.css' ) );
 	wp_enqueue_script( 'goonj-main', GOONJ_URI . '/assets/js/main.js', array(), filemtime( GOONJ_DIR . '/assets/js/main.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+
+	if ( is_front_page() ) {
+		wp_enqueue_style( 'goonj-home', GOONJ_URI . '/assets/css/home.css', array( 'goonj-main' ), filemtime( GOONJ_DIR . '/assets/css/home.css' ) );
+		wp_enqueue_script( 'goonj-home', GOONJ_URI . '/assets/js/home.js', array(), filemtime( GOONJ_DIR . '/assets/js/home.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
 
 	// Block styles are only needed on regular pages/posts that use the editor.
 	if ( is_front_page() || is_post_type_archive( array( 'course', 'instructor' ) ) || is_singular( array( 'course', 'instructor' ) ) ) {
@@ -62,14 +66,10 @@ function goonj_assets() {
 }
 add_action( 'wp_enqueue_scripts', 'goonj_assets', 20 );
 
-function goonj_resource_hints( $urls, $relation ) {
-	if ( 'preconnect' === $relation ) {
-		$urls[] = 'https://fonts.googleapis.com';
-		$urls[] = array( 'href' => 'https://fonts.gstatic.com', 'crossorigin' );
-	}
-	return $urls;
+function goonj_preload_font() {
+	printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( GOONJ_URI . '/assets/fonts/archivo-latin-wdth-normal.woff2' ) );
 }
-add_filter( 'wp_resource_hints', 'goonj_resource_hints', 10, 2 );
+add_action( 'wp_head', 'goonj_preload_font', 1 );
 
 /**
  * Remove front-end bloat.

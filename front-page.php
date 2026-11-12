@@ -9,239 +9,229 @@ get_header();
 
 $courses     = goonj_all_courses();
 $instructors = get_posts( array( 'post_type' => 'instructor', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
-$years       = 0;
-foreach ( $instructors as $ins ) {
-	$years += (int) get_post_meta( $ins->ID, '_goonj_experience', true );
+$terms       = get_terms( array( 'taxonomy' => 'course_category', 'hide_empty' => true ) );
+$wa_text     = 'Hi Goonj! I want to know more about your music classes.';
+
+// Group courses by category, keeping course order.
+$groups = array();
+if ( $terms && ! is_wp_error( $terms ) ) {
+	foreach ( $courses as $p ) {
+		$t   = get_the_terms( $p->ID, 'course_category' );
+		$key = $t && ! is_wp_error( $t ) ? $t[0]->name : __( 'Courses', 'goonjtheme' );
+		$groups[ $key ][] = $p;
+	}
+	// Instruments first, DJ/production last; any new categories keep their place in between.
+	$rank = array( 'instruments' => 0, 'vocals' => 1, 'theory' => 2, 'production & dj' => 9 );
+	uksort(
+		$groups,
+		function ( $a, $b ) use ( $rank ) {
+			$ra = isset( $rank[ strtolower( html_entity_decode( $a ) ) ] ) ? $rank[ strtolower( html_entity_decode( $a ) ) ] : 5;
+			$rb = isset( $rank[ strtolower( html_entity_decode( $b ) ) ] ) ? $rank[ strtolower( html_entity_decode( $b ) ) ] : 5;
+			return $ra - $rb;
+		}
+	);
+} else {
+	$groups[ __( 'Courses', 'goonjtheme' ) ] = $courses;
+}
+
+/**
+ * First names of a course's teachers.
+ */
+$teachers_of = function ( $c ) {
+	$names = array();
+	foreach ( $c['instructors'] as $iid ) {
+		$n       = get_the_title( $iid );
+		$names[] = 0 === stripos( $n, 'DJ ' ) ? $n : strtok( $n, ' ' );
+	}
+	return implode( ' & ', $names );
+};
+
+// Fret positions (real 12-fret spacing), as % of board width after the nut.
+$frets = array();
+for ( $n = 1; $n <= 12; $n++ ) {
+	$frets[ $n ] = round( ( 1 - pow( 2, -$n / 12 ) ) / 0.5 * 100, 2 );
 }
 ?>
 
-<!-- Hero -->
-<section class="hero">
-	<div class="container hero__grid">
-		<div class="hero__copy">
-			<p class="eyebrow eyebrow--light"><?php esc_html_e( 'The Guitar Gurukul · Online & Offline', 'goonjtheme' ); ?></p>
-			<h1 class="hero__title"><?php echo wp_kses( sprintf( 'Guitar &amp; music classes%s that <em>resonate</em>.', esc_html( goonj_loc() ) ), array( 'em' => array() ) ); ?></h1>
-			<p class="hero__lead"><?php esc_html_e( 'Guitar, keys, vocals, production and DJing — taught by certified, working musicians. Join a small group or go 1-on-1, at our studio or from home.', 'goonjtheme' ); ?></p>
-			<div class="hero__actions">
-				<a class="btn btn--primary btn--lg" href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'Explore courses', 'goonjtheme' ); ?> <?php goonj_e_icon( 'arrow' ); ?></a>
-				<a class="btn btn--light btn--lg" href="<?php echo esc_url( goonj_wa_link( 'Hi Goonj! I want to know more about your music classes.' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'Chat on WhatsApp', 'goonjtheme' ); ?></a>
+<section class="h-hero">
+	<div class="container h-hero__top">
+		<h1 class="h-hero__title"><?php echo esc_html( 'Guitar and music classes' . goonj_loc( ' in %s' ) ); ?></h1>
+		<div class="h-hero__side">
+			<p class="h-hero__lead"><?php esc_html_e( 'Learn guitar, keys, singing, production or DJing from working musicians. Small groups of four or one-on-one, at our studio or online. No instrument yet? Use ours.', 'goonjtheme' ); ?></p>
+			<div class="h-hero__actions">
+				<a class="btn btn--brass btn--lg" href="#courses"><?php esc_html_e( 'See courses and fees', 'goonjtheme' ); ?></a>
+				<a class="btn btn--light btn--lg" href="<?php echo esc_url( goonj_wa_link( $wa_text ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php echo esc_html( goonj_fmt_phone( goonj_opt( 'whatsapp_1' ) ) ); ?></a>
 			</div>
-			<div class="hero__rating"><?php goonj_rating_badge( 'dark' ); ?></div>
-			<ul class="hero__points">
-				<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Online & offline classes', 'goonjtheme' ); ?></li>
-				<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Group or 1-on-1', 'goonjtheme' ); ?></li>
-				<li><button type="button" class="link-btn" data-open-instrument><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Instruments provided', 'goonjtheme' ); ?></button></li>
-			</ul>
+			<?php goonj_rating_badge( 'dark' ); ?>
 		</div>
+	</div>
 
-		<div class="hero__visual" aria-hidden="true">
-			<div class="rings"><span></span><span></span><span></span><span></span></div>
-			<div class="hero__core"><?php goonj_e_icon( 'note' ); ?></div>
+	<div class="fretboard" data-fretboard aria-label="<?php esc_attr_e( 'Guitar strings — hover or tap to play', 'goonjtheme' ); ?>" role="img">
+		<div class="fretboard__nut" aria-hidden="true"></div>
+		<div class="fretboard__neck" aria-hidden="true">
+			<?php foreach ( $frets as $n => $x ) : ?>
+				<span class="fret" style="left:<?php echo esc_attr( $x ); ?>%"></span>
+			<?php endforeach; ?>
 			<?php
-			$orbit = array( 'guitar', 'keyboard', 'vocal', 'dj', 'electric-guitar', 'production' );
-			foreach ( $orbit as $n => $icon ) :
+			foreach ( array( 3, 5, 7, 9, 12 ) as $n ) :
+				$mid = ( $frets[ $n ] + ( $n > 1 ? $frets[ $n - 1 ] : 0 ) ) / 2;
 				?>
-				<span class="orbit orbit--<?php echo esc_attr( $n + 1 ); ?>"><?php goonj_e_icon( $icon ); ?></span>
+				<?php if ( 12 === $n ) : ?>
+					<span class="inlay inlay--a" style="left:<?php echo esc_attr( $mid ); ?>%"></span>
+					<span class="inlay inlay--b" style="left:<?php echo esc_attr( $mid ); ?>%"></span>
+				<?php else : ?>
+					<span class="inlay" style="left:<?php echo esc_attr( $mid ); ?>%"></span>
+				<?php endif; ?>
 			<?php endforeach; ?>
+			<svg class="strings" viewBox="0 0 1000 300" preserveAspectRatio="none" data-strings>
+				<?php
+				$notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
+				foreach ( $notes as $i => $note ) :
+					$y = 25 + $i * 50;
+					?>
+					<path d="M0 <?php echo (int) $y; ?> Q500 <?php echo (int) $y; ?> 1000 <?php echo (int) $y; ?>" data-y="<?php echo (int) $y; ?>" data-i="<?php echo (int) $i; ?>" style="stroke-width:<?php echo esc_attr( 1 + $i * 0.45 ); ?>"></path>
+				<?php endforeach; ?>
+			</svg>
 		</div>
-	</div>
-
-	<div class="container">
-		<dl class="stats">
-			<div><dt><?php esc_html_e( 'Courses', 'goonjtheme' ); ?></dt><dd><?php echo esc_html( count( $courses ) ); ?></dd></div>
-			<div><dt><?php esc_html_e( 'Expert mentors', 'goonjtheme' ); ?></dt><dd><?php echo esc_html( count( $instructors ) ); ?></dd></div>
-			<?php if ( $years ) : ?>
-				<div><dt><?php esc_html_e( 'Years of combined experience', 'goonjtheme' ); ?></dt><dd><?php echo esc_html( $years ); ?>+</dd></div>
-			<?php endif; ?>
-			<div><dt><?php esc_html_e( 'Students per group, max', 'goonjtheme' ); ?></dt><dd>4</dd></div>
-		</dl>
-	</div>
-</section>
-
-<!-- Courses -->
-<section class="section" id="courses">
-	<div class="container">
-		<div class="section__head">
-			<div>
-				<p class="eyebrow"><?php esc_html_e( 'Courses', 'goonjtheme' ); ?></p>
-				<h2 class="section__title"><?php esc_html_e( 'Pick your instrument. We’ll handle the rest.', 'goonjtheme' ); ?></h2>
-			</div>
-			<a class="btn btn--ghost" href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'All courses & fees', 'goonjtheme' ); ?> <?php goonj_e_icon( 'arrow' ); ?></a>
-		</div>
-		<div class="course-grid">
-			<?php
-			global $post;
-			foreach ( $courses as $post ) : // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-				setup_postdata( $post );
-				get_template_part( 'template-parts/course-card' );
-			endforeach;
-			wp_reset_postdata();
-			?>
-		</div>
-	</div>
-</section>
-
-<!-- Instrument band -->
-<section class="instrument-band">
-	<div class="container instrument-band__inner reveal">
-		<div class="instrument-band__icons" aria-hidden="true">
-			<?php foreach ( array( 'guitar', 'electric-guitar', 'ukulele', 'keyboard', 'piano', 'dj' ) as $i ) : ?>
-				<span><?php goonj_e_icon( $i ); ?></span>
-			<?php endforeach; ?>
-		</div>
-		<div class="instrument-band__copy">
-			<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Instruments provided', 'goonjtheme' ); ?></p>
-			<h2><?php esc_html_e( 'No instrument at home? Don’t wait to start.', 'goonjtheme' ); ?></h2>
-			<p><?php esc_html_e( 'We provide instruments to our students — so you can learn first and buy later, once you know what suits you.', 'goonjtheme' ); ?></p>
-		</div>
-		<button class="btn btn--primary btn--lg" type="button" data-open-instrument><?php esc_html_e( 'Request an instrument', 'goonjtheme' ); ?></button>
-	</div>
-</section>
-
-<!-- SEO intro -->
-<section class="section">
-	<div class="container seo-intro">
-		<div class="seo-intro__head">
-			<p class="eyebrow"><?php esc_html_e( 'Goonj The Guitar Gurukul', 'goonjtheme' ); ?></p>
-			<h2 class="section__title"><?php echo esc_html( sprintf( 'A music school%s for every kind of learner', goonj_loc( ' in %s' ) ) ); ?></h2>
-		</div>
-		<div class="seo-intro__body prose">
-			<p><?php echo wp_kses_post( sprintf( 'Goonj The Guitar Gurukul offers <strong>guitar classes%1$s</strong> along with <a href="%2$s">electric guitar</a>, <a href="%3$s">ukulele</a>, <a href="%4$s">keyboard</a>, <a href="%5$s">piano</a>, <a href="%6$s">singing</a>, <a href="%7$s">music production</a>, <a href="%8$s">DJ training</a> and <a href="%9$s">music theory</a>. Every course is available as <strong>offline classes at our studio</strong> and as <strong>live online music classes</strong>, so you can learn from anywhere.', esc_html( goonj_loc() ), esc_url( home_url( '/courses/electric-guitar/' ) ), esc_url( home_url( '/courses/ukulele/' ) ), esc_url( home_url( '/courses/keyboard/' ) ), esc_url( home_url( '/courses/piano/' ) ), esc_url( home_url( '/courses/vocals/' ) ), esc_url( home_url( '/courses/music-production/' ) ), esc_url( home_url( '/courses/dj-course/' ) ), esc_url( home_url( '/courses/western-music-theory/' ) ) ) ); ?></p>
-			<p><?php echo wp_kses_post( '<strong>Guitar lessons for beginners</strong> start with posture, tuning and your first chords, and progress to strumming, fingerpicking, barre chords and lead guitar. Our <strong>electric guitar classes</strong> are led by a Rockschool London certified guitarist, and our <strong>keyboard, piano and Western vocal classes</strong> by a Gandharva Mahavidyalaya graduate who has taught 300+ students.' ); ?></p>
-			<p><?php echo wp_kses_post( 'Prefer singing? Choose <strong>classical or Western vocal classes</strong> to build pitch, breath control and range. Want to create music? Our <strong>music production course</strong> teaches DAW, recording, arrangement and mixing, and our <strong>DJ course</strong> runs in Beginner, Intermediate and Advanced levels with a DJ who has managed celebrity events.' ); ?></p>
-			<p><?php echo wp_kses_post( 'Learn in a <strong>small group of up to 4 students</strong> from ₹2,500 per month, or take <strong>1-on-1 music classes</strong> from ₹650 per class. And if you don’t own an instrument yet, <strong>we provide one</strong>.' ); ?></p>
-		</div>
-	</div>
-</section>
-
-<!-- How it works -->
-<section class="section section--tint">
-	<div class="container">
-		<div class="section__head section__head--center">
-			<p class="eyebrow"><?php esc_html_e( 'How it works', 'goonjtheme' ); ?></p>
-			<h2 class="section__title"><?php esc_html_e( 'From first enquiry to first song', 'goonjtheme' ); ?></h2>
-		</div>
-		<ol class="steps">
-			<li class="reveal">
-				<span class="steps__num">01</span>
-				<h3><?php esc_html_e( 'Choose a course', 'goonjtheme' ); ?></h3>
-				<p><?php esc_html_e( 'Pick an instrument, vocals, production or DJing. Not sure? We’ll help you decide.', 'goonjtheme' ); ?></p>
-			</li>
-			<li class="reveal">
-				<span class="steps__num">02</span>
-				<h3><?php esc_html_e( 'Pick your format', 'goonjtheme' ); ?></h3>
-				<p><?php esc_html_e( 'Learn online or at our studio — in a small group of 4 or 1-on-1 with your mentor.', 'goonjtheme' ); ?></p>
-			</li>
-			<li class="reveal">
-				<span class="steps__num">03</span>
-				<h3><?php esc_html_e( 'Start playing', 'goonjtheme' ); ?></h3>
-				<p><?php esc_html_e( 'We provide the instrument if you need one. You bring the curiosity.', 'goonjtheme' ); ?></p>
-			</li>
+		<ol class="fretboard__notes" aria-hidden="true">
+			<?php foreach ( $notes as $note ) : ?><li><?php echo esc_html( $note ); ?></li><?php endforeach; ?>
 		</ol>
+		<button class="fretboard__sound" type="button" data-sound aria-pressed="false">
+			<?php goonj_e_icon( 'production' ); ?><span data-sound-label><?php esc_html_e( 'Turn on sound, then strum', 'goonjtheme' ); ?></span>
+		</button>
 	</div>
 </section>
 
-<!-- Formats -->
-<section class="section">
+<section class="h-courses" id="courses">
 	<div class="container">
-		<div class="section__head section__head--center">
-			<p class="eyebrow"><?php esc_html_e( 'Simple pricing', 'goonjtheme' ); ?></p>
-			<h2 class="section__title"><?php esc_html_e( 'Two ways to learn', 'goonjtheme' ); ?></h2>
-		</div>
-		<div class="formats">
-			<div class="format reveal">
-				<span class="format__icon"><?php goonj_e_icon( 'users' ); ?></span>
-				<h3><?php esc_html_e( 'Group classes', 'goonjtheme' ); ?></h3>
-				<p class="format__price"><small><?php esc_html_e( 'From', 'goonjtheme' ); ?></small> <strong>₹2,500</strong> <small><?php esc_html_e( '/ month', 'goonjtheme' ); ?></small></p>
-				<p><?php esc_html_e( 'Learn alongside up to 3 others. Great energy, great value, and you’ll jam together.', 'goonjtheme' ); ?></p>
-				<ul class="checklist">
-					<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Max 4 students per batch', 'goonjtheme' ); ?></li>
-					<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Online or offline', 'goonjtheme' ); ?></li>
-				</ul>
-			</div>
-			<div class="format format--featured reveal">
-				<span class="format__icon"><?php goonj_e_icon( 'user' ); ?></span>
-				<h3><?php esc_html_e( '1-on-1 classes', 'goonjtheme' ); ?></h3>
-				<p class="format__price"><small><?php esc_html_e( 'From', 'goonjtheme' ); ?></small> <strong>₹650</strong> <small><?php esc_html_e( '/ class', 'goonjtheme' ); ?></small></p>
-				<p><?php esc_html_e( 'Your mentor’s full attention. A plan built around your goals, pace and schedule.', 'goonjtheme' ); ?></p>
-				<ul class="checklist">
-					<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Personalised lesson plan', 'goonjtheme' ); ?></li>
-					<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Flexible timings', 'goonjtheme' ); ?></li>
-				</ul>
-			</div>
-		</div>
-		<p class="formats__note"><?php esc_html_e( 'DJ Course runs as level-based packages from ₹25,000. Music Production fees on enquiry.', 'goonjtheme' ); ?> <a href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'See all fees', 'goonjtheme' ); ?></a></p>
-	</div>
-</section>
+		<header class="h-head">
+			<h2 class="h-head__title"><?php esc_html_e( 'Courses and fees', 'goonjtheme' ); ?></h2>
+			<p class="h-head__note"><?php esc_html_e( 'Every course runs at the studio and online. Group batches are capped at four students.', 'goonjtheme' ); ?></p>
+		</header>
 
-<!-- Instructors -->
-<section class="section section--dark">
-	<div class="container">
-		<div class="section__head">
-			<div>
-				<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Your mentors', 'goonjtheme' ); ?></p>
-				<h2 class="section__title"><?php esc_html_e( 'Learn from musicians who’ve done it', 'goonjtheme' ); ?></h2>
+		<div class="price-list" role="table" aria-label="<?php esc_attr_e( 'Courses and fees', 'goonjtheme' ); ?>">
+			<div class="price-list__head" role="row">
+				<span role="columnheader"><?php esc_html_e( 'Course', 'goonjtheme' ); ?></span>
+				<span role="columnheader"><?php esc_html_e( 'Taught by', 'goonjtheme' ); ?></span>
+				<span role="columnheader"><?php esc_html_e( 'Group of 4', 'goonjtheme' ); ?></span>
+				<span role="columnheader"><?php esc_html_e( 'One-on-one', 'goonjtheme' ); ?></span>
 			</div>
-			<a class="btn btn--light" href="<?php echo esc_url( get_post_type_archive_link( 'instructor' ) ); ?>"><?php esc_html_e( 'Meet the team', 'goonjtheme' ); ?> <?php goonj_e_icon( 'arrow' ); ?></a>
-		</div>
-		<div class="mentor-grid">
-			<?php
-			foreach ( $instructors as $post ) : // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-				setup_postdata( $post );
-				get_template_part( 'template-parts/instructor-card' );
-			endforeach;
-			wp_reset_postdata();
-			?>
-		</div>
-	</div>
-</section>
-
-<!-- Reviews + location -->
-<section class="section">
-	<div class="container visit">
-		<div class="visit__rating reveal">
-			<p class="eyebrow"><?php esc_html_e( 'Loved by students', 'goonjtheme' ); ?></p>
-			<div class="visit__score">
-				<strong><?php echo esc_html( goonj_opt( 'rating' ) ); ?></strong>
-				<div>
-					<span class="visit__stars" aria-hidden="true">★★★★★</span>
-					<span><?php /* translators: %d: reviews */ printf( esc_html__( 'from %d reviews on Google', 'goonjtheme' ), (int) goonj_opt( 'reviews' ) ); ?></span>
+			<?php foreach ( $groups as $group => $items ) : ?>
+				<div class="price-list__group" role="rowgroup">
+					<h3 class="price-list__cat"><?php echo esc_html( $group ); ?></h3>
+					<?php foreach ( $items as $p ) : ?>
+						<?php $c = goonj_course( $p->ID ); ?>
+						<a class="price-list__row" role="row" href="<?php echo esc_url( get_permalink( $p ) ); ?>">
+							<span class="price-list__course" role="cell">
+								<span class="price-list__icon"><?php goonj_e_icon( $c['icon'] ); ?></span>
+								<span>
+									<strong><?php echo esc_html( get_the_title( $p ) ); ?></strong>
+									<small><?php echo esc_html( $c['tagline'] ); ?></small>
+								</span>
+							</span>
+							<span class="price-list__who" role="cell"><?php echo esc_html( $teachers_of( $c ) ); ?></span>
+							<?php if ( 'class' === $c['pricing_type'] ) : ?>
+								<span class="price-list__fee" role="cell" data-label="<?php esc_attr_e( 'Group', 'goonjtheme' ); ?>"><?php echo esc_html( goonj_inr( $c['group_price'] ) ); ?><small><?php echo esc_html( $c['group_unit'] ? ' a ' . str_replace( 'per ', '', $c['group_unit'] ) : '' ); ?></small></span>
+								<span class="price-list__fee" role="cell" data-label="<?php esc_attr_e( 'One-on-one', 'goonjtheme' ); ?>"><?php echo esc_html( goonj_inr( $c['individual_price'] ) ); ?><small><?php echo esc_html( ' a ' . str_replace( 'per ', '', $c['individual_unit'] ) ); ?></small></span>
+							<?php elseif ( 'levels' === $c['pricing_type'] && $c['levels'] ) : ?>
+								<span class="price-list__fee price-list__fee--wide" role="cell"><?php /* translators: 1: price, 2: number of levels */ printf( esc_html__( 'From %1$s, %2$d levels', 'goonjtheme' ), esc_html( goonj_inr( $c['levels'][0]['price'] ) ), count( $c['levels'] ) ); ?></span>
+							<?php else : ?>
+								<span class="price-list__fee price-list__fee--wide" role="cell"><?php esc_html_e( 'Ask us for fees', 'goonjtheme' ); ?></span>
+							<?php endif; ?>
+						</a>
+					<?php endforeach; ?>
 				</div>
-			</div>
-			<p><?php esc_html_e( 'Rated 5 stars by students and parents on Google. Read their reviews — or share your own experience.', 'goonjtheme' ); ?></p>
-			<div class="form__actions">
-				<a class="btn btn--primary" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'star' ); ?> <?php esc_html_e( 'Read Google reviews', 'goonjtheme' ); ?></a>
-			</div>
-		</div>
-		<div class="visit__place reveal">
-			<?php if ( goonj_opt( 'map_embed' ) ) : ?>
-				<div class="visit__map"><iframe src="<?php echo esc_url( goonj_opt( 'map_embed' ) ); ?>" title="<?php esc_attr_e( 'Goonj studio location', 'goonjtheme' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
-			<?php endif; ?>
-			<div class="visit__info">
-				<h2 class="h3"><?php echo esc_html( 'Visit our studio' . goonj_loc( ' in %s' ) ); ?></h2>
-				<?php if ( goonj_opt( 'address' ) ) : ?>
-					<p class="visit__addr"><?php goonj_e_icon( 'pin' ); ?><span><?php echo esc_html( goonj_opt( 'address' ) ); ?></span></p>
-				<?php endif; ?>
-				<?php if ( goonj_opt( 'hours' ) ) : ?>
-					<p class="visit__addr"><?php goonj_e_icon( 'clock' ); ?><span><?php echo esc_html( goonj_opt( 'hours' ) ); ?></span></p>
-				<?php endif; ?>
-				<?php if ( goonj_areas() ) : ?>
-					<p class="visit__areas-label"><?php esc_html_e( 'Easy to reach from', 'goonjtheme' ); ?></p>
-					<ul class="chips chips--sm"><?php foreach ( goonj_areas() as $a ) : ?><li><?php echo esc_html( $a ); ?></li><?php endforeach; ?></ul>
-				<?php endif; ?>
-				<a class="btn btn--ghost" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'directions' ); ?> <?php esc_html_e( 'Get directions', 'goonjtheme' ); ?></a>
-			</div>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
 
-<!-- FAQ -->
-<section class="section">
-	<div class="container container--narrow">
-		<div class="section__head section__head--center">
-			<p class="eyebrow"><?php esc_html_e( 'FAQ', 'goonjtheme' ); ?></p>
-			<h2 class="section__title"><?php esc_html_e( 'Music classes — frequently asked questions', 'goonjtheme' ); ?></h2>
+<section class="h-lend">
+	<div class="container h-lend__inner">
+		<div class="h-lend__copy">
+			<h2><?php esc_html_e( 'Don’t own an instrument? Borrow ours.', 'goonjtheme' ); ?></h2>
+			<p><?php esc_html_e( 'Most people put off learning because they haven’t bought a guitar or keyboard yet. Start with one of ours. Once you know what you like, your teacher will help you pick your own.', 'goonjtheme' ); ?></p>
+			<button class="btn btn--ink btn--lg" type="button" data-open-instrument><?php esc_html_e( 'Ask for an instrument', 'goonjtheme' ); ?></button>
 		</div>
+		<ul class="h-lend__list">
+			<?php foreach ( goonj_instrument_options() as $name ) : ?>
+				<li><?php echo esc_html( 'DJ Course' === $name ? 'DJ controller' : $name ); ?></li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+</section>
+
+<section class="h-teachers">
+	<div class="container">
+		<header class="h-head">
+			<h2 class="h-head__title"><?php esc_html_e( 'Your teachers', 'goonjtheme' ); ?></h2>
+			<a class="h-head__link" href="<?php echo esc_url( get_post_type_archive_link( 'instructor' ) ); ?>"><?php esc_html_e( 'Read their full profiles', 'goonjtheme' ); ?></a>
+		</header>
+		<div class="teachers">
+			<?php foreach ( $instructors as $ins ) : ?>
+				<?php $im = goonj_instructor( $ins->ID ); ?>
+				<a class="teacher" href="<?php echo esc_url( get_permalink( $ins ) ); ?>">
+					<span class="teacher__photo"><?php echo wp_kses_post( goonj_avatar( $ins->ID ) ); ?></span>
+					<span class="teacher__name"><?php echo esc_html( get_the_title( $ins ) ); ?></span>
+					<span class="teacher__role"><?php echo esc_html( $im['role'] ); ?></span>
+					<?php if ( $im['experience'] ) : ?>
+						<span class="teacher__years"><?php /* translators: %d: years */ printf( esc_html__( '%d years teaching', 'goonjtheme' ), (int) $im['experience'] ); ?></span>
+					<?php endif; ?>
+					<?php if ( $im['credentials'] ) : ?>
+						<span class="teacher__cred"><?php echo esc_html( $im['credentials'][0] ); ?></span>
+					<?php endif; ?>
+				</a>
+			<?php endforeach; ?>
+		</div>
+	</div>
+</section>
+
+<section class="h-about">
+	<div class="container h-about__inner">
+		<div class="h-about__word" aria-hidden="true">
+			<span lang="hi">गूंज</span>
+			<small><?php esc_html_e( 'goonj: an echo, a sound that stays', 'goonjtheme' ); ?></small>
+		</div>
+		<div class="h-about__text">
+			<h2><?php echo esc_html( 'A small music school' . goonj_loc( ' in %s' ) ); ?></h2>
+			<p><?php echo wp_kses_post( sprintf( 'Goonj The Guitar Gurukul teaches <strong>guitar%1$s</strong>, along with <a href="%2$s">electric guitar</a>, <a href="%3$s">ukulele</a>, <a href="%4$s">keyboard</a>, <a href="%5$s">piano</a>, <a href="%6$s">classical and Western singing</a>, <a href="%7$s">music production</a>, <a href="%8$s">DJing</a> and <a href="%9$s">Western music theory</a>. Every course is available at our studio and as live online classes.', esc_html( goonj_loc() ), esc_url( home_url( '/courses/electric-guitar/' ) ), esc_url( home_url( '/courses/ukulele/' ) ), esc_url( home_url( '/courses/keyboard/' ) ), esc_url( home_url( '/courses/piano/' ) ), esc_url( home_url( '/courses/vocals/' ) ), esc_url( home_url( '/courses/music-production/' ) ), esc_url( home_url( '/courses/dj-course/' ) ), esc_url( home_url( '/courses/western-music-theory/' ) ) ) ); ?></p>
+			<p><?php echo wp_kses_post( '<strong>Guitar lessons for beginners</strong> start with posture, tuning and your first chords, then move on to strumming, fingerpicking, barre chords and lead playing. Electric guitar is taught by our founder, a Rockschool London certified guitarist. Keyboard, piano and Western vocals are taught by a Gandharva Mahavidyalaya graduate who has taught more than 300 students.' ); ?></p>
+			<p><?php echo wp_kses_post( 'Batches are small on purpose — never more than four students — so your teacher can watch your hands and correct you in every class. If you prefer full attention, book <strong>one-on-one music classes</strong> instead.' ); ?></p>
+		</div>
+	</div>
+</section>
+
+<section class="h-visit">
+	<div class="container h-visit__inner">
+		<div class="h-visit__info">
+			<h2><?php esc_html_e( 'Visit the studio', 'goonjtheme' ); ?></h2>
+			<?php if ( goonj_opt( 'address' ) ) : ?>
+				<address><?php echo esc_html( goonj_opt( 'address' ) ); ?></address>
+			<?php endif; ?>
+			<?php if ( goonj_opt( 'hours' ) ) : ?>
+				<p class="h-visit__hours"><?php echo esc_html( goonj_opt( 'hours' ) ); ?></p>
+			<?php endif; ?>
+			<div class="h-visit__actions">
+				<a class="btn btn--ink" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'directions' ); ?> <?php esc_html_e( 'Get directions', 'goonjtheme' ); ?></a>
+				<a class="btn btn--ghost" href="<?php echo esc_url( goonj_tel_link( 1 ) ); ?>"><?php goonj_e_icon( 'phone' ); ?> <?php echo esc_html( goonj_fmt_phone( goonj_opt( 'phone_1' ) ) ); ?></a>
+			</div>
+			<?php if ( goonj_areas() ) : ?>
+				<p class="h-visit__areas"><?php echo esc_html( 'Close to ' . implode( ', ', array_slice( goonj_areas(), 0, -1 ) ) . ' and ' . implode( '', array_slice( goonj_areas(), -1 ) ) . '.' ); ?></p>
+			<?php endif; ?>
+			<a class="h-visit__rating" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener">
+				<strong><?php echo esc_html( goonj_opt( 'rating' ) ); ?></strong>
+				<span><span class="stars" aria-hidden="true">★★★★★</span><?php /* translators: %d: reviews */ printf( esc_html__( '%d reviews on Google', 'goonjtheme' ), (int) goonj_opt( 'reviews' ) ); ?></span>
+			</a>
+		</div>
+		<?php if ( goonj_opt( 'map_embed' ) ) : ?>
+			<div class="h-visit__map"><iframe src="<?php echo esc_url( goonj_opt( 'map_embed' ) ); ?>" title="<?php esc_attr_e( 'Map to the Goonj studio', 'goonjtheme' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+		<?php endif; ?>
+	</div>
+</section>
+
+<section class="h-faq">
+	<div class="container h-faq__inner">
+		<h2 class="h-head__title"><?php esc_html_e( 'Questions people ask before joining', 'goonjtheme' ); ?></h2>
 		<?php goonj_render_faqs( goonj_home_faqs() ); ?>
 	</div>
 </section>
@@ -250,31 +240,45 @@ foreach ( $instructors as $ins ) {
 $latest = get_posts( array( 'numberposts' => 3 ) );
 if ( $latest ) :
 	?>
-	<section class="section section--tint">
+	<section class="h-blog">
 		<div class="container">
-			<div class="section__head">
-				<div>
-					<p class="eyebrow"><?php esc_html_e( 'From the blog', 'goonjtheme' ); ?></p>
-					<h2 class="section__title"><?php esc_html_e( 'Tips for learning music', 'goonjtheme' ); ?></h2>
-				</div>
+			<header class="h-head">
+				<h2 class="h-head__title"><?php esc_html_e( 'From the blog', 'goonjtheme' ); ?></h2>
 				<?php if ( get_option( 'page_for_posts' ) ) : ?>
-					<a class="btn btn--ghost" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ); ?>"><?php esc_html_e( 'All articles', 'goonjtheme' ); ?> <?php goonj_e_icon( 'arrow' ); ?></a>
+					<a class="h-head__link" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ); ?>"><?php esc_html_e( 'All articles', 'goonjtheme' ); ?></a>
 				<?php endif; ?>
-			</div>
-			<div class="post-grid">
-				<?php
-				foreach ( $latest as $post ) : // phpcs:ignore WordPress.WP.GlobalVariablesOverride
-					setup_postdata( $post );
-					get_template_part( 'template-parts/post-card' );
-				endforeach;
-				wp_reset_postdata();
-				?>
-			</div>
+			</header>
+			<ul class="post-rows">
+				<?php foreach ( $latest as $lp ) : ?>
+					<li>
+						<a href="<?php echo esc_url( get_permalink( $lp ) ); ?>">
+							<span class="post-rows__title"><?php echo esc_html( get_the_title( $lp ) ); ?></span>
+							<span class="post-rows__excerpt"><?php echo esc_html( get_the_excerpt( $lp ) ); ?></span>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
 		</div>
 	</section>
 <?php endif; ?>
 
-<?php get_template_part( 'template-parts/cta-band' ); ?>
+<section class="h-cta">
+	<div class="container h-cta__inner">
+		<h2><?php esc_html_e( 'Come for a class', 'goonjtheme' ); ?></h2>
+		<p><?php esc_html_e( 'Call or WhatsApp and tell us what you want to learn. We’ll suggest a batch and a time that works for you.', 'goonjtheme' ); ?></p>
+		<div class="h-cta__phones">
+			<?php foreach ( array( 1, 2 ) as $n ) : ?>
+				<?php if ( goonj_opt( 'phone_' . $n ) ) : ?>
+					<a href="<?php echo esc_url( goonj_tel_link( $n ) ); ?>"><?php echo esc_html( goonj_fmt_phone( goonj_opt( 'phone_' . $n ) ) ); ?></a>
+				<?php endif; ?>
+			<?php endforeach; ?>
+		</div>
+		<div class="h-hero__actions">
+			<a class="btn btn--brass btn--lg" href="<?php echo esc_url( goonj_wa_link( $wa_text ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'Message on WhatsApp', 'goonjtheme' ); ?></a>
+			<a class="btn btn--light btn--lg" href="<?php echo esc_url( goonj_page_url( 'contact' ) ); ?>#enquiry"><?php esc_html_e( 'Send an enquiry', 'goonjtheme' ); ?></a>
+		</div>
+	</div>
+</section>
 
 <?php
 get_footer();
