@@ -25,6 +25,12 @@ function goonj_customize_register( $wp_customize ) {
 		'address'    => array( __( 'Studio address', 'goonjtheme' ), 'textarea' ),
 		'hours'      => array( __( 'Class timings', 'goonjtheme' ), 'text' ),
 		'map_embed'  => array( __( 'Google Maps embed URL (src only)', 'goonjtheme' ), 'url' ),
+		'maps_url'   => array( __( 'Google Maps / Business Profile link', 'goonjtheme' ), 'url' ),
+		'rating'     => array( __( 'Google rating (e.g. 5.0)', 'goonjtheme' ), 'text' ),
+		'reviews'    => array( __( 'Number of Google reviews', 'goonjtheme' ), 'text' ),
+		'areas'      => array( __( 'Nearby areas served (comma separated)', 'goonjtheme' ), 'textarea' ),
+		'lat'        => array( __( 'Latitude', 'goonjtheme' ), 'text' ),
+		'lng'        => array( __( 'Longitude', 'goonjtheme' ), 'text' ),
 	);
 	foreach ( $contact as $key => $cfg ) {
 		$sanitize = 'email' === $cfg[1] ? 'sanitize_email' : ( 'url' === $cfg[1] ? 'esc_url_raw' : ( 'textarea' === $cfg[1] ? 'sanitize_textarea_field' : 'sanitize_text_field' ) );

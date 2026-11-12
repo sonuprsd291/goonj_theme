@@ -19,16 +19,22 @@ function goonj_defaults() {
 		'whatsapp_1'    => '9971504973',
 		'whatsapp_2'    => '8789543035',
 		'email'         => 'tarunkudia123@gmail.com',
-		'address'       => '',
+		'address'       => "Gali No. 5, Kh. No. 650, RZ-60, near Deep Medicos, opp. Sethi Saree Centre, Indra Park, Block R, Kailash Puri, Palam, New Delhi 110045",
 		'hours'         => '',
-		'map_embed'     => '',
+		'map_embed'     => 'https://maps.google.com/maps?q=Goonj%20The%20Guitar%20Gurukul%2C%20Palam%2C%20Delhi&z=16&output=embed',
+		'maps_url'      => 'https://www.google.com/maps/search/?api=1&query=Goonj+-The+Guitar+Gurukul+Palam+Delhi',
+		'rating'        => '5.0',
+		'reviews'       => '49',
+		'lat'           => '28.594938',
+		'lng'           => '77.097813',
+		'areas'         => 'Palam, Kailash Puri, Indra Park, Mangal Bazar, Sadh Nagar, Raj Nagar, Mahavir Enclave, Sagarpur, Dabri, Dwarka',
 		'instagram'     => '',
 		'youtube'       => '',
 		'facebook'      => '',
 		'popup_enabled' => 1,
 		'popup_delay'   => 15,
 		'country_code'  => '91',
-		'city'          => '',
+		'city'          => 'Palam, Delhi',
 	);
 }
 
@@ -209,6 +215,9 @@ function goonj_icon( $name, $class = 'icon' ) {
 		'user'            => '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
 		'globe'           => '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>',
 		'studio'          => '<path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/>',
+		'link'            => '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+		'star'            => '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+		'directions'      => '<path d="M21.7 11.3 12.7 2.3a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4z"/><path d="M8 12h6M12 9l3 3-3 3"/>',
 		'award'           => '<circle cx="12" cy="8" r="6"/><path d="M15.5 13 17 22l-5-3-5 3 1.5-9"/>',
 		'instagram'       => '<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
 		'youtube'         => '<path d="M22.5 6.4a2.8 2.8 0 0 0-2-2C18.8 4 12 4 12 4s-6.8 0-8.5.4a2.8 2.8 0 0 0-2 2A29 29 0 0 0 1 12a29 29 0 0 0 .5 5.6 2.8 2.8 0 0 0 2 2C5.2 20 12 20 12 20s6.8 0 8.5-.4a2.8 2.8 0 0 0 2-2A29 29 0 0 0 23 12a29 29 0 0 0-.5-5.6z"/><path d="m10 15 5-3-5-3z"/>',
@@ -325,4 +334,30 @@ function goonj_home_faqs() {
 		array( 'q' => 'Do you teach classical singing?', 'a' => 'Yes. We offer classical vocals as well as Western vocals, taught by experienced vocal mentors.' ),
 		array( 'q' => 'Who are the instructors?', 'a' => 'Our mentors include Tarun Kudia (Rockschool London certified guitarist), Mayank Shanker (Gandharva Mahavidyalaya graduate, 300+ students), Malay Biswas (8 years, students across India) and DJ RudeFlex (Rishabh), who has managed celebrity events.' ),
 	);
+}
+
+/**
+ * Google rating badge.
+ */
+function goonj_rating_badge( $variant = '' ) {
+	$rating  = goonj_opt( 'rating' );
+	$reviews = (int) goonj_opt( 'reviews' );
+	if ( ! $rating || ! $reviews ) {
+		return;
+	}
+	printf(
+		'<a class="rating-badge%1$s" href="%2$s" target="_blank" rel="noopener"><span class="rating-badge__g" aria-hidden="true">G</span><span class="rating-badge__stars" aria-hidden="true">★★★★★</span><strong>%3$s</strong><span>%4$s</span></a>',
+		$variant ? ' rating-badge--' . esc_attr( $variant ) : '',
+		esc_url( goonj_opt( 'maps_url' ) ),
+		esc_html( $rating ),
+		/* translators: %d: number of reviews */
+		esc_html( sprintf( _n( '%d Google review', '%d Google reviews', $reviews, 'goonjtheme' ), $reviews ) )
+	);
+}
+
+/**
+ * Nearby areas list.
+ */
+function goonj_areas() {
+	return array_values( array_filter( array_map( 'trim', explode( ',', (string) goonj_opt( 'areas' ) ) ) ) );
 }

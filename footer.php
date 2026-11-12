@@ -14,7 +14,9 @@
 				<span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span>
 				<span class="brand__name">Goonj<small><?php esc_html_e( 'The Guitar Gurukul', 'goonjtheme' ); ?></small></span>
 			</a>
-			<p><?php esc_html_e( 'Guitar, keys, vocals, production and DJing — taught by working musicians. Online and at our studio.', 'goonjtheme' ); ?></p>
+			<p lang="hi" class="site-footer__hindi">गूंज - द गिटार गुरुकुल</p>
+			<p><?php echo esc_html( 'Guitar, keys, vocals, production and DJing — taught by working musicians. Online and at our studio' . goonj_loc( ' in %s' ) . '.' ); ?></p>
+			<?php goonj_rating_badge( 'dark' ); ?>
 			<div class="socials">
 				<?php foreach ( array( 'instagram', 'youtube', 'facebook' ) as $s ) : ?>
 					<?php if ( goonj_opt( $s ) ) : ?>

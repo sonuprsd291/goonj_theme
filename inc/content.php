@@ -232,10 +232,12 @@ function goonj_instructor_bios() {
 	return array(
 		'tarun-kudia'    => goonj_blocks(
 			array(
-				array( 'p' => 'Tarun Kudia is a <strong>Rockschool London certified guitarist</strong> with 7 years of teaching experience. He has taught students in India and overseas, online and in person, and teaches our Electric Guitar and Western Music Theory courses.' ),
-				array( 'p' => 'Tarun’s lessons blend rock, blues and contemporary guitar styles with practical theory. Students don’t just copy shapes — they learn why a riff or solo works, so they can create their own music. He is especially good at helping intermediate players break out of plateaus and solo with confidence.' ),
+				array( 'p' => 'Tarun Kudia is the <strong>founder of Goonj The Guitar Gurukul</strong> and a <strong>Rockschool London certified guitarist</strong> with 7 years of teaching experience. A live-show performer, he has taught guitar students of all ages and levels in India and overseas, online and in person.' ),
+				array( 'p' => 'Tarun’s lessons blend rock, blues and contemporary guitar styles with practical Western music theory and staff notation. Every class follows a clear structure — warm-ups, technique, theory, song learning and practice tips — so students don’t just copy shapes but understand why a riff or solo works and can create their own music.' ),
 				array( 'h' => 'Teaches' ),
-				array( 'ul' => array( 'Electric guitar — riffs, lead guitar, technique and tone', 'Western music theory — scales, chords, harmony and ear training', 'Guidance for Rockschool-style graded exams' ) ),
+				array( 'ul' => array( 'Electric guitar — riffs, lead guitar, technique and tone', 'Acoustic and classical guitar foundations', 'Western music theory — staff notation, scales, chords, harmony and ear training', 'Guidance for Rockschool-style graded exams' ) ),
+				array( 'h' => 'Languages' ),
+				array( 'p' => 'English, Hindi and Punjabi.' ),
 			)
 		),
 		'mayank-shanker' => goonj_blocks(

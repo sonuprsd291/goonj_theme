@@ -14,9 +14,9 @@ function goonj_seed_data() {
 	$instructors = array(
 		'tarun-kudia'    => array(
 			'title'   => 'Tarun Kudia',
-			'role'    => 'Electric Guitar & Music Theory',
+			'role'    => 'Founder · Electric Guitar & Music Theory',
 			'exp'     => 7,
-			'creds'   => "Certified guitarist — Rockschool London\nHas taught students from overseas",
+			'creds'   => "Certified guitarist — Rockschool London\nHas taught students from overseas\nLive show performer",
 			'content' => 'Tarun is a Rockschool London certified guitarist who brings rock, blues and contemporary styles into every lesson. He pairs hands-on technique with solid music theory so students understand what they play, not just how to play it.',
 		),
 		'mayank-shanker' => array(
@@ -154,7 +154,7 @@ function goonj_seed() {
 	update_option( 'blogname', 'Goonj The Guitar Gurukul' );
 	update_option( 'goonj_seeded', GOONJ_VERSION );
 	goonj_apply_content();
-	update_option( 'goonj_db_version', '1.0.3' );
+	update_option( 'goonj_db_version', '1.0.4' );
 	flush_rewrite_rules();
 }
 
@@ -264,6 +264,22 @@ function goonj_migrate() {
 	if ( get_option( 'goonj_seeded' ) && version_compare( (string) get_option( 'goonj_db_version' ), '1.0.3', '<' ) ) {
 		goonj_apply_content();
 		update_option( 'goonj_db_version', '1.0.3' );
+	}
+	if ( get_option( 'goonj_seeded' ) && version_compare( (string) get_option( 'goonj_db_version' ), '1.0.4', '<' ) ) {
+		$t = get_page_by_path( 'tarun-kudia', OBJECT, 'instructor' );
+		if ( $t ) {
+			if ( 'Electric Guitar & Music Theory' === get_post_meta( $t->ID, '_goonj_role', true ) ) {
+				update_post_meta( $t->ID, '_goonj_role', 'Founder · Electric Guitar & Music Theory' );
+			}
+			if ( "Certified guitarist — Rockschool London\nHas taught students from overseas" === get_post_meta( $t->ID, '_goonj_credentials', true ) ) {
+				update_post_meta( $t->ID, '_goonj_credentials', "Certified guitarist — Rockschool London\nHas taught students from overseas\nLive show performer" );
+			}
+			if ( false !== strpos( $t->post_content, 'Tarun Kudia is a <strong>Rockschool London certified guitarist</strong> with 7 years of teaching experience. He has taught students in India and overseas' ) ) {
+				$bios = goonj_instructor_bios();
+				wp_update_post( array( 'ID' => $t->ID, 'post_content' => $bios['tarun-kudia'] ) );
+			}
+		}
+		update_option( 'goonj_db_version', '1.0.4' );
 	}
 }
 add_action( 'admin_init', 'goonj_migrate', 20 );

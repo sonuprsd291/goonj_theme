@@ -1,6 +1,6 @@
 <?php
 /**
- * Single course.
+ * Single course — profile-style layout with sticky booking card.
  *
  * @package goonjtheme
  */
@@ -12,6 +12,7 @@ while ( have_posts() ) :
 	$c     = goonj_course();
 	$title = get_the_title();
 	$wa    = goonj_wa_link( sprintf( 'Hi Goonj! I want to enquire about the %s course.', $title ) );
+	$url   = get_permalink();
 	?>
 
 	<section class="page-hero page-hero--course">
@@ -21,21 +22,22 @@ while ( have_posts() ) :
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'goonjtheme' ); ?></a>
 					<span aria-hidden="true">/</span>
 					<a href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'Courses', 'goonjtheme' ); ?></a>
+					<span aria-hidden="true">/</span>
+					<span><?php the_title(); ?></span>
 				</nav>
 				<h1 class="page-hero__title"><?php echo esc_html( $c['keyword'] . goonj_loc() ); ?></h1>
 				<?php if ( $c['tagline'] ) : ?>
 					<p class="page-hero__lead"><?php echo esc_html( $c['tagline'] ); ?></p>
 				<?php endif; ?>
+				<div class="page-hero__trust">
+					<?php goonj_rating_badge( 'dark' ); ?>
+				</div>
 				<ul class="pills">
 					<?php if ( $c['online'] ) : ?><li><?php goonj_e_icon( 'globe' ); ?><?php esc_html_e( 'Online', 'goonjtheme' ); ?></li><?php endif; ?>
-					<?php if ( $c['offline'] ) : ?><li><?php goonj_e_icon( 'studio' ); ?><?php esc_html_e( 'Offline studio', 'goonjtheme' ); ?></li><?php endif; ?>
+					<?php if ( $c['offline'] ) : ?><li><?php goonj_e_icon( 'studio' ); ?><?php echo esc_html( 'Studio' . goonj_loc( ' in %s' ) ); ?></li><?php endif; ?>
 					<?php if ( 'class' === $c['pricing_type'] ) : ?><li><?php goonj_e_icon( 'users' ); ?><?php esc_html_e( 'Group or 1-on-1', 'goonjtheme' ); ?></li><?php endif; ?>
-					<?php if ( $c['instrument'] ) : ?><li><button type="button" class="link-btn" data-open-instrument><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Instrument provided', 'goonjtheme' ); ?></button></li><?php endif; ?>
+					<?php if ( $c['instrument'] ) : ?><li><button type="button" class="link-btn" data-open-instrument data-instrument="<?php echo esc_attr( $title ); ?>"><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Instrument provided', 'goonjtheme' ); ?></button></li><?php endif; ?>
 				</ul>
-				<div class="hero__actions">
-					<a class="btn btn--primary btn--lg" href="#enquiry"><?php esc_html_e( 'Enquire about this course', 'goonjtheme' ); ?></a>
-					<a class="btn btn--light btn--lg" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> WhatsApp</a>
-				</div>
 			</div>
 			<div class="page-hero__icon" aria-hidden="true">
 				<div class="rings rings--sm"><span></span><span></span><span></span></div>
@@ -48,52 +50,92 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section section--course">
 		<div class="container course-layout">
+
+			<!-- Sticky booking card -->
+			<aside class="course-layout__side">
+				<div class="book-card">
+					<p class="book-card__label"><?php esc_html_e( 'Fees', 'goonjtheme' ); ?></p>
+					<?php if ( 'class' === $c['pricing_type'] ) : ?>
+						<div class="book-card__rows">
+							<div class="book-card__row">
+								<span class="book-card__what"><?php goonj_e_icon( 'users' ); ?><span><strong><?php esc_html_e( 'Group', 'goonjtheme' ); ?></strong><small><?php /* translators: %d: students */ printf( esc_html__( 'Batch of %d', 'goonjtheme' ), (int) $c['group_size'] ); ?></small></span></span>
+								<span class="book-card__price"><?php echo esc_html( goonj_inr( $c['group_price'] ) ); ?><small><?php echo esc_html( $c['group_unit'] ? '/ ' . str_replace( 'per ', '', $c['group_unit'] ) : '' ); ?></small></span>
+							</div>
+							<div class="book-card__row">
+								<span class="book-card__what"><?php goonj_e_icon( 'user' ); ?><span><strong><?php esc_html_e( '1-on-1', 'goonjtheme' ); ?></strong><small><?php esc_html_e( 'Personal mentor', 'goonjtheme' ); ?></small></span></span>
+								<span class="book-card__price"><?php echo esc_html( goonj_inr( $c['individual_price'] ) ); ?><small><?php echo esc_html( '/ ' . str_replace( 'per ', '', $c['individual_unit'] ) ); ?></small></span>
+							</div>
+						</div>
+					<?php elseif ( 'levels' === $c['pricing_type'] ) : ?>
+						<div class="book-card__rows">
+							<?php foreach ( $c['levels'] as $l ) : ?>
+								<div class="book-card__row">
+									<span class="book-card__what"><?php goonj_e_icon( 'clock' ); ?><span><strong><?php echo esc_html( $l['name'] ); ?></strong><small><?php echo esc_html( $l['duration'] ); ?></small></span></span>
+									<span class="book-card__price"><?php echo esc_html( goonj_inr( $l['price'] ) ); ?></span>
+								</div>
+							<?php endforeach; ?>
+						</div>
+					<?php else : ?>
+						<p class="book-card__enquire"><?php esc_html_e( 'Fees shared on enquiry, based on your goals and format.', 'goonjtheme' ); ?></p>
+					<?php endif; ?>
+
+					<div class="book-card__actions">
+						<a class="btn btn--primary btn--block" href="#enquiry"><?php esc_html_e( 'Enquire now', 'goonjtheme' ); ?></a>
+						<a class="btn btn--wa btn--block" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'WhatsApp us', 'goonjtheme' ); ?></a>
+					</div>
+
+					<ul class="book-card__trust">
+						<?php if ( $c['online'] && $c['offline'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Online & studio classes', 'goonjtheme' ); ?></li><?php endif; ?>
+						<?php if ( 'class' === $c['pricing_type'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Max 4 students per batch', 'goonjtheme' ); ?></li><?php endif; ?>
+						<?php if ( $c['instrument'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Instrument provided', 'goonjtheme' ); ?></li><?php endif; ?>
+						<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Beginners welcome', 'goonjtheme' ); ?></li>
+					</ul>
+
+					<div class="book-card__rating"><?php goonj_rating_badge(); ?></div>
+
+					<div class="share">
+						<span><?php esc_html_e( 'Share', 'goonjtheme' ); ?></span>
+						<a href="<?php echo esc_url( 'https://wa.me/?text=' . rawurlencode( $c['keyword'] . goonj_loc() . ' — ' . $url ) ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Share on WhatsApp', 'goonjtheme' ); ?>"><?php goonj_e_icon( 'whatsapp' ); ?></a>
+						<a href="<?php echo esc_url( 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $url ) ); ?>" target="_blank" rel="noopener" aria-label="<?php esc_attr_e( 'Share on Facebook', 'goonjtheme' ); ?>"><?php goonj_e_icon( 'facebook' ); ?></a>
+						<button type="button" data-copy="<?php echo esc_url( $url ); ?>" aria-label="<?php esc_attr_e( 'Copy link', 'goonjtheme' ); ?>"><?php goonj_e_icon( 'link' ); ?></button>
+					</div>
+				</div>
+			</aside>
+
 			<div class="course-layout__main">
 
-				<h2 class="h3"><?php esc_html_e( 'Fees', 'goonjtheme' ); ?></h2>
-				<?php if ( 'class' === $c['pricing_type'] ) : ?>
-					<div class="price-cards">
-						<div class="price-card">
-							<span class="price-card__icon"><?php goonj_e_icon( 'users' ); ?></span>
-							<h3><?php esc_html_e( 'Group', 'goonjtheme' ); ?></h3>
-							<p class="price-card__meta"><?php /* translators: %d: students per group */ printf( esc_html__( 'Batch of %d students', 'goonjtheme' ), (int) $c['group_size'] ); ?></p>
-							<p class="price-card__price"><strong><?php echo esc_html( goonj_inr( $c['group_price'] ) ); ?></strong><?php if ( $c['group_unit'] ) : ?> <small><?php echo esc_html( $c['group_unit'] ); ?></small><?php endif; ?></p>
-						</div>
-						<div class="price-card price-card--featured">
-							<span class="price-card__icon"><?php goonj_e_icon( 'user' ); ?></span>
-							<h3><?php esc_html_e( 'Individual', 'goonjtheme' ); ?></h3>
-							<p class="price-card__meta"><?php esc_html_e( '1-on-1 with your mentor', 'goonjtheme' ); ?></p>
-							<p class="price-card__price"><strong><?php echo esc_html( goonj_inr( $c['individual_price'] ) ); ?></strong> <small><?php echo esc_html( $c['individual_unit'] ); ?></small></p>
-						</div>
+				<div class="glance">
+					<div class="glance__item">
+						<h2 class="glance__label"><?php esc_html_e( 'Levels', 'goonjtheme' ); ?></h2>
+						<ul class="chips">
+							<?php if ( 'levels' === $c['pricing_type'] ) : ?>
+								<?php foreach ( $c['levels'] as $l ) : ?><li><?php echo esc_html( $l['name'] ); ?></li><?php endforeach; ?>
+							<?php else : ?>
+								<li><?php esc_html_e( 'Beginner', 'goonjtheme' ); ?></li><li><?php esc_html_e( 'Intermediate', 'goonjtheme' ); ?></li><li><?php esc_html_e( 'Advanced', 'goonjtheme' ); ?></li>
+							<?php endif; ?>
+						</ul>
 					</div>
-				<?php elseif ( 'levels' === $c['pricing_type'] ) : ?>
-					<div class="price-cards price-cards--3">
-						<?php foreach ( $c['levels'] as $n => $l ) : ?>
-							<div class="price-card<?php echo 1 === $n ? ' price-card--featured' : ''; ?>">
-								<span class="price-card__step"><?php echo esc_html( sprintf( '%02d', $n + 1 ) ); ?></span>
-								<h3><?php echo esc_html( $l['name'] ); ?></h3>
-								<p class="price-card__meta"><?php goonj_e_icon( 'clock' ); ?><?php echo esc_html( $l['duration'] ); ?></p>
-								<p class="price-card__price"><strong><?php echo esc_html( goonj_inr( $l['price'] ) ); ?></strong></p>
-							</div>
-						<?php endforeach; ?>
+					<div class="glance__item">
+						<h2 class="glance__label"><?php esc_html_e( 'Where', 'goonjtheme' ); ?></h2>
+						<ul class="chips">
+							<?php if ( $c['offline'] ) : ?><li><?php echo esc_html( 'Studio' . goonj_loc( ' — %s' ) ); ?></li><?php endif; ?>
+							<?php if ( $c['online'] ) : ?><li><?php esc_html_e( 'Live online', 'goonjtheme' ); ?></li><?php endif; ?>
+						</ul>
 					</div>
-				<?php else : ?>
-					<div class="note-box">
-						<p><?php esc_html_e( 'Fees for this course depend on your goals and the format you choose. Send us an enquiry and we’ll share the details.', 'goonjtheme' ); ?></p>
-						<a class="btn btn--primary" href="#enquiry"><?php esc_html_e( 'Ask for fees', 'goonjtheme' ); ?></a>
+					<div class="glance__item">
+						<h2 class="glance__label"><?php esc_html_e( 'Languages', 'goonjtheme' ); ?></h2>
+						<ul class="chips"><li>Hindi</li><li>English</li></ul>
 					</div>
-				<?php endif; ?>
+				</div>
 
 				<?php if ( get_the_content() ) : ?>
 					<div class="prose prose--course">
 						<?php the_content(); ?>
 					</div>
-				<?php endif; ?>
-
-				<?php if ( $c['highlights'] && ! get_the_content() ) : ?>
-					<h2 class="h3"><?php esc_html_e( 'What you’ll learn', 'goonjtheme' ); ?></h2>
+				<?php elseif ( $c['highlights'] ) : ?>
+					<h2 class="h3 course-layout__h"><?php esc_html_e( 'What you’ll learn', 'goonjtheme' ); ?></h2>
 					<ul class="learn-list">
 						<?php foreach ( $c['highlights'] as $h ) : ?>
 							<li><?php goonj_e_icon( 'check' ); ?><span><?php echo esc_html( $h ); ?></span></li>
@@ -111,34 +153,34 @@ while ( have_posts() ) :
 						<button class="btn btn--primary" type="button" data-open-instrument data-instrument="<?php echo esc_attr( $title ); ?>"><?php esc_html_e( 'Request one', 'goonjtheme' ); ?></button>
 					</div>
 				<?php endif; ?>
-			</div>
 
-			<aside class="course-layout__side">
 				<?php if ( $c['instructors'] ) : ?>
-					<h2 class="h3"><?php echo esc_html( _n( 'Your instructor', 'Your instructors', count( $c['instructors'] ), 'goonjtheme' ) ); ?></h2>
-					<?php foreach ( $c['instructors'] as $iid ) : ?>
-						<?php
-						$ins = get_post( $iid );
-						if ( ! $ins || 'publish' !== $ins->post_status ) {
-							continue;
-						}
-						$im = goonj_instructor( $iid );
-						?>
-						<a class="mini-mentor" href="<?php echo esc_url( get_permalink( $iid ) ); ?>">
-							<span class="mini-mentor__photo"><?php echo wp_kses_post( goonj_avatar( $iid, 'thumbnail' ) ); ?></span>
-							<span>
-								<strong><?php echo esc_html( get_the_title( $iid ) ); ?></strong>
-								<?php if ( $im['experience'] ) : ?>
-									<small><?php /* translators: %d: years */ printf( esc_html__( '%d+ years experience', 'goonjtheme' ), (int) $im['experience'] ); ?></small>
-								<?php endif; ?>
-								<?php if ( $im['credentials'] ) : ?>
-									<small><?php echo esc_html( $im['credentials'][0] ); ?></small>
-								<?php endif; ?>
-							</span>
-						</a>
-					<?php endforeach; ?>
+					<h2 class="h3 course-layout__h"><?php echo esc_html( _n( 'Meet your instructor', 'Meet your instructors', count( $c['instructors'] ), 'goonjtheme' ) ); ?></h2>
+					<div class="tutor-list">
+						<?php foreach ( $c['instructors'] as $iid ) : ?>
+							<?php
+							$ins = get_post( $iid );
+							if ( ! $ins || 'publish' !== $ins->post_status ) {
+								continue;
+							}
+							$im = goonj_instructor( $iid );
+							?>
+							<article class="tutor">
+								<div class="tutor__photo"><?php echo wp_kses_post( goonj_avatar( $iid, 'thumbnail' ) ); ?></div>
+								<div class="tutor__body">
+									<h3 class="tutor__name"><a href="<?php echo esc_url( get_permalink( $iid ) ); ?>"><?php echo esc_html( get_the_title( $iid ) ); ?></a></h3>
+									<?php if ( $im['role'] ) : ?><p class="tutor__role"><?php echo esc_html( $im['role'] ); ?></p><?php endif; ?>
+									<ul class="chips chips--sm">
+										<?php if ( $im['experience'] ) : ?><li><?php /* translators: %d: years */ printf( esc_html__( '%d+ years', 'goonjtheme' ), (int) $im['experience'] ); ?></li><?php endif; ?>
+										<?php foreach ( $im['credentials'] as $cred ) : ?><li><?php echo esc_html( $cred ); ?></li><?php endforeach; ?>
+									</ul>
+									<a class="tutor__more" href="<?php echo esc_url( get_permalink( $iid ) ); ?>"><?php esc_html_e( 'Full profile', 'goonjtheme' ); ?> <?php goonj_e_icon( 'arrow' ); ?></a>
+								</div>
+							</article>
+						<?php endforeach; ?>
+					</div>
 				<?php endif; ?>
-			</aside>
+			</div>
 		</div>
 	</section>
 
@@ -175,7 +217,7 @@ while ( have_posts() ) :
 	$related = get_posts( array( 'post_type' => 'course', 'numberposts' => 3, 'post__not_in' => array( get_the_ID() ), 'orderby' => 'rand' ) );
 	if ( $related ) :
 		?>
-		<section class="section">
+		<section class="section section--tint">
 			<div class="container">
 				<div class="section__head">
 					<h2 class="section__title"><?php esc_html_e( 'You might also like', 'goonjtheme' ); ?></h2>

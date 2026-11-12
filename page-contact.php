@@ -19,6 +19,7 @@ get_header();
 
 <section class="section" id="enquiry">
 	<div class="container contact-layout">
+		<div class="contact-col">
 		<div class="contact-cards">
 			<?php foreach ( array( 1, 2 ) as $n ) : ?>
 				<?php if ( goonj_opt( 'phone_' . $n ) ) : ?>
@@ -54,6 +55,16 @@ get_header();
 					<span><small><?php esc_html_e( 'Class timings', 'goonjtheme' ); ?></small><strong><?php echo esc_html( goonj_opt( 'hours' ) ); ?></strong></span>
 				</div>
 			<?php endif; ?>
+		</div>
+
+		<?php if ( goonj_areas() ) : ?>
+			<div class="contact-areas">
+				<p class="visit__areas-label"><?php esc_html_e( 'Offline classes — easy to reach from', 'goonjtheme' ); ?></p>
+				<ul class="chips chips--sm"><?php foreach ( goonj_areas() as $a ) : ?><li><?php echo esc_html( $a ); ?></li><?php endforeach; ?></ul>
+				<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'directions' ); ?> <?php esc_html_e( 'Get directions', 'goonjtheme' ); ?></a>
+				<?php goonj_rating_badge(); ?>
+			</div>
+		<?php endif; ?>
 		</div>
 
 		<div class="card">

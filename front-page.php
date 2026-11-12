@@ -26,6 +26,7 @@ foreach ( $instructors as $ins ) {
 				<a class="btn btn--primary btn--lg" href="<?php echo esc_url( get_post_type_archive_link( 'course' ) ); ?>"><?php esc_html_e( 'Explore courses', 'goonjtheme' ); ?> <?php goonj_e_icon( 'arrow' ); ?></a>
 				<a class="btn btn--light btn--lg" href="<?php echo esc_url( goonj_wa_link( 'Hi Goonj! I want to know more about your music classes.' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'Chat on WhatsApp', 'goonjtheme' ); ?></a>
 			</div>
+			<div class="hero__rating"><?php goonj_rating_badge( 'dark' ); ?></div>
 			<ul class="hero__points">
 				<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Online & offline classes', 'goonjtheme' ); ?></li>
 				<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Group or 1-on-1', 'goonjtheme' ); ?></li>
@@ -191,6 +192,45 @@ foreach ( $instructors as $ins ) {
 			endforeach;
 			wp_reset_postdata();
 			?>
+		</div>
+	</div>
+</section>
+
+<!-- Reviews + location -->
+<section class="section">
+	<div class="container visit">
+		<div class="visit__rating reveal">
+			<p class="eyebrow"><?php esc_html_e( 'Loved by students', 'goonjtheme' ); ?></p>
+			<div class="visit__score">
+				<strong><?php echo esc_html( goonj_opt( 'rating' ) ); ?></strong>
+				<div>
+					<span class="visit__stars" aria-hidden="true">★★★★★</span>
+					<span><?php /* translators: %d: reviews */ printf( esc_html__( 'from %d reviews on Google', 'goonjtheme' ), (int) goonj_opt( 'reviews' ) ); ?></span>
+				</div>
+			</div>
+			<p><?php esc_html_e( 'Rated 5 stars by students and parents on Google. Read their reviews — or share your own experience.', 'goonjtheme' ); ?></p>
+			<div class="form__actions">
+				<a class="btn btn--primary" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'star' ); ?> <?php esc_html_e( 'Read Google reviews', 'goonjtheme' ); ?></a>
+			</div>
+		</div>
+		<div class="visit__place reveal">
+			<?php if ( goonj_opt( 'map_embed' ) ) : ?>
+				<div class="visit__map"><iframe src="<?php echo esc_url( goonj_opt( 'map_embed' ) ); ?>" title="<?php esc_attr_e( 'Goonj studio location', 'goonjtheme' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+			<?php endif; ?>
+			<div class="visit__info">
+				<h2 class="h3"><?php echo esc_html( 'Visit our studio' . goonj_loc( ' in %s' ) ); ?></h2>
+				<?php if ( goonj_opt( 'address' ) ) : ?>
+					<p class="visit__addr"><?php goonj_e_icon( 'pin' ); ?><span><?php echo esc_html( goonj_opt( 'address' ) ); ?></span></p>
+				<?php endif; ?>
+				<?php if ( goonj_opt( 'hours' ) ) : ?>
+					<p class="visit__addr"><?php goonj_e_icon( 'clock' ); ?><span><?php echo esc_html( goonj_opt( 'hours' ) ); ?></span></p>
+				<?php endif; ?>
+				<?php if ( goonj_areas() ) : ?>
+					<p class="visit__areas-label"><?php esc_html_e( 'Easy to reach from', 'goonjtheme' ); ?></p>
+					<ul class="chips chips--sm"><?php foreach ( goonj_areas() as $a ) : ?><li><?php echo esc_html( $a ); ?></li><?php endforeach; ?></ul>
+				<?php endif; ?>
+				<a class="btn btn--ghost" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'directions' ); ?> <?php esc_html_e( 'Get directions', 'goonjtheme' ); ?></a>
+			</div>
 		</div>
 	</div>
 </section>

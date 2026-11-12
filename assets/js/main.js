@@ -127,6 +127,16 @@
 		window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
 	});
 
+	/* Copy link ----------------------------------------------------------- */
+	document.addEventListener('click', function (e) {
+		var b = e.target.closest('[data-copy]');
+		if (!b || !navigator.clipboard) return;
+		navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function () {
+			b.classList.add('is-copied');
+			setTimeout(function () { b.classList.remove('is-copied'); }, 1600);
+		});
+	});
+
 	/* Course filter -------------------------------------------------------- */
 	var filters = document.querySelector('[data-filters]');
 	var grid = document.querySelector('[data-filter-grid]');

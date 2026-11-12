@@ -83,9 +83,27 @@ function goonj_schema() {
 		if ( goonj_opt( 'city' ) ) {
 			$data['areaServed'] = goonj_opt( 'city' );
 		}
+		$data['alternateName'] = 'गूंज - द गिटार गुरुकुल';
 		if ( goonj_opt( 'address' ) ) {
-			$data['address'] = goonj_opt( 'address' );
+			$data['address'] = array(
+				'@type'           => 'PostalAddress',
+				'streetAddress'   => 'Gali No. 5, Kh. No. 650, RZ-60, Indra Park, Block R, Kailash Puri, Palam',
+				'addressLocality' => 'New Delhi',
+				'addressRegion'   => 'Delhi',
+				'postalCode'      => '110045',
+				'addressCountry'  => 'IN',
+			);
+			if ( false === strpos( goonj_opt( 'address' ), '110045' ) ) {
+				$data['address'] = goonj_opt( 'address' );
+			}
 		}
+		if ( goonj_opt( 'lat' ) && goonj_opt( 'lng' ) ) {
+			$data['geo'] = array( '@type' => 'GeoCoordinates', 'latitude' => (float) goonj_opt( 'lat' ), 'longitude' => (float) goonj_opt( 'lng' ) );
+		}
+		if ( goonj_opt( 'maps_url' ) ) {
+			$data['hasMap'] = goonj_opt( 'maps_url' );
+		}
+		$data['priceRange'] = '₹₹';
 		$same = array_values( array_filter( array( goonj_opt( 'instagram' ), goonj_opt( 'youtube' ), goonj_opt( 'facebook' ) ) ) );
 		if ( $same ) {
 			$data['sameAs'] = $same;
