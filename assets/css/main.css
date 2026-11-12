@@ -1032,3 +1032,10 @@ body { letter-spacing: -.005em; }
 }
 .nav__list a { border-radius: 10px; }
 .header-cta { border-radius: 10px; }
+
+/* Inner pages: let the dark page hero run under the floating header (no white strip behind it). */
+.page-hero { margin-top: -74px; padding-top: calc(74px + clamp(48px, 7vw, 96px)); }
+.page-hero.page-hero--compact { padding-top: calc(74px + clamp(40px, 5vw, 64px)); }
+@media (max-width: 720px) {
+	.page-hero, .page-hero.page-hero--compact { margin-top: -64px; padding-top: calc(64px + 32px); }
+}
