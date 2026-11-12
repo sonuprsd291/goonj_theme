@@ -86,12 +86,8 @@ while ( have_posts() ) :
 						<a class="btn btn--wa btn--block" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'WhatsApp us', 'goonjtheme' ); ?></a>
 					</div>
 
-					<ul class="book-card__trust">
-						<?php if ( $c['online'] && $c['offline'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Online & studio classes', 'goonjtheme' ); ?></li><?php endif; ?>
-						<?php if ( 'class' === $c['pricing_type'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Max 4 students per batch', 'goonjtheme' ); ?></li><?php endif; ?>
-						<?php if ( $c['instrument'] ) : ?><li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Help choosing your instrument', 'goonjtheme' ); ?></li><?php endif; ?>
-						<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Beginners welcome', 'goonjtheme' ); ?></li>
-					</ul>
+					<?php get_template_part( 'template-parts/why-enquire', null, array( 'variant' => 'compact' ) ); ?>
+
 
 					<div class="book-card__rating"><?php goonj_rating_badge(); ?></div>
 
@@ -197,13 +193,15 @@ while ( have_posts() ) :
 	<?php endif; ?>
 
 	<section class="section<?php echo $c['faqs'] ? '' : ' section--tint'; ?>" id="enquiry">
-		<div class="container enquiry-layout">
-			<div>
+		<div class="container enquiry-layout enquiry-layout--split">
+			<div class="enquiry-layout__head">
 				<h2 class="section__title"><?php /* translators: %s: course */ printf( esc_html__( 'Start %s at Goonj', 'goonjtheme' ), esc_html( $title ) ); ?></h2>
-				<?php get_template_part( 'template-parts/next-steps' ); ?>
 			</div>
-			<div class="card">
+			<div class="card enquiry-layout__form">
 				<?php get_template_part( 'template-parts/quick-form', null, array( 'course' => $title, 'anchor' => 'enquiry' ) ); ?>
+			</div>
+			<div class="enquiry-layout__why">
+				<?php get_template_part( 'template-parts/why-enquire' ); ?>
 			</div>
 		</div>
 	</section>

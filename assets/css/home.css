@@ -154,7 +154,10 @@
 
 /* Book your first class */
 .hm-book { background: radial-gradient(700px 360px at 0% 0%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 60%), var(--ink); color: var(--on-dark); scroll-margin-top: 90px; }
-.hm-book__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); gap: 56px; align-items: center; }
+.hm-book__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); grid-template-areas: "copy form" "why form"; grid-template-rows: auto 1fr; gap: 8px 56px; align-items: start; }
+.hm-book__copy { grid-area: copy; }
+.hm-book__form { grid-area: form; align-self: center; }
+.hm-book__why { grid-area: why; margin-top: 10px; }
 .hm-book h2 { font-size: clamp(2rem, 4vw, 3rem); color: #fff; margin-bottom: 12px; }
 .hm-book__lead { color: var(--on-dark-2); font-size: 1.08rem; max-width: 34em; }
 .hm-book .next-steps strong { color: #fff; }
@@ -296,7 +299,7 @@
 	.hm-shots { justify-self: start; max-width: 420px; }
 }
 @media (max-width: 900px) {
-	.hm-book__inner { grid-template-columns: 1fr; gap: 28px; }
+	.hm-book__inner { grid-template-columns: 1fr; grid-template-areas: "copy" "form" "why"; gap: 24px; }
 	.hm-reviews { grid-template-columns: 1fr; }
 	.hm-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 300px 220px; }
 	.hm-gallery__item--1 { grid-column: span 2; grid-row: auto; }

@@ -164,14 +164,12 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 		<div class="hm-book__copy">
 			<h2><?php esc_html_e( 'Book your first class', 'goonjtheme' ); ?></h2>
 			<p class="hm-book__lead"><?php esc_html_e( 'Takes 30 seconds. Leave your number and we’ll call you to fix a batch and time that suits you.', 'goonjtheme' ); ?></p>
-			<?php get_template_part( 'template-parts/next-steps' ); ?>
-			<a class="hm-book__rating" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener">
-				<span class="hm-pill__stars" aria-hidden="true">★★★★★</span>
-				<span><?php /* translators: 1: rating 2: count */ printf( esc_html__( 'Rated %1$s by %2$d students and parents on Google', 'goonjtheme' ), esc_html( goonj_opt( 'rating' ) ), (int) goonj_opt( 'reviews' ) ); ?></span>
-			</a>
 		</div>
 		<div class="hm-book__form">
 			<?php get_template_part( 'template-parts/quick-form', null, array( 'anchor' => 'book' ) ); ?>
+		</div>
+		<div class="hm-book__why">
+			<?php get_template_part( 'template-parts/why-enquire', null, array( 'variant' => 'dark' ) ); ?>
 		</div>
 	</div>
 </section>

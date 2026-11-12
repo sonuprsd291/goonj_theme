@@ -57,6 +57,8 @@ get_header();
 			<?php endif; ?>
 		</div>
 
+		<?php get_template_part( 'template-parts/why-enquire' ); ?>
+
 		<?php if ( goonj_areas() ) : ?>
 			<div class="contact-areas">
 				<p class="visit__areas-label"><?php esc_html_e( 'Offline classes — easy to reach from', 'goonjtheme' ); ?></p>

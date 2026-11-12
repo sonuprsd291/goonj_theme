@@ -1084,3 +1084,80 @@ body { letter-spacing: -.005em; }
 .next-steps__n { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: .95rem; }
 .next-steps strong { display: block; font-size: 1.02rem; }
 .next-steps p { margin: 2px 0 0; color: var(--muted); font-size: .94rem; }
+
+/* Fees list (courses page) --------------------------------------------- */
+.fees__note { margin: 0; color: var(--muted); max-width: 30em; }
+.fees { display: grid; gap: 28px; }
+.fees__group { border-radius: 24px; background: #fff; border: 1px solid var(--line); overflow: hidden; }
+.fees__cat { margin: 0; padding: 14px 24px; font-family: var(--font-body); font-size: .92rem; font-weight: 700; letter-spacing: 0; color: var(--accent-strong); background: color-mix(in srgb, var(--accent-soft) 60%, #fff); border-bottom: 1px solid var(--line); }
+.fee-row { display: grid; grid-template-columns: minmax(220px, 1.1fr) minmax(0, 2fr) auto; gap: 20px; align-items: center; padding: 18px 24px; border-bottom: 1px solid var(--line); transition: background-color .15s; }
+.fee-row:last-child { border-bottom: 0; }
+.fee-row:hover { background: color-mix(in srgb, var(--cream) 70%, #fff); }
+.fee-row__course { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+.fee-row__icon { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; border-radius: 12px; background: var(--ink); color: var(--gold); }
+.fee-row__icon .icon { width: 22px; height: 22px; }
+.fee-row__course strong { display: block; font-size: 1.08rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; }
+.fee-row__course small { display: block; color: var(--muted); font-size: .85rem; }
+.fee-row__course:hover strong { color: var(--accent-strong); }
+.fee-row__prices { display: flex; flex-wrap: wrap; gap: 10px; }
+.fee { display: grid; min-width: 150px; padding: 10px 14px; border-radius: 14px; background: var(--cream); border: 1px solid transparent; }
+.fee small { font-size: .78rem; color: var(--muted); font-weight: 600; }
+.fee strong { font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.fee em { font-style: normal; font-size: .8rem; color: var(--muted); }
+.fee--ask { background: var(--accent-soft); }
+.fee-row__go { padding: 10px 18px; border-radius: 12px; border: 1px solid var(--line); font-weight: 700; font-size: .92rem; text-decoration: none; color: var(--text); background: #fff; transition: background-color .15s, color .15s, border-color .15s; }
+.fee-row__go:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fees__why { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; padding: clamp(22px, 3vw, 32px); border-radius: 24px; background: #fff; border: 1px solid var(--line); }
+.fees__why-cta { display: grid; gap: 10px; }
+@media (max-width: 960px) {
+	.fee-row { grid-template-columns: 1fr auto; }
+	.fee-row__prices { grid-column: 1 / -1; grid-row: 2; }
+	.fees__why { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+	.fee-row { padding: 16px; gap: 12px; }
+	.fees__cat { padding: 12px 16px; }
+	.fee { min-width: 0; flex: 1 1 calc(50% - 5px); padding: 9px 12px; }
+	.fee strong { font-size: 1.1rem; }
+	.fees__why-cta .btn { width: 100%; }
+}
+
+/* Why enquire + trust -------------------------------------------------- */
+.why__title { font-weight: 700; font-size: 1.12rem; letter-spacing: -.015em; margin: 0 0 14px; }
+.why__list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
+.why__list li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start; }
+.why__icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent-strong); }
+.why__icon .icon { width: 18px; height: 18px; }
+.why__list strong { display: block; font-size: .98rem; line-height: 1.35; }
+.why__list small { display: block; color: var(--muted); font-size: .88rem; line-height: 1.5; margin-top: 2px; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.trust li, .trust a { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.trust li { padding: 6px 11px; border-radius: 999px; background: var(--cream); }
+.trust .icon { width: 14px; height: 14px; color: var(--accent); }
+.trust__stars { color: #f4b400; letter-spacing: 1px; }
+.why--compact { margin: 4px 0 6px; padding: 14px 0; border-top: 1px solid var(--line); }
+.why--compact .why__title { font-size: .9rem; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+.why--compact .why__list { grid-template-columns: 1fr; gap: 8px; }
+.why--compact .why__list li { grid-template-columns: 28px 1fr; align-items: center; }
+.why--compact .why__icon { width: 28px; height: 28px; border-radius: 8px; }
+.why--compact .why__icon .icon { width: 15px; height: 15px; }
+.why--compact strong { font-size: .9rem; font-weight: 600; }
+.why--dark .why__title { color: #fff; }
+.why--dark .why__list strong { color: #fff; }
+.why--dark .why__list small { color: var(--on-dark-2); }
+.why--dark .why__icon { background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--gold); }
+.why--dark .trust { border-color: color-mix(in srgb, var(--on-dark) 16%, transparent); }
+.why--dark .trust li { background: color-mix(in srgb, var(--on-dark) 8%, transparent); color: var(--on-dark-2); }
+.why--dark .trust a { color: var(--on-dark-2); }
+.why--dark .trust .icon { color: var(--gold); }
+.enquiry-layout .why { margin-top: 18px; }
+.contact-col .why { padding: 22px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
+@media (max-width: 560px) { .why__list { grid-template-columns: 1fr; } }
+.contact-col .why__list { grid-template-columns: 1fr; }
+.enquiry-layout--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "head form" "why form"; grid-template-rows: auto 1fr; align-items: start; row-gap: 8px; }
+.enquiry-layout__head { grid-area: head; }
+.enquiry-layout__form { grid-area: form; }
+.enquiry-layout__why { grid-area: why; }
+@media (max-width: 900px) {
+	.enquiry-layout--split { grid-template-columns: 1fr; grid-template-areas: "head" "form" "why"; row-gap: 24px; }
+}
