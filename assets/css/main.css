@@ -1069,3 +1069,17 @@ body { letter-spacing: -.005em; }
 .brand__img--footer { height: auto; width: 190px; }
 .site-footer__hindi { margin-top: 4px; }
 @media (max-width: 720px) { .brand__img { height: 48px; } }
+
+/* CRO: quick form + next steps --------------------------------------- */
+.quick-form { gap: 14px; }
+.quick-form .field--choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.quick-form .field--choices legend { grid-column: 1 / -1; }
+.quick-form__note { display: flex; align-items: flex-start; gap: 8px; margin: 2px 0 0; font-size: .85rem; color: var(--muted); }
+.quick-form__note .icon { width: 16px; height: 16px; color: var(--wa); margin-top: 3px; }
+.form-notice a { color: inherit; font-weight: 700; }
+
+.next-steps { display: grid; gap: 14px; margin: 20px 0 24px; padding: 0; list-style: none; }
+.next-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+.next-steps__n { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; font-size: .95rem; }
+.next-steps strong { display: block; font-size: 1.02rem; }
+.next-steps p { margin: 2px 0 0; color: var(--muted); font-size: .94rem; }

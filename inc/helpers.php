@@ -32,7 +32,7 @@ function goonj_defaults() {
 		'youtube'       => '',
 		'facebook'      => '',
 		'popup_enabled' => 1,
-		'popup_delay'   => 15,
+		'popup_delay'   => 35,
 		'country_code'  => '91',
 		'city'          => 'Palam, Delhi',
 	);
@@ -436,4 +436,32 @@ function goonj_has_photo( $slot, $include_default = true ) {
 function goonj_logo_img( $variant = 'light', $type = 'header', $class = '' ) {
 	$file = 'logo' . ( 'light' === $variant ? '-light' : '' ) . ( 'header' === $type ? '-header' : '' ) . '.webp';
 	printf( '<img class="%s" src="%s" alt="%s" decoding="async">', esc_attr( $class ), esc_url( GOONJ_URI . '/assets/img/' . $file ), esc_attr__( 'Goonj The Guitar Gurukul', 'goonjtheme' ) );
+}
+
+/**
+ * Where "Book a class" buttons point on the current page.
+ */
+function goonj_book_url() {
+	if ( is_front_page() ) {
+		return '#book';
+	}
+	if ( is_singular( 'course' ) ) {
+		return '#enquiry';
+	}
+	return goonj_page_url( 'contact' ) . '#enquiry';
+}
+
+/**
+ * Real student reviews entered in Customize → Goonj Settings → Reviews.
+ */
+function goonj_reviews() {
+	$out = array();
+	for ( $i = 1; $i <= 6; $i++ ) {
+		$text = trim( (string) get_theme_mod( 'goonj_review_' . $i . '_text' ) );
+		$name = trim( (string) get_theme_mod( 'goonj_review_' . $i . '_name' ) );
+		if ( $text && $name ) {
+			$out[] = array( 'text' => $text, 'name' => $name, 'course' => trim( (string) get_theme_mod( 'goonj_review_' . $i . '_course' ) ) );
+		}
+	}
+	return $out;
 }

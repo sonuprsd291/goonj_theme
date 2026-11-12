@@ -82,7 +82,7 @@ while ( have_posts() ) :
 					<?php endif; ?>
 
 					<div class="book-card__actions">
-						<a class="btn btn--primary btn--block" href="#enquiry"><?php esc_html_e( 'Enquire now', 'goonjtheme' ); ?></a>
+						<a class="btn btn--primary btn--block" href="#enquiry"><?php esc_html_e( 'Book your first class', 'goonjtheme' ); ?></a>
 						<a class="btn btn--wa btn--block" href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'WhatsApp us', 'goonjtheme' ); ?></a>
 					</div>
 
@@ -199,16 +199,11 @@ while ( have_posts() ) :
 	<section class="section<?php echo $c['faqs'] ? '' : ' section--tint'; ?>" id="enquiry">
 		<div class="container enquiry-layout">
 			<div>
-				<p class="eyebrow"><?php esc_html_e( 'Enquire', 'goonjtheme' ); ?></p>
 				<h2 class="section__title"><?php /* translators: %s: course */ printf( esc_html__( 'Start %s at Goonj', 'goonjtheme' ), esc_html( $title ) ); ?></h2>
-				<p><?php esc_html_e( 'Share a few details and we’ll call you back to fix your batch and timing.', 'goonjtheme' ); ?></p>
-				<ul class="contact-quick">
-					<li><a href="<?php echo esc_url( goonj_tel_link( 1 ) ); ?>"><?php goonj_e_icon( 'phone' ); ?><?php echo esc_html( goonj_fmt_phone( goonj_opt( 'phone_1' ) ) ); ?></a></li>
-					<li><a href="<?php echo esc_url( $wa ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?><?php esc_html_e( 'WhatsApp us', 'goonjtheme' ); ?></a></li>
-				</ul>
+				<?php get_template_part( 'template-parts/next-steps' ); ?>
 			</div>
 			<div class="card">
-				<?php get_template_part( 'template-parts/enquiry-form', null, array( 'course' => $title ) ); ?>
+				<?php get_template_part( 'template-parts/quick-form', null, array( 'course' => $title, 'anchor' => 'enquiry' ) ); ?>
 			</div>
 		</div>
 	</section>

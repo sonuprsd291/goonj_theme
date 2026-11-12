@@ -46,7 +46,7 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 			<h1 class="hm-hero__title"><?php echo esc_html( 'Guitar and music classes' . goonj_loc( ' in %s' ) ); ?></h1>
 			<p class="hm-hero__lead"><?php esc_html_e( 'Learn guitar, keys, singing, production or DJing from working musicians. Small groups of four or one-on-one, at our studio or online.', 'goonjtheme' ); ?></p>
 			<div class="hm-hero__actions">
-				<a class="btn btn--primary btn--lg" href="#courses"><?php esc_html_e( 'Explore courses', 'goonjtheme' ); ?></a>
+				<a class="btn btn--primary btn--lg" href="#book"><?php esc_html_e( 'Book your first class', 'goonjtheme' ); ?></a>
 				<a class="btn btn--glass btn--lg" href="<?php echo esc_url( goonj_wa_link( $wa_text ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'WhatsApp us', 'goonjtheme' ); ?></a>
 			</div>
 		</div>
@@ -155,6 +155,24 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 				</a>
 			<?php endforeach; ?>
 		</div>
+		<p class="hm-courses__help"><?php esc_html_e( 'Not sure which course is right for you?', 'goonjtheme' ); ?> <a href="#book"><?php esc_html_e( 'Tell us your goal and we’ll suggest one', 'goonjtheme' ); ?></a></p>
+	</div>
+</section>
+
+<section class="hm-sec hm-book" id="book">
+	<div class="container hm-book__inner">
+		<div class="hm-book__copy">
+			<h2><?php esc_html_e( 'Book your first class', 'goonjtheme' ); ?></h2>
+			<p class="hm-book__lead"><?php esc_html_e( 'Takes 30 seconds. Leave your number and we’ll call you to fix a batch and time that suits you.', 'goonjtheme' ); ?></p>
+			<?php get_template_part( 'template-parts/next-steps' ); ?>
+			<a class="hm-book__rating" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener">
+				<span class="hm-pill__stars" aria-hidden="true">★★★★★</span>
+				<span><?php /* translators: 1: rating 2: count */ printf( esc_html__( 'Rated %1$s by %2$d students and parents on Google', 'goonjtheme' ), esc_html( goonj_opt( 'rating' ) ), (int) goonj_opt( 'reviews' ) ); ?></span>
+			</a>
+		</div>
+		<div class="hm-book__form">
+			<?php get_template_part( 'template-parts/quick-form', null, array( 'anchor' => 'book' ) ); ?>
+		</div>
 	</div>
 </section>
 
@@ -252,6 +270,27 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 	</div>
 </section>
 
+<?php $reviews = goonj_reviews(); ?>
+<?php if ( $reviews ) : ?>
+	<section class="hm-sec hm-sec--soft">
+		<div class="container">
+			<div class="hm-head">
+				<h2><?php esc_html_e( 'What students say', 'goonjtheme' ); ?></h2>
+				<a class="hm-link" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php /* translators: %d: count */ printf( esc_html__( 'All %d Google reviews', 'goonjtheme' ), (int) goonj_opt( 'reviews' ) ); ?></a>
+			</div>
+			<div class="hm-reviews">
+				<?php foreach ( $reviews as $r ) : ?>
+					<figure class="hm-review">
+						<span class="hm-pill__stars" aria-hidden="true">★★★★★</span>
+						<blockquote><?php echo esc_html( $r['text'] ); ?></blockquote>
+						<figcaption><strong><?php echo esc_html( $r['name'] ); ?></strong><?php echo $r['course'] ? '<span>' . esc_html( $r['course'] ) . '</span>' : ''; ?><em><?php esc_html_e( 'Google review', 'goonjtheme' ); ?></em></figcaption>
+					</figure>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>
+
 <section class="hm-sec hm-sec--soft">
 	<div class="container hm-about">
 		<div class="hm-about__word<?php echo goonj_has_photo( 'about' ) ? ' has-photo' : ''; ?>" aria-hidden="true">
@@ -344,8 +383,8 @@ if ( $latest ) :
 					<?php endforeach; ?>
 				</div>
 				<div class="hm-hero__actions">
-					<a class="btn btn--primary btn--lg" href="<?php echo esc_url( goonj_wa_link( $wa_text ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'WhatsApp us', 'goonjtheme' ); ?></a>
-					<a class="btn btn--glass btn--lg" href="<?php echo esc_url( goonj_page_url( 'contact' ) ); ?>#enquiry"><?php esc_html_e( 'Send an enquiry', 'goonjtheme' ); ?></a>
+					<a class="btn btn--primary btn--lg" href="#book"><?php esc_html_e( 'Book your first class', 'goonjtheme' ); ?></a>
+					<a class="btn btn--glass btn--lg" href="<?php echo esc_url( goonj_wa_link( $wa_text ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> <?php esc_html_e( 'WhatsApp us', 'goonjtheme' ); ?></a>
 				</div>
 			</div>
 		</div>

@@ -238,3 +238,16 @@ function goonj_schema_extra() {
 	}
 }
 add_action( 'wp_head', 'goonj_schema_extra', 21 );
+
+/**
+ * GA4 (optional, set in Customizer → Tracking).
+ */
+function goonj_ga4() {
+	$id = get_theme_mod( 'goonj_ga4' );
+	if ( ! $id || is_user_logged_in() ) {
+		return;
+	}
+	printf( '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>' . "\n", esc_attr( $id ) );
+	printf( "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','%s');</script>\n", esc_js( $id ) );
+}
+add_action( 'wp_head', 'goonj_ga4', 5 );

@@ -62,6 +62,20 @@ function goonj_customize_register( $wp_customize ) {
 		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'goonj_img_' . $slot, array( 'label' => $cfg[0], 'section' => 'goonj_photos', 'mime_type' => 'image' ) ) );
 	}
 
+	$wp_customize->add_section( 'goonj_reviews', array( 'title' => __( 'Student reviews', 'goonjtheme' ), 'panel' => 'goonj_panel', 'priority' => 3, 'description' => __( 'Copy real reviews from your Google Business Profile (with the reviewer’s first name). The section appears on the home page once at least one review is filled in.', 'goonjtheme' ) ) );
+	for ( $i = 1; $i <= 6; $i++ ) {
+		$wp_customize->add_setting( 'goonj_review_' . $i . '_name', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( 'goonj_review_' . $i . '_name', array( /* translators: %d: number */ 'label' => sprintf( __( 'Review %d — name', 'goonjtheme' ), $i ), 'section' => 'goonj_reviews', 'type' => 'text' ) );
+		$wp_customize->add_setting( 'goonj_review_' . $i . '_course', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( 'goonj_review_' . $i . '_course', array( /* translators: %d: number */ 'label' => sprintf( __( 'Review %d — course (optional)', 'goonjtheme' ), $i ), 'section' => 'goonj_reviews', 'type' => 'text' ) );
+		$wp_customize->add_setting( 'goonj_review_' . $i . '_text', array( 'default' => '', 'sanitize_callback' => 'sanitize_textarea_field' ) );
+		$wp_customize->add_control( 'goonj_review_' . $i . '_text', array( /* translators: %d: number */ 'label' => sprintf( __( 'Review %d — text', 'goonjtheme' ), $i ), 'section' => 'goonj_reviews', 'type' => 'textarea' ) );
+	}
+
+	$wp_customize->add_section( 'goonj_tracking', array( 'title' => __( 'Tracking', 'goonjtheme' ), 'panel' => 'goonj_panel', 'priority' => 90 ) );
+	$wp_customize->add_setting( 'goonj_ga4', array( 'default' => '', 'sanitize_callback' => function ( $v ) { return preg_match( '/^G-[A-Z0-9]+$/', trim( $v ) ) ? trim( $v ) : ''; } ) );
+	$wp_customize->add_control( 'goonj_ga4', array( 'label' => __( 'Google Analytics 4 Measurement ID (G-XXXXXXX)', 'goonjtheme' ), 'description' => __( 'Tracks form submits, WhatsApp and call clicks as events. Leave empty if you use a plugin for analytics.', 'goonjtheme' ), 'section' => 'goonj_tracking', 'type' => 'text' ) );
+
 	$wp_customize->add_section( 'goonj_social', array( 'title' => __( 'Social Links', 'goonjtheme' ), 'panel' => 'goonj_panel' ) );
 	foreach ( array( 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'facebook' => 'Facebook' ) as $key => $label ) {
 		$wp_customize->add_setting( 'goonj_' . $key, array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
@@ -70,8 +84,8 @@ function goonj_customize_register( $wp_customize ) {
 
 	$wp_customize->add_section( 'goonj_popup', array( 'title' => __( 'Instrument Popup', 'goonjtheme' ), 'panel' => 'goonj_panel' ) );
 	$wp_customize->add_setting( 'goonj_popup_enabled', array( 'default' => 1, 'sanitize_callback' => 'absint' ) );
-	$wp_customize->add_control( 'goonj_popup_enabled', array( 'label' => __( 'Auto-open popup once per visit', 'goonjtheme' ), 'section' => 'goonj_popup', 'type' => 'checkbox' ) );
-	$wp_customize->add_setting( 'goonj_popup_delay', array( 'default' => 15, 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control( 'goonj_popup_enabled', array( 'label' => __( 'Auto-open popup once per visit (on exit intent, or after the delay)', 'goonjtheme' ), 'section' => 'goonj_popup', 'type' => 'checkbox' ) );
+	$wp_customize->add_setting( 'goonj_popup_delay', array( 'default' => 35, 'sanitize_callback' => 'absint' ) );
 	$wp_customize->add_control( 'goonj_popup_delay', array( 'label' => __( 'Delay before auto-open (seconds)', 'goonjtheme' ), 'section' => 'goonj_popup', 'type' => 'number' ) );
 }
 add_action( 'customize_register', 'goonj_customize_register' );

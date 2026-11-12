@@ -38,14 +38,14 @@
 			);
 			?>
 			<div class="nav__mobile-cta">
-				<a class="btn btn--primary btn--block" href="<?php echo esc_url( goonj_page_url( 'contact' ) ); ?>#enquiry"><?php esc_html_e( 'Enquire now', 'goonjtheme' ); ?></a>
+				<a class="btn btn--primary btn--block" href="<?php echo esc_url( goonj_book_url() ); ?>"><?php esc_html_e( 'Book your first class', 'goonjtheme' ); ?></a>
 				<a class="btn btn--ghost btn--block" href="<?php echo esc_url( goonj_wa_link( 'Hi Goonj! I want to know more about your music classes.' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> WhatsApp</a>
 			</div>
 		</nav>
 
 		<div class="site-header__actions">
 			<a class="header-phone" href="<?php echo esc_url( goonj_tel_link( 1 ) ); ?>"><?php goonj_e_icon( 'phone' ); ?><span><?php echo esc_html( goonj_fmt_phone( goonj_opt( 'phone_1' ) ) ); ?></span></a>
-			<a class="btn btn--primary btn--sm header-cta" href="<?php echo esc_url( goonj_page_url( 'contact' ) ); ?>#enquiry"><?php esc_html_e( 'Enquire now', 'goonjtheme' ); ?></a>
+			<a class="btn btn--primary btn--sm header-cta" href="<?php echo esc_url( goonj_book_url() ); ?>"><?php esc_html_e( 'Book a class', 'goonjtheme' ); ?></a>
 			<button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-toggle>
 				<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'goonjtheme' ); ?></span>
 				<span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span>

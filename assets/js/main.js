@@ -5,6 +5,28 @@
 	var doc = document.documentElement;
 	doc.classList.add('js');
 
+	/* Conversion tracking: dataLayer always, gtag when GA4 is configured. */
+	function track(name, params) {
+		params = params || {};
+		window.dataLayer = window.dataLayer || [];
+		window.dataLayer.push(Object.assign({ event: name }, params));
+		if (typeof window.gtag === 'function') window.gtag('event', name, params);
+	}
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest('a[href]');
+		if (!a) return;
+		var href = a.getAttribute('href');
+		if (href.indexOf('tel:') === 0) track('call_click', { link_url: href });
+		else if (href.indexOf('wa.me') !== -1) track('whatsapp_click', { link_url: href });
+	});
+	document.addEventListener('submit', function (e) {
+		var f = e.target;
+		if (!f.matches('form[data-wa-form]')) return;
+		var type = f.querySelector('[name="type"]');
+		var course = f.querySelector('[name="course"]');
+		track('generate_lead', { form_type: type ? type.value : 'enquiry', course: course ? course.value : '' });
+	});
+
 	/* Header scroll state -------------------------------------------------- */
 	var header = document.querySelector('[data-header]');
 	var pill = document.querySelector('.instrument-pill');
@@ -83,6 +105,7 @@
 			if (opener) {
 				e.preventDefault();
 				openModal(opener.getAttribute('data-instrument'));
+				track('instrument_popup_open');
 				return;
 			}
 			if (e.target.closest('[data-close-modal]')) closeModal();
@@ -100,14 +123,28 @@
 			}
 		});
 
-		// Auto-open once per browser session, after a delay, never over a form status message.
+		// Auto-open once per session: on exit intent (desktop) or after the delay.
+		// Never while someone is filling a form, after a submission, or with the menu open.
 		var auto = modal.getAttribute('data-auto') === 'true';
-		var delay = parseInt(modal.getAttribute('data-delay'), 10) || 15;
+		var delay = parseInt(modal.getAttribute('data-delay'), 10) || 35;
 		var hasNotice = /[?&]enquiry=/.test(window.location.search);
+		var busy = false;
+		document.addEventListener('focusin', function (e) { if (e.target.closest('form') && !e.target.closest('[data-modal]')) busy = true; });
+		var tryAuto = function () {
+			if (busy || storage.get('goonj_popup_seen') || document.body.classList.contains('nav-open')) return;
+			openModal();
+			track('instrument_popup_auto');
+		};
 		if (auto && !hasNotice && !storage.get('goonj_popup_seen')) {
-			setTimeout(function () {
-				if (!document.body.classList.contains('nav-open')) openModal();
-			}, delay * 1000);
+			setTimeout(tryAuto, delay * 1000);
+			if (window.matchMedia('(hover: hover) and (min-width: 900px)').matches) {
+				document.addEventListener('mouseout', function onOut(e) {
+					if (!e.relatedTarget && e.clientY <= 0 && performance.now() > 8000) {
+						document.removeEventListener('mouseout', onOut);
+						tryAuto();
+					}
+				});
+			}
 		}
 	}
 
@@ -128,6 +165,7 @@
 			if (v && String(v).trim()) lines.push(labels[k] + ': ' + String(v).trim());
 		});
 		var num = (btn.getAttribute('data-wa-number') || '').replace(/\D/g, '');
+		track('whatsapp_form', { form_type: (form.querySelector('[name="type"]') || {}).value || '' });
 		window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
 	});
 

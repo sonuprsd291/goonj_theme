@@ -68,7 +68,8 @@ get_header();
 		</div>
 
 		<div class="card">
-			<h2 class="h3"><?php esc_html_e( 'Send an enquiry', 'goonjtheme' ); ?></h2>
+			<h2 class="h3"><?php esc_html_e( 'Book your first class', 'goonjtheme' ); ?></h2>
+			<?php get_template_part( 'template-parts/next-steps', null, array( 'links' => false ) ); ?>
 			<?php get_template_part( 'template-parts/enquiry-form' ); ?>
 		</div>
 	</div>

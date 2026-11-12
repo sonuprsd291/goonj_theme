@@ -9,7 +9,7 @@ $instruments = goonj_instrument_options();
 ?>
 <div class="modal" id="instrument-modal" role="dialog" aria-modal="true" aria-labelledby="instrument-modal-title" hidden
 	data-modal
-	data-auto="<?php echo goonj_opt( 'popup_enabled' ) ? 'true' : 'false'; ?>"
+	data-auto="<?php echo ( goonj_opt( 'popup_enabled' ) && ! is_page( 'contact' ) ) ? 'true' : 'false'; ?>"
 	data-delay="<?php echo esc_attr( (int) goonj_opt( 'popup_delay' ) ); ?>">
 	<div class="modal__backdrop" data-close-modal></div>
 	<div class="modal__panel">

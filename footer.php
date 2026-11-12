@@ -86,7 +86,7 @@
 	<a href="<?php echo esc_url( goonj_tel_link( 1 ) ); ?>"><?php goonj_e_icon( 'phone' ); ?><span><?php esc_html_e( 'Call', 'goonjtheme' ); ?></span></a>
 	<a class="action-bar__wa" href="<?php echo esc_url( goonj_wa_link( 'Hi Goonj! I want to know more about your music classes.' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?><span>WhatsApp</span></a>
 	<button type="button" data-open-instrument><?php goonj_e_icon( 'guitar' ); ?><span><?php esc_html_e( 'Instrument', 'goonjtheme' ); ?></span></button>
-	<a class="action-bar__cta" href="<?php echo esc_url( goonj_page_url( 'contact' ) ); ?>#enquiry"><?php goonj_e_icon( 'mail' ); ?><span><?php esc_html_e( 'Enquire', 'goonjtheme' ); ?></span></a>
+	<a class="action-bar__cta" href="<?php echo esc_url( goonj_book_url() ); ?>"><?php goonj_e_icon( 'mail' ); ?><span><?php esc_html_e( 'Book class', 'goonjtheme' ); ?></span></a>
 </nav>
 
 <?php get_template_part( 'template-parts/instrument-modal' ); ?>

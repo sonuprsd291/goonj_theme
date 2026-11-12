@@ -35,7 +35,8 @@ function goonj_handle_enquiry() {
 	$digits       = preg_replace( '/\D/', '', $f['phone'] );
 
 	if ( '' === $f['name'] || strlen( $digits ) < 10 ) {
-		wp_safe_redirect( add_query_arg( 'enquiry', 'invalid', $back ) . '#enquiry' );
+		$anchor = isset( $_POST['anchor'] ) ? sanitize_key( wp_unslash( $_POST['anchor'] ) ) : 'enquiry';
+		wp_safe_redirect( add_query_arg( 'enquiry', 'invalid', $back ) . '#' . ( $anchor ? $anchor : 'enquiry' ) );
 		exit;
 	}
 
@@ -68,7 +69,8 @@ function goonj_handle_enquiry() {
 		wp_mail( $to, $subject, implode( "\n", $lines ), $headers );
 	}
 
-	wp_safe_redirect( add_query_arg( 'enquiry', 'sent', $back ) . '#enquiry' );
+	$anchor = isset( $_POST['anchor'] ) ? sanitize_key( wp_unslash( $_POST['anchor'] ) ) : 'enquiry';
+	wp_safe_redirect( add_query_arg( 'enquiry', 'sent', $back ) . '#' . ( $anchor ? $anchor : 'enquiry' ) );
 	exit;
 }
 add_action( 'admin_post_nopriv_goonj_enquiry', 'goonj_handle_enquiry' );
@@ -85,6 +87,10 @@ function goonj_form_notice() {
 		'error'   => array( 'err', __( 'Something went wrong. Please try again or message us on WhatsApp.', 'goonjtheme' ) ),
 	);
 	if ( isset( $m[ $s ] ) ) {
-		printf( '<p class="form-notice form-notice--%s" role="status">%s</p>', esc_attr( $m[ $s ][0] ), esc_html( $m[ $s ][1] ) );
+		printf( '<p class="form-notice form-notice--%s" role="status" data-notice="%s">%s', esc_attr( $m[ $s ][0] ), esc_attr( $s ), esc_html( $m[ $s ][1] ) );
+		if ( 'sent' === $s ) {
+			printf( ' <a href="%s" target="_blank" rel="noopener">%s</a>', esc_url( goonj_wa_link( 'Hi Goonj! I just sent an enquiry on your website.' ) ), esc_html__( 'Want a faster reply? Message us on WhatsApp.', 'goonjtheme' ) );
+		}
+		echo '</p>';
 	}
 }

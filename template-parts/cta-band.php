@@ -13,7 +13,7 @@
 			<p><?php esc_html_e( 'Tell us what you want to learn — we’ll suggest the right course, batch and instructor.', 'goonjtheme' ); ?></p>
 		</div>
 		<div class="cta-band__actions">
-			<a class="btn btn--primary btn--lg" href="<?php echo esc_url( goonj_page_url( 'contact' ) ); ?>#enquiry"><?php esc_html_e( 'Enquire now', 'goonjtheme' ); ?></a>
+			<a class="btn btn--primary btn--lg" href="<?php echo esc_url( goonj_book_url() ); ?>"><?php esc_html_e( 'Book your first class', 'goonjtheme' ); ?></a>
 			<a class="btn btn--light btn--lg" href="<?php echo esc_url( goonj_wa_link( 'Hi Goonj! I want to know more about your music classes.' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'whatsapp' ); ?> WhatsApp</a>
 		</div>
 	</div>
