@@ -6,8 +6,8 @@
 	if (!board) return;
 	var svg = board.querySelector('[data-strings]');
 	var paths = Array.prototype.slice.call(svg.querySelectorAll('path'));
-	var soundBtn = board.querySelector('[data-sound]');
-	var soundLabel = board.querySelector('[data-sound-label]');
+	var soundBtn = document.querySelector('[data-sound]');
+	var soundLabel = document.querySelector('[data-sound-label]');
 	var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	// Open-string frequencies, top (high E) to bottom (low E) as drawn.
@@ -134,11 +134,26 @@
 			if (ctx.state === 'suspended') ctx.resume();
 			soundOn = !soundOn;
 			soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-			if (soundLabel) soundLabel.textContent = soundOn ? 'Sound on — strum away' : 'Turn on sound, then strum';
+			if (soundLabel) soundLabel.textContent = soundOn ? 'Sound on' : 'Sound off';
 			if (soundOn) {
 				// A quick open-string strum so people hear it worked.
 				[5, 4, 3, 2, 1, 0].forEach(function (i, n) { setTimeout(function () { pluck(i, 0.62, 0.9); }, n * 38); });
 			}
+		});
+	}
+
+	/* Course tabs --------------------------------------------------------- */
+	var tabs = document.querySelector('[data-tabs]');
+	var panel = document.querySelector('[data-tab-panel]');
+	if (tabs && panel) {
+		tabs.addEventListener('click', function (e) {
+			var t = e.target.closest('[data-tab]');
+			if (!t) return;
+			var f = t.getAttribute('data-tab');
+			tabs.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', b === t ? 'true' : 'false'); });
+			panel.querySelectorAll('[data-cats]').forEach(function (c) {
+				c.hidden = !(f === 'all' || (' ' + c.getAttribute('data-cats') + ' ').indexOf(' ' + f + ' ') !== -1);
+			});
 		});
 	}
 
