@@ -43,7 +43,7 @@ function goonj_seed_data() {
 	);
 
 	$class = function ( $group, $individual ) {
-		return array( 'pricing_type' => 'class', 'group_price' => $group, 'group_size' => 4, 'individual_price' => $individual, 'individual_unit' => 'per class' );
+		return array( 'pricing_type' => 'class', 'group_price' => $group, 'group_size' => 4, 'group_unit' => 'per month', 'individual_price' => $individual, 'individual_unit' => 'per class' );
 	};
 
 	$courses = array(
@@ -155,6 +155,23 @@ function goonj_seed() {
 	flush_rewrite_rules();
 }
 add_action( 'after_switch_theme', 'goonj_seed' );
+// Also seed on first admin visit — covers sites where the theme was already active when this code was deployed.
+add_action( 'admin_init', 'goonj_seed' );
+
+/**
+ * Data migrations between versions.
+ */
+function goonj_migrate() {
+	if ( version_compare( (string) get_option( 'goonj_db_version', '1.0.0' ), '1.0.1', '<' ) ) {
+		foreach ( get_posts( array( 'post_type' => 'course', 'numberposts' => -1, 'post_status' => 'any' ) ) as $p ) {
+			if ( 'class' === get_post_meta( $p->ID, '_goonj_pricing_type', true ) && '' === get_post_meta( $p->ID, '_goonj_group_unit', true ) ) {
+				update_post_meta( $p->ID, '_goonj_group_unit', 'per month' );
+			}
+		}
+		update_option( 'goonj_db_version', '1.0.1' );
+	}
+}
+add_action( 'admin_init', 'goonj_migrate', 20 );
 
 /**
  * Flush rewrites once after theme updates that change CPT slugs.

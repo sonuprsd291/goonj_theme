@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'GOONJ_VERSION', '1.0.0' );
+define( 'GOONJ_VERSION', '1.0.1' );
 define( 'GOONJ_DIR', get_template_directory() );
 define( 'GOONJ_URI', get_template_directory_uri() );
 

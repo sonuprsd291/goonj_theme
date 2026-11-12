@@ -135,7 +135,7 @@ foreach ( $instructors as $ins ) {
 			<div class="format reveal">
 				<span class="format__icon"><?php goonj_e_icon( 'users' ); ?></span>
 				<h3><?php esc_html_e( 'Group classes', 'goonjtheme' ); ?></h3>
-				<p class="format__price"><small><?php esc_html_e( 'From', 'goonjtheme' ); ?></small> <strong>₹2,500</strong></p>
+				<p class="format__price"><small><?php esc_html_e( 'From', 'goonjtheme' ); ?></small> <strong>₹2,500</strong> <small><?php esc_html_e( '/ month', 'goonjtheme' ); ?></small></p>
 				<p><?php esc_html_e( 'Learn alongside up to 3 others. Great energy, great value, and you’ll jam together.', 'goonjtheme' ); ?></p>
 				<ul class="checklist">
 					<li><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Max 4 students per batch', 'goonjtheme' ); ?></li>

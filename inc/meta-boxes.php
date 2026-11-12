@@ -78,7 +78,7 @@ function goonj_course_box( $post ) {
 			<div class="goonj-pricing goonj-mb" data-type="class">
 				<p><label><?php esc_html_e( 'Group price (₹)', 'goonjtheme' ); ?></label><input type="number" min="0" name="goonj[group_price]" value="<?php echo esc_attr( $c['group_price'] ); ?>"></p>
 				<p><label><?php esc_html_e( 'Students per group', 'goonjtheme' ); ?></label><input type="number" min="1" name="goonj[group_size]" value="<?php echo esc_attr( $c['group_size'] ); ?>"></p>
-				<p><label><?php esc_html_e( 'Group price unit', 'goonjtheme' ); ?></label><input type="text" name="goonj[group_unit]" value="<?php echo esc_attr( $c['group_unit'] ); ?>" placeholder="e.g. per month"><span class="hint"><?php esc_html_e( 'Leave blank to show only "group of 4".', 'goonjtheme' ); ?></span></p>
+				<p><label><?php esc_html_e( 'Group price unit', 'goonjtheme' ); ?></label><input type="text" name="goonj[group_unit]" value="<?php echo esc_attr( $c['group_unit'] ); ?>" placeholder="per month"><span class="hint"><?php esc_html_e( 'Leave blank to show only "group of 4".', 'goonjtheme' ); ?></span></p>
 				<p><label><?php esc_html_e( 'Individual price (₹)', 'goonjtheme' ); ?></label><input type="number" min="0" name="goonj[individual_price]" value="<?php echo esc_attr( $c['individual_price'] ); ?>"></p>
 				<p><label><?php esc_html_e( 'Individual price unit', 'goonjtheme' ); ?></label><input type="text" name="goonj[individual_unit]" value="<?php echo esc_attr( $c['individual_unit'] ); ?>" placeholder="per class"></p>
 			</div>
