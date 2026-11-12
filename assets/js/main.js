@@ -20,6 +20,10 @@
 	var toggle = document.querySelector('[data-nav-toggle]');
 	if (toggle) {
 		var setNav = function (open) {
+			if (open && header) {
+				// Start the menu right under the header, wherever it is (admin bar, scrolled, etc.).
+				document.documentElement.style.setProperty('--nav-top', Math.max(0, header.getBoundingClientRect().bottom) + 'px');
+			}
 			document.body.classList.toggle('nav-open', open);
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 		};
