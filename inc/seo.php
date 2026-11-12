@@ -24,6 +24,15 @@ function goonj_meta_description() {
 		$fee   = 'class' === $c['pricing_type'] ? sprintf( ' Group %s/month or 1-on-1 %s/class.', goonj_inr( $c['group_price'] ), goonj_inr( $c['individual_price'] ) ) : ( 'levels' === $c['pricing_type'] ? sprintf( ' Fees from %s.', $price['value'] ) : '' );
 		return sprintf( '%s%s at Goonj The Guitar Gurukul — online & offline.%s %s', $c['keyword'], goonj_loc(), $fee, $c['tagline'] );
 	}
+	if ( is_page( 'contact' ) ) {
+		return sprintf( 'Contact Goonj The Guitar Gurukul%s — call or WhatsApp %s, visit the studio, or book your first guitar, keyboard, vocal or DJ class online.', goonj_loc( ', %s' ), goonj_fmt_phone( goonj_opt( 'phone_1' ) ) );
+	}
+	if ( is_page( 'about' ) ) {
+		return sprintf( 'About Goonj The Guitar Gurukul%s: a small music school with certified mentors, batches of four and online or studio classes in guitar, keys, vocals, production and DJing.', goonj_loc( ' in %s' ) );
+	}
+	if ( is_home() ) {
+		return 'Guides on learning guitar, keyboard, singing, DJing and music production from the teachers at Goonj The Guitar Gurukul.';
+	}
 	if ( is_singular() ) {
 		$ex = get_the_excerpt();
 		return $ex ? $ex : wp_trim_words( wp_strip_all_tags( get_post_field( 'post_content', get_the_ID() ) ), 28, '' );

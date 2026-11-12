@@ -9,13 +9,17 @@ get_header();
 $terms = get_terms( array( 'taxonomy' => 'course_category', 'hide_empty' => true ) );
 ?>
 
-<section class="page-hero">
-	<div class="container">
-		<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Courses', 'goonjtheme' ); ?></p>
-		<h1 class="page-hero__title"><?php echo esc_html( sprintf( 'Music courses & fees%s', goonj_loc() ) ); ?></h1>
-		<p class="page-hero__lead"><?php esc_html_e( 'Every course runs online and offline. Learn in a small group or one-on-one, and we’ll help you choose the right instrument.', 'goonjtheme' ); ?></p>
+<section class="page-hero page-hero--media">
+	<div class="container page-hero__split">
+		<div class="page-hero__text">
+			<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Courses', 'goonjtheme' ); ?></p>
+			<h1 class="page-hero__title"><?php echo esc_html( sprintf( 'Music courses & fees%s', goonj_loc() ) ); ?></h1>
+			<p class="page-hero__lead"><?php esc_html_e( 'Every course runs online and offline. Learn in a small group or one-on-one, and we’ll help you choose the right instrument.', 'goonjtheme' ); ?></p>
+		</div>
+		<figure class="page-hero__media">
+			<?php goonj_stock( 'class-guitar', 'Guitar class at Goonj', '', true, '(max-width: 720px) 92vw, 380px' ); ?>
+		</figure>
 	</div>
-	<div class="rings rings--hero" aria-hidden="true"><span></span><span></span><span></span></div>
 </section>
 
 <section class="section">

@@ -45,18 +45,40 @@ function goonj_setup() {
 add_action( 'after_setup_theme', 'goonj_setup' );
 
 /**
+ * Use the minified build (tools/build.js) when present, unless SCRIPT_DEBUG is on.
+ */
+function goonj_asset( $rel ) {
+	$min = preg_replace( '/\.(css|js)$/', '.min.$1', $rel );
+	if ( ! ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) && file_exists( GOONJ_DIR . '/assets/' . $min ) ) {
+		return GOONJ_URI . '/assets/' . $min;
+	}
+	return GOONJ_URI . '/assets/' . $rel;
+}
+
+function goonj_asset_ver( $rel ) {
+	$min = preg_replace( '/\.(css|js)$/', '.min.$1', $rel );
+	$file = file_exists( GOONJ_DIR . '/assets/' . $min ) ? $min : $rel;
+	return (string) filemtime( GOONJ_DIR . '/assets/' . $file );
+}
+
+/**
  * Assets: one CSS + one deferred JS, fonts preconnected.
  */
 function goonj_assets() {
-	wp_enqueue_style( 'goonj-main', GOONJ_URI . '/assets/css/main.css', array(), filemtime( GOONJ_DIR . '/assets/css/main.css' ) );
+	wp_enqueue_style( 'goonj-main', goonj_asset( 'css/main.css' ), array(), goonj_asset_ver( 'css/main.css' ) );
 	$preset = goonj_style();
-	wp_enqueue_style( 'goonj-preset', GOONJ_URI . '/assets/css/preset-' . $preset . '.css', array( 'goonj-main' ), filemtime( GOONJ_DIR . '/assets/css/preset-' . $preset . '.css' ) );
-	wp_enqueue_script( 'goonj-main', GOONJ_URI . '/assets/js/main.js', array(), filemtime( GOONJ_DIR . '/assets/js/main.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+	wp_enqueue_style( 'goonj-preset', goonj_asset( 'css/preset-' . $preset . '.css' ), array( 'goonj-main' ), goonj_asset_ver( 'css/preset-' . $preset . '.css' ) );
+	wp_enqueue_script( 'goonj-main', goonj_asset( 'js/main.js' ), array(), goonj_asset_ver( 'js/main.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 
 	if ( is_front_page() ) {
-		wp_enqueue_style( 'goonj-home', GOONJ_URI . '/assets/css/home.css', array( 'goonj-preset' ), filemtime( GOONJ_DIR . '/assets/css/home.css' ) );
-		wp_enqueue_script( 'goonj-home', GOONJ_URI . '/assets/js/home.js', array(), filemtime( GOONJ_DIR . '/assets/js/home.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+		wp_enqueue_style( 'goonj-home', goonj_asset( 'css/home.css' ), array( 'goonj-preset' ), goonj_asset_ver( 'css/home.css' ) );
+		wp_enqueue_script( 'goonj-home', goonj_asset( 'js/home.js' ), array(), goonj_asset_ver( 'js/home.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
+
+	if ( ! is_user_logged_in() ) {
+		wp_dequeue_style( 'dashicons' );
+	}
+	wp_dequeue_script( 'wp-embed' );
 
 	// Block styles are only needed on regular pages/posts that use the editor.
 	if ( is_front_page() || is_post_type_archive( array( 'course', 'instructor' ) ) || is_singular( array( 'course', 'instructor' ) ) ) {

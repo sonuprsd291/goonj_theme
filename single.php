@@ -27,12 +27,16 @@ while ( have_posts() ) :
 	<section class="section">
 		<div class="container container--narrow">
 			<div class="prose prose--lg">
-				<?php
-				if ( has_post_thumbnail() ) {
-					the_post_thumbnail( 'large' );
-				}
-				the_content();
-				?>
+				<figure class="post-cover">
+					<?php
+					if ( has_post_thumbnail() ) {
+						the_post_thumbnail( 'large', array( 'class' => 'photo', 'fetchpriority' => 'high' ) );
+					} else {
+						goonj_stock( goonj_post_photo( get_the_ID() ), '', '', true, '(max-width: 720px) 92vw, 760px' );
+					}
+					?>
+				</figure>
+				<?php the_content(); ?>
 			</div>
 			<aside class="post-cta">
 				<h2 class="h3"><?php esc_html_e( 'Ready to start learning?', 'goonjtheme' ); ?></h2>

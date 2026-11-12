@@ -169,6 +169,21 @@
 		window.open('https://wa.me/' + num + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
 	});
 
+	/* Map facade: load Google Maps only when asked ---------------------- */
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest('[data-map-load]');
+		if (!btn) return;
+		var box = btn.closest('[data-map]');
+		var f = document.createElement('iframe');
+		f.src = box.getAttribute('data-map');
+		f.title = 'Map to the Goonj studio';
+		f.loading = 'lazy';
+		f.referrerPolicy = 'no-referrer-when-downgrade';
+		f.allowFullscreen = true;
+		box.appendChild(f);
+		track('map_open');
+	});
+
 	/* Copy link ----------------------------------------------------------- */
 	document.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-copy]');

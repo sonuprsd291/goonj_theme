@@ -9,12 +9,16 @@ get_header();
 $instructors = get_posts( array( 'post_type' => 'instructor', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) );
 ?>
 
-<section class="page-hero">
-	<div class="container">
-		<p class="eyebrow eyebrow--light"><?php esc_html_e( 'About Goonj', 'goonjtheme' ); ?></p>
-		<h1 class="page-hero__title"><?php echo wp_kses( __( 'Music that <em>echoes</em> long after class ends.', 'goonjtheme' ), array( 'em' => array() ) ); ?></h1>
+<section class="page-hero page-hero--media">
+	<div class="container page-hero__split">
+		<div class="page-hero__text">
+			<p class="eyebrow eyebrow--light"><?php esc_html_e( 'About Goonj', 'goonjtheme' ); ?></p>
+			<h1 class="page-hero__title"><?php echo wp_kses( __( 'Music that <em>echoes</em> long after class ends.', 'goonjtheme' ), array( 'em' => array() ) ); ?></h1>
+		</div>
+		<figure class="page-hero__media">
+			<?php goonj_stock( 'studio-wide', 'The Goonj studio in Palam, Delhi', '', true, '(max-width: 720px) 92vw, 380px' ); ?>
+		</figure>
 	</div>
-	<div class="rings rings--hero" aria-hidden="true"><span></span><span></span><span></span></div>
 </section>
 
 <section class="section">
@@ -30,6 +34,16 @@ $instructors = get_posts( array( 'post_type' => 'instructor', 'numberposts' => -
 				the_content();
 			endwhile;
 			?>
+		</div>
+	</div>
+</section>
+
+<section class="section section--photos">
+	<div class="container">
+		<div class="photo-row">
+			<figure><?php goonj_stock( 'studio-wide', 'The Goonj practice room', '', false, '(max-width: 720px) 80vw, 33vw' ); ?><figcaption><?php esc_html_e( 'The practice room', 'goonjtheme' ); ?></figcaption></figure>
+			<figure><?php goonj_stock( 'class-guitar', 'A guitar class at Goonj', '', false, '(max-width: 720px) 80vw, 33vw' ); ?><figcaption><?php esc_html_e( 'In class', 'goonjtheme' ); ?></figcaption></figure>
+			<figure><?php goonj_stock( 'studio-front', 'Posters of guitar legends on the studio wall', '', false, '(max-width: 720px) 80vw, 33vw' ); ?><figcaption><?php esc_html_e( 'Our wall of legends', 'goonjtheme' ); ?></figcaption></figure>
 		</div>
 	</div>
 </section>

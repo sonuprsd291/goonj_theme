@@ -63,7 +63,7 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 				<span class="hm-guitar__hint"><?php esc_html_e( 'Go on, strum it. Hover or tap the strings.', 'goonjtheme' ); ?></span>
 				<span class="hm-guitar__hint hm-guitar__hint--touch"><?php esc_html_e( 'Tap a string to play it.', 'goonjtheme' ); ?></span>
 				<button class="hm-sound" type="button" data-sound aria-pressed="false">
-					<span class="hm-sound__dot" aria-hidden="true"></span><span data-sound-label><?php esc_html_e( 'Sound off', 'goonjtheme' ); ?></span>
+					<span class="hm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span data-sound-label><?php esc_html_e( 'Sound off', 'goonjtheme' ); ?></span>
 				</button>
 			</figcaption>
 			<div class="fretboard" data-fretboard role="img" aria-label="<?php esc_attr_e( 'A playable guitar neck', 'goonjtheme' ); ?>">
@@ -326,7 +326,7 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 			</a>
 		</div>
 		<?php if ( goonj_opt( 'map_embed' ) ) : ?>
-			<div class="hm-visit__map"><iframe src="<?php echo esc_url( goonj_opt( 'map_embed' ) ); ?>" title="<?php esc_attr_e( 'Map to the Goonj studio', 'goonjtheme' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+			<div class="hm-visit__map"><?php goonj_map(); ?></div>
 		<?php endif; ?>
 	</div>
 </section>
@@ -356,6 +356,13 @@ if ( $latest ) :
 			<div class="hm-posts">
 				<?php foreach ( $latest as $lp ) : ?>
 					<a class="hm-post" href="<?php echo esc_url( get_permalink( $lp ) ); ?>">
+						<span class="hm-post__img">
+							<?php if ( has_post_thumbnail( $lp ) ) : ?>
+								<?php echo get_the_post_thumbnail( $lp, 'goonj-card', array( 'class' => 'photo', 'loading' => 'lazy' ) ); ?>
+							<?php else : ?>
+								<?php goonj_stock( goonj_post_photo( $lp->ID ), '', '', false, '(max-width: 720px) 92vw, 360px' ); ?>
+							<?php endif; ?>
+						</span>
 						<span class="hm-post__title"><?php echo esc_html( get_the_title( $lp ) ); ?></span>
 						<span class="hm-post__excerpt"><?php echo esc_html( get_the_excerpt( $lp ) ); ?></span>
 					</a>

@@ -8,13 +8,17 @@
 get_header();
 ?>
 
-<section class="page-hero">
-	<div class="container">
-		<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Contact', 'goonjtheme' ); ?></p>
-		<h1 class="page-hero__title"><?php esc_html_e( 'Let’s find your sound', 'goonjtheme' ); ?></h1>
-		<p class="page-hero__lead"><?php esc_html_e( 'Call, WhatsApp or send an enquiry. We usually reply the same day.', 'goonjtheme' ); ?></p>
+<section class="page-hero page-hero--media">
+	<div class="container page-hero__split">
+		<div class="page-hero__text">
+			<p class="eyebrow eyebrow--light"><?php esc_html_e( 'Contact', 'goonjtheme' ); ?></p>
+			<h1 class="page-hero__title"><?php esc_html_e( 'Let’s find your sound', 'goonjtheme' ); ?></h1>
+			<p class="page-hero__lead"><?php esc_html_e( 'Call, WhatsApp or send an enquiry. We usually reply the same day.', 'goonjtheme' ); ?></p>
+		</div>
+		<figure class="page-hero__media">
+			<?php goonj_stock( 'studio-corner', 'Guitar and amp in the Goonj studio', '', true, '(max-width: 720px) 92vw, 380px' ); ?>
+		</figure>
 	</div>
-	<div class="rings rings--hero" aria-hidden="true"><span></span><span></span><span></span></div>
 </section>
 
 <section class="section" id="enquiry">
@@ -79,7 +83,7 @@ get_header();
 
 <?php if ( goonj_opt( 'map_embed' ) ) : ?>
 	<section class="map-wrap">
-		<iframe src="<?php echo esc_url( goonj_opt( 'map_embed' ) ); ?>" title="<?php esc_attr_e( 'Studio location', 'goonjtheme' ); ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+		<?php goonj_map( 'map-facade--wide' ); ?>
 	</section>
 <?php endif; ?>
 

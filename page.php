@@ -10,7 +10,7 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 	?>
-	<section class="page-hero page-hero--compact">
+	<section class="page-hero page-hero--compact page-hero--staff">
 		<div class="container">
 			<h1 class="page-hero__title"><?php the_title(); ?></h1>
 		</div>

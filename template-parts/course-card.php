@@ -19,7 +19,7 @@ $cats  = $terms && ! is_wp_error( $terms ) ? implode( ' ', wp_list_pluck( $terms
 				<?php if ( $c['offline'] ) : ?><span class="tag"><?php esc_html_e( 'Offline', 'goonjtheme' ); ?></span><?php endif; ?>
 			</span>
 		</div>
-		<h3 class="course-card__title"><?php the_title(); ?></h3>
+		<h2 class="course-card__title"><?php the_title(); ?></h2>
 		<?php if ( $c['tagline'] ) : ?>
 			<p class="course-card__tagline"><?php echo esc_html( $c['tagline'] ); ?></p>
 		<?php endif; ?>

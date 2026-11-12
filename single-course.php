@@ -15,7 +15,7 @@ while ( have_posts() ) :
 	$url   = get_permalink();
 	?>
 
-	<section class="page-hero page-hero--course">
+	<section class="page-hero page-hero--course page-hero--media">
 		<div class="container page-hero__grid">
 			<div>
 				<nav class="crumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'goonjtheme' ); ?>">
@@ -39,14 +39,14 @@ while ( have_posts() ) :
 					<?php if ( $c['instrument'] ) : ?><li><button type="button" class="link-btn" data-open-instrument data-instrument="<?php echo esc_attr( $title ); ?>"><?php goonj_e_icon( 'check' ); ?><?php esc_html_e( 'Help choosing an instrument', 'goonjtheme' ); ?></button></li><?php endif; ?>
 				</ul>
 			</div>
-			<div class="page-hero__icon" aria-hidden="true">
-				<div class="rings rings--sm"><span></span><span></span><span></span></div>
+			<figure class="page-hero__media page-hero__media--course">
 				<?php if ( has_post_thumbnail() ) : ?>
-					<?php the_post_thumbnail( 'goonj-card', array( 'class' => 'page-hero__img' ) ); ?>
+					<?php the_post_thumbnail( 'large', array( 'class' => 'photo', 'fetchpriority' => 'high', 'loading' => 'eager', 'sizes' => '(max-width: 720px) 92vw, 380px' ) ); ?>
 				<?php else : ?>
-					<?php goonj_e_icon( $c['icon'], 'icon icon--xl' ); ?>
+					<?php goonj_stock( goonj_course_photo( $c['icon'] ), get_the_title() . ' class at Goonj', '', true, '(max-width: 720px) 92vw, 380px' ); ?>
 				<?php endif; ?>
-			</div>
+				<span class="page-hero__badge" aria-hidden="true"><?php goonj_e_icon( $c['icon'] ); ?></span>
+			</figure>
 		</div>
 	</section>
 

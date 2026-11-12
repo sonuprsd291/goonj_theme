@@ -404,12 +404,16 @@ function goonj_photo( $slot, $size = 'large', $class = '', $eager = false ) {
 	$defaults = goonj_default_photos();
 	if ( isset( $defaults[ $slot ] ) ) {
 		$base = GOONJ_URI . '/assets/img/' . $defaults[ $slot ][0];
+		$dim = goonj_photo_dims( $defaults[ $slot ][0] );
 		printf(
-			'<img class="%1$s" src="%2$s-800.webp" srcset="%2$s-480.webp 480w, %2$s-800.webp 765w" sizes="(max-width: 720px) 80vw, 40vw" alt="%3$s" loading="%4$s" decoding="async">',
+			'<img class="%1$s" src="%2$s-720.webp" srcset="%2$s-400.webp 400w, %2$s-560.webp 560w, %2$s-720.webp 720w" sizes="(max-width: 720px) 90vw, 45vw" width="%5$d" height="%6$d" alt="%3$s" loading="%4$s" decoding="async"%7$s>',
 			esc_attr( trim( 'photo ' . $class ) ),
 			esc_url( $base ),
 			esc_attr( $defaults[ $slot ][1] ),
-			esc_attr( $load )
+			esc_attr( $load ),
+			(int) $dim[0],
+			(int) $dim[1],
+			$eager ? ' fetchpriority="high"' : ''
 		);
 		return;
 	}
@@ -434,8 +438,17 @@ function goonj_has_photo( $slot, $include_default = true ) {
  * Brand logo image (light version for dark backgrounds).
  */
 function goonj_logo_img( $variant = 'light', $type = 'header', $class = '' ) {
-	$file = 'logo' . ( 'light' === $variant ? '-light' : '' ) . ( 'header' === $type ? '-header' : '' ) . '.webp';
-	printf( '<img class="%s" src="%s" alt="%s" decoding="async">', esc_attr( $class ), esc_url( GOONJ_URI . '/assets/img/' . $file ), esc_attr__( 'Goonj The Guitar Gurukul', 'goonjtheme' ) );
+	$file = 'logo' . ( 'light' === $variant ? '-light' : '' ) . ( 'header' === $type ? '-header' : '' ) . '.png';
+	$dims = 'header' === $type ? array( 220, 140 ) : array( 400, 315 );
+	printf(
+		'<img class="%s" src="%s" width="%d" height="%d" alt="%s" decoding="async"%s>',
+		esc_attr( $class ),
+		esc_url( GOONJ_URI . '/assets/img/' . $file ),
+		(int) $dims[0],
+		(int) $dims[1],
+		esc_attr__( 'Goonj The Guitar Gurukul', 'goonjtheme' ),
+		'header' === $type ? ' fetchpriority="high"' : ' loading="lazy"'
+	);
 }
 
 /**
@@ -464,4 +477,83 @@ function goonj_reviews() {
 		}
 	}
 	return $out;
+}
+
+/**
+ * Google Map behind a click-to-load facade (saves ~600 KB of map scripts on page load).
+ */
+function goonj_map( $class = '' ) {
+	$src = goonj_opt( 'map_embed' );
+	if ( ! $src ) {
+		return;
+	}
+	?>
+	<div class="map-facade <?php echo esc_attr( $class ); ?>" data-map="<?php echo esc_url( $src ); ?>">
+		<span class="map-facade__grid" aria-hidden="true"></span>
+		<span class="map-facade__pin" aria-hidden="true"><?php goonj_e_icon( 'pin' ); ?></span>
+		<span class="map-facade__label"><?php echo esc_html( 'Goonj The Guitar Gurukul' . goonj_loc( ', %s' ) ); ?></span>
+		<span class="map-facade__actions">
+			<button type="button" class="btn btn--dark btn--sm" data-map-load><?php esc_html_e( 'Show map', 'goonjtheme' ); ?></button>
+			<a class="btn btn--ghost btn--sm" href="<?php echo esc_url( goonj_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'directions' ); ?> <?php esc_html_e( 'Directions', 'goonjtheme' ); ?></a>
+		</span>
+	</div>
+	<?php
+}
+
+/**
+ * Default photo for a course (until it has its own featured image).
+ */
+function goonj_course_photo( $icon ) {
+	$map = array(
+		'guitar'          => 'class-guitar',
+		'electric-guitar' => 'studio-corner',
+		'ukulele'         => 'class-guitar',
+		'theory'          => 'studio-front',
+		'keyboard'        => 'studio-wide',
+		'piano'           => 'studio-wide',
+		'vocal'           => 'studio-front',
+		'production'      => 'studio-corner',
+		'dj'              => 'studio-front',
+	);
+	return isset( $map[ $icon ] ) ? $map[ $icon ] : 'studio-wide';
+}
+
+/**
+ * Default photo for a blog post without a featured image.
+ */
+function goonj_post_photo( $post_id ) {
+	$pool = array( 'class-guitar', 'studio-wide', 'studio-corner', 'studio-front' );
+	return $pool[ $post_id % count( $pool ) ];
+}
+
+/**
+ * Pixel size of bundled photos (720px variant), for width/height attributes.
+ */
+function goonj_photo_dims( $base ) {
+	$dims = array(
+		'class-guitar'  => array( 720, 960 ),
+		'studio-wide'   => array( 720, 960 ),
+		'studio-front'  => array( 720, 960 ),
+		'studio-corner' => array( 450, 450 ),
+	);
+	return isset( $dims[ $base ] ) ? $dims[ $base ] : array( 720, 960 );
+}
+
+/**
+ * Bundled photo by name (page heroes, blog fallbacks, about page).
+ */
+function goonj_stock( $base, $alt = '', $class = '', $eager = false, $sizes = '(max-width: 720px) 90vw, 40vw' ) {
+	$url = GOONJ_URI . '/assets/img/' . $base;
+	$dim = goonj_photo_dims( $base );
+	printf(
+		'<img class="%1$s" src="%2$s-720.webp" srcset="%2$s-400.webp 400w, %2$s-560.webp 560w, %2$s-720.webp 720w" sizes="%3$s" width="%4$d" height="%5$d" alt="%6$s" decoding="async" loading="%7$s"%8$s>',
+		esc_attr( trim( 'photo ' . $class ) ),
+		esc_url( $url ),
+		esc_attr( $sizes ),
+		(int) $dim[0],
+		(int) $dim[1],
+		esc_attr( $alt ),
+		$eager ? 'eager' : 'lazy',
+		$eager ? ' fetchpriority="high"' : ''
+	);
 }
