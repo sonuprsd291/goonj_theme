@@ -174,10 +174,12 @@
 		var btn = e.target.closest('[data-map-load]');
 		if (!btn) return;
 		var box = btn.closest('[data-map]');
+		if (!box || box.classList.contains('is-loaded') || box.querySelector('iframe')) return;
+		box.classList.add('is-loaded');
+		btn.disabled = true;
 		var f = document.createElement('iframe');
 		f.src = box.getAttribute('data-map');
 		f.title = 'Map to the Goonj studio';
-		f.loading = 'lazy';
 		f.referrerPolicy = 'no-referrer-when-downgrade';
 		f.allowFullscreen = true;
 		box.appendChild(f);

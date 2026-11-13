@@ -1200,3 +1200,6 @@ body { letter-spacing: -.005em; }
 	.photo-row figure, .photo-row figure:first-child { flex: 0 0 78%; aspect-ratio: 4 / 4.4; scroll-snap-align: start; }
 }
 .site-footer .brand__img--footer { width: 190px; height: auto; }
+/* Once the map is loaded, only the map shows */
+.map-facade.is-loaded > *:not(iframe) { visibility: hidden; }
+.map-facade iframe { z-index: 2; }
