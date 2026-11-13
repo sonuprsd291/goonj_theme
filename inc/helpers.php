@@ -557,3 +557,58 @@ function goonj_stock( $base, $alt = '', $class = '', $eager = false, $sizes = '(
 		$eager ? ' fetchpriority="high"' : ''
 	);
 }
+
+/**
+ * YouTube ID (and whether it is a Short) from any YouTube URL.
+ */
+function goonj_youtube_id( $url ) {
+	if ( preg_match( '~(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/|v/))([A-Za-z0-9_-]{11})~', (string) $url, $m ) ) {
+		return array( 'id' => $m[1], 'short' => false !== strpos( $url, '/shorts/' ) );
+	}
+	return null;
+}
+
+/**
+ * Videos from Customizer. Optional filter by teacher ID.
+ */
+function goonj_videos( $teacher_id = 0 ) {
+	$out = array();
+	for ( $i = 1; $i <= 8; $i++ ) {
+		$yt = goonj_youtube_id( get_theme_mod( 'goonj_video_' . $i . '_url' ) );
+		if ( ! $yt ) {
+			continue;
+		}
+		$t = (int) get_theme_mod( 'goonj_video_' . $i . '_teacher' );
+		if ( $teacher_id && $t !== (int) $teacher_id ) {
+			continue;
+		}
+		$out[] = array(
+			'id'      => $yt['id'],
+			'short'   => $yt['short'],
+			'title'   => get_theme_mod( 'goonj_video_' . $i . '_title' ) ? get_theme_mod( 'goonj_video_' . $i . '_title' ) : __( 'Goonj class video', 'goonjtheme' ),
+			'type'    => 'tutor' === get_theme_mod( 'goonj_video_' . $i . '_type' ) ? 'tutor' : 'student',
+			'teacher' => $t ? get_the_title( $t ) : '',
+		);
+	}
+	return $out;
+}
+
+/**
+ * Click-to-play YouTube tile (no YouTube scripts until play is pressed).
+ */
+function goonj_video_tile( $v, $class = '' ) {
+	$thumb = 'https://i.ytimg.com/vi/' . $v['id'] . '/' . ( $v['short'] ? 'oar2.jpg' : 'hqdefault.jpg' );
+	?>
+	<figure class="vid <?php echo $v['short'] ? 'vid--short' : ''; ?> <?php echo esc_attr( $class ); ?>" data-video="<?php echo esc_attr( $v['id'] ); ?>" data-type="<?php echo esc_attr( $v['type'] ); ?>">
+		<button type="button" class="vid__play" data-video-play aria-label="<?php echo esc_attr( sprintf( /* translators: %s: title */ __( 'Play video: %s', 'goonjtheme' ), $v['title'] ) ); ?>">
+			<img class="vid__thumb" src="<?php echo esc_url( $thumb ); ?>" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.f){this.style.display='none'}else{this.dataset.f=1;this.src='https://i.ytimg.com/vi/<?php echo esc_attr( $v['id'] ); ?>/hqdefault.jpg'}">
+			<span class="vid__pick" aria-hidden="true"><svg viewBox="0 0 24 26"><path d="M12 1C18.6 1 23 3.6 23 8.2 23 14.4 16.6 22.6 12 25 7.4 22.6 1 14.4 1 8.2 1 3.6 5.4 1 12 1z"/><path class="vid__tri" d="M9.5 7.5v9l7-4.5z"/></svg></span>
+			<span class="vid__tag"><?php echo esc_html( 'tutor' === $v['type'] ? __( 'Teacher', 'goonjtheme' ) : __( 'Student session', 'goonjtheme' ) ); ?></span>
+		</button>
+		<figcaption>
+			<strong><?php echo esc_html( $v['title'] ); ?></strong>
+			<?php if ( $v['teacher'] ) : ?><span><?php echo esc_html( 'with ' . $v['teacher'] ); ?></span><?php endif; ?>
+		</figcaption>
+	</figure>
+	<?php
+}

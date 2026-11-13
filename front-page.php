@@ -239,6 +239,53 @@ $notes = array( 'E', 'B', 'G', 'D', 'A', 'E' );
 	</div>
 </section>
 
+<?php
+$videos = goonj_videos();
+if ( $videos ) :
+	$types = array_unique( wp_list_pluck( $videos, 'type' ) );
+	?>
+	<section class="hm-sec hm-videos" id="videos">
+		<div class="container">
+			<div class="hm-head">
+				<div>
+					<h2><?php esc_html_e( 'Watch a class', 'goonjtheme' ); ?></h2>
+					<p><?php esc_html_e( 'Real lessons with our students, and our teachers playing.', 'goonjtheme' ); ?></p>
+				</div>
+				<?php if ( goonj_opt( 'youtube' ) ) : ?>
+					<a class="hm-link hm-link--yt" href="<?php echo esc_url( goonj_opt( 'youtube' ) ); ?>" target="_blank" rel="noopener"><?php goonj_e_icon( 'youtube' ); ?> <?php esc_html_e( 'Our YouTube channel', 'goonjtheme' ); ?></a>
+				<?php endif; ?>
+			</div>
+			<?php if ( count( $types ) > 1 ) : ?>
+				<div class="hm-tabs" role="tablist" aria-label="<?php esc_attr_e( 'Filter videos', 'goonjtheme' ); ?>" data-vtabs>
+					<button type="button" role="tab" aria-selected="true" data-vtab="all"><?php esc_html_e( 'All', 'goonjtheme' ); ?></button>
+					<button type="button" role="tab" aria-selected="false" data-vtab="student"><?php esc_html_e( 'Student sessions', 'goonjtheme' ); ?></button>
+					<button type="button" role="tab" aria-selected="false" data-vtab="tutor"><?php esc_html_e( 'Teachers', 'goonjtheme' ); ?></button>
+				</div>
+			<?php endif; ?>
+			<div data-vpanel>
+				<?php
+				$wide   = array_values( array_filter( $videos, function ( $v ) { return ! $v['short']; } ) );
+				$shorts = array_values( array_filter( $videos, function ( $v ) { return $v['short']; } ) );
+				?>
+				<?php if ( $wide ) : ?>
+					<div class="vids<?php echo count( $wide ) >= 3 ? ' vids--feature' : ''; ?>">
+						<?php foreach ( $wide as $n => $v ) : ?>
+							<?php goonj_video_tile( $v, 0 === $n && count( $wide ) >= 3 ? 'vid--feature' : '' ); ?>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+				<?php if ( $shorts ) : ?>
+					<div class="vids vids--shorts">
+						<?php foreach ( $shorts as $v ) : ?>
+							<?php goonj_video_tile( $v ); ?>
+						<?php endforeach; ?>
+					</div>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>
+
 <section class="hm-sec">
 	<div class="container">
 		<div class="hm-head">

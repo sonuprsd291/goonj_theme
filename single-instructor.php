@@ -46,6 +46,22 @@ while ( have_posts() ) :
 		</div>
 	</section>
 
+	<?php $ivids = goonj_videos( get_the_ID() ); ?>
+	<?php if ( $ivids ) : ?>
+		<section class="section">
+			<div class="container">
+				<div class="section__head">
+					<h2 class="section__title"><?php /* translators: %s: name */ printf( esc_html__( 'Watch %s', 'goonjtheme' ), esc_html( get_the_title() ) ); ?></h2>
+				</div>
+				<div class="vids vids--mixed">
+					<?php foreach ( $ivids as $v ) : ?>
+						<?php goonj_video_tile( $v ); ?>
+					<?php endforeach; ?>
+				</div>
+			</div>
+		</section>
+	<?php endif; ?>
+
 	<?php if ( $courses ) : ?>
 		<section class="section section--tint">
 			<div class="container">

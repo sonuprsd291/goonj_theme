@@ -62,6 +62,22 @@ function goonj_customize_register( $wp_customize ) {
 		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'goonj_img_' . $slot, array( 'label' => $cfg[0], 'section' => 'goonj_photos', 'mime_type' => 'image' ) ) );
 	}
 
+	$wp_customize->add_section( 'goonj_videos', array( 'title' => __( 'YouTube videos', 'goonjtheme' ), 'panel' => 'goonj_panel', 'priority' => 3, 'description' => __( 'Paste YouTube links (normal videos or Shorts). The video section appears on the home page once one link is added. Videos load only when someone presses play, so they don’t slow the site down.', 'goonjtheme' ) ) );
+	$teachers = array( '' => __( '— None —', 'goonjtheme' ) );
+	foreach ( get_posts( array( 'post_type' => 'instructor', 'numberposts' => -1, 'orderby' => 'menu_order', 'order' => 'ASC' ) ) as $t ) {
+		$teachers[ $t->ID ] = $t->post_title;
+	}
+	for ( $i = 1; $i <= 8; $i++ ) {
+		$wp_customize->add_setting( 'goonj_video_' . $i . '_url', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp_customize->add_control( 'goonj_video_' . $i . '_url', array( /* translators: %d: number */ 'label' => sprintf( __( 'Video %d — YouTube link', 'goonjtheme' ), $i ), 'section' => 'goonj_videos', 'type' => 'url' ) );
+		$wp_customize->add_setting( 'goonj_video_' . $i . '_title', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( 'goonj_video_' . $i . '_title', array( /* translators: %d: number */ 'label' => sprintf( __( 'Video %d — title', 'goonjtheme' ), $i ), 'section' => 'goonj_videos', 'type' => 'text' ) );
+		$wp_customize->add_setting( 'goonj_video_' . $i . '_type', array( 'default' => 'student', 'sanitize_callback' => function ( $v ) { return 'tutor' === $v ? 'tutor' : 'student'; } ) );
+		$wp_customize->add_control( 'goonj_video_' . $i . '_type', array( /* translators: %d: number */ 'label' => sprintf( __( 'Video %d — type', 'goonjtheme' ), $i ), 'section' => 'goonj_videos', 'type' => 'select', 'choices' => array( 'student' => __( 'Student learning session', 'goonjtheme' ), 'tutor' => __( 'Teacher performance / lesson', 'goonjtheme' ) ) ) );
+		$wp_customize->add_setting( 'goonj_video_' . $i . '_teacher', array( 'default' => '', 'sanitize_callback' => 'absint' ) );
+		$wp_customize->add_control( 'goonj_video_' . $i . '_teacher', array( /* translators: %d: number */ 'label' => sprintf( __( 'Video %d — teacher (also shows on their profile)', 'goonjtheme' ), $i ), 'section' => 'goonj_videos', 'type' => 'select', 'choices' => $teachers ) );
+	}
+
 	$wp_customize->add_section( 'goonj_reviews', array( 'title' => __( 'Student reviews', 'goonjtheme' ), 'panel' => 'goonj_panel', 'priority' => 3, 'description' => __( 'Copy real reviews from your Google Business Profile (with the reviewer’s first name). The section appears on the home page once at least one review is filled in.', 'goonjtheme' ) ) );
 	for ( $i = 1; $i <= 6; $i++ ) {
 		$wp_customize->add_setting( 'goonj_review_' . $i . '_name', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );

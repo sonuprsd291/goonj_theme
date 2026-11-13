@@ -186,6 +186,31 @@
 		track('map_open');
 	});
 
+	/* YouTube tiles: swap thumbnail for the player on first press -------- */
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest('[data-video-play]');
+		if (!btn) return;
+		var tile = btn.closest('[data-video]');
+		if (!tile || tile.classList.contains('is-playing')) return;
+		tile.classList.add('is-playing');
+		var f = document.createElement('iframe');
+		f.src = 'https://www.youtube-nocookie.com/embed/' + tile.getAttribute('data-video') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+		f.title = btn.getAttribute('aria-label') || 'YouTube video';
+		f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+		f.allowFullscreen = true;
+		btn.replaceWith(f);
+		track('video_play', { video_id: tile.getAttribute('data-video') });
+	});
+	document.addEventListener('click', function (e) {
+		var t = e.target.closest('[data-vtab]');
+		if (!t) return;
+		var wrap = t.closest('[data-vtabs]');
+		var f = t.getAttribute('data-vtab');
+		wrap.querySelectorAll('[data-vtab]').forEach(function (b) { b.setAttribute('aria-selected', b === t ? 'true' : 'false'); });
+		var panel = wrap.parentNode.querySelector('[data-vpanel]');
+		panel.querySelectorAll('[data-video]').forEach(function (v) { v.hidden = !(f === 'all' || v.getAttribute('data-type') === f); });
+	});
+
 	/* Copy link ----------------------------------------------------------- */
 	document.addEventListener('click', function (e) {
 		var b = e.target.closest('[data-copy]');

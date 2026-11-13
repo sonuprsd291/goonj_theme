@@ -1203,3 +1203,64 @@ body { letter-spacing: -.005em; }
 /* Once the map is loaded, only the map shows */
 .map-facade.is-loaded > *:not(iframe) { visibility: hidden; }
 .map-facade iframe { z-index: 2; }
+
+/* ==========================================================================
+   YouTube videos (click-to-play)
+   ========================================================================== */
+.vids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.vid { margin: 0; display: grid; gap: 10px; }
+.vid[hidden] { display: none; }
+.vids--feature .vid--feature { grid-column: span 2; grid-row: span 2; }
+.vids--feature { align-items: stretch; }
+.vids--feature .vid--feature { grid-template-rows: 1fr auto; }
+.vids--feature .vid--feature .vid__play, .vids--feature .vid--feature iframe { aspect-ratio: auto; height: 100%; min-height: 280px; }
+.vid__thumb { color: transparent; }
+.vids--shorts { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); margin-top: 16px; }
+.vids--shorts .vid__play, .vids--shorts iframe { max-height: none; }
+.vids--mixed { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.vid__play, .vid iframe {
+	position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 18px; overflow: hidden; cursor: pointer;
+	background: radial-gradient(80% 80% at 50% 40%, var(--ink-3), var(--ink));
+}
+.vid--short .vid__play, .vid--short iframe { aspect-ratio: 9 / 16; max-height: 560px; }
+.vid__thumb { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease), filter .3s; }
+.vid__play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--ink) 70%, transparent)); }
+.vid__play:hover .vid__thumb { transform: scale(1.03); filter: brightness(.9); }
+.vid__pick { position: absolute; left: 50%; top: 50%; z-index: 1; width: 64px; height: 70px; transform: translate(-50%, -50%); transition: transform .25s var(--ease); filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
+.vid--feature .vid__pick { width: 86px; height: 94px; }
+.vid__pick svg { width: 100%; height: 100%; }
+.vid__pick path { fill: var(--gold); }
+.vid__pick .vid__tri { fill: var(--ink); }
+.vid__play:hover .vid__pick { transform: translate(-50%, -50%) scale(1.08) rotate(-6deg); }
+.vid__tag { position: absolute; left: 12px; bottom: 12px; z-index: 1; padding: 5px 11px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: #fff; background: color-mix(in srgb, var(--ink) 65%, transparent); backdrop-filter: blur(6px); }
+.vid figcaption { display: grid; gap: 2px; }
+.vid figcaption strong { font-size: 1rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; }
+.vid--feature figcaption strong { font-size: 1.2rem; }
+.vid figcaption span { font-size: .86rem; color: var(--muted); }
+.vid.is-playing iframe { cursor: auto; }
+
+.hm-videos { background: var(--ink); color: var(--on-dark); }
+.hm-videos .hm-head h2 { color: #fff; }
+.hm-videos .hm-head p { color: var(--on-dark-2); margin-top: 6px; }
+.hm-videos .vid figcaption strong { color: #fff; }
+.hm-videos .vid figcaption span { color: var(--on-dark-3); }
+.hm-videos .hm-tabs { background: color-mix(in srgb, var(--on-dark) 8%, transparent); border-color: color-mix(in srgb, var(--on-dark) 14%, transparent); }
+.hm-videos .hm-tabs button { color: var(--on-dark-2); }
+.hm-videos .hm-tabs button[aria-selected="true"] { background: var(--gold); color: var(--ink); box-shadow: none; }
+.hm-link--yt { display: inline-flex; align-items: center; gap: 8px; }
+.hm-link--yt .icon { color: #ff0033; }
+
+@media (max-width: 900px) {
+	.vids { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.vids--feature .vid--feature { grid-column: 1 / -1; grid-row: auto; }
+	.vids--feature .vid--feature .vid__play, .vids--feature .vid--feature iframe { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
+}
+@media (max-width: 720px) {
+	.vids { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 6px; scrollbar-width: none; }
+	.vids::-webkit-scrollbar { display: none; }
+	.vid { flex: 0 0 82%; scroll-snap-align: start; }
+	.vid--short { flex-basis: 56%; }
+	.vids--shorts { margin-top: 12px; }
+	.vid__pick { width: 54px; height: 60px; }
+	.vid--feature .vid__pick { width: 62px; height: 68px; }
+}
