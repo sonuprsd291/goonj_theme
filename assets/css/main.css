@@ -146,7 +146,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 	transition: background-color .3s;
 }
 .site-header.is-scrolled { border-color: var(--line-dark); }
-.site-header.is-scrolled::before, .nav-open .site-header::before { background: color-mix(in srgb, var(--ink) 97%, transparent); }
+.site-header.is-scrolled::before, .nav-open .site-header::before { background: var(--ink); }
 .admin-bar .site-header { top: 32px; }
 @media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
 @media (max-width: 600px) { .admin-bar .site-header { top: 0; } }
@@ -903,7 +903,17 @@ body { letter-spacing: -.005em; }
 		border-radius: 18px; border: 1px solid rgba(255, 255, 255, .08);
 		background: color-mix(in srgb, var(--ink) 72%, transparent);
 	}
-	.site-header.is-scrolled::before { background: color-mix(in srgb, var(--ink) 90%, transparent); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .45); }
+	.site-header::before {
+		transition: inset .35s var(--ease), border-radius .35s var(--ease), background-color .3s, box-shadow .3s, border-color .3s;
+	}
+	/* On scroll: the floating pill grows into a solid, full-width bar. */
+	.site-header.is-scrolled::before {
+		inset: 0; border-radius: 0; border-color: transparent; border-bottom-color: rgba(255, 255, 255, .08);
+		background: var(--ink); backdrop-filter: none; -webkit-backdrop-filter: none;
+		box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .5);
+	}
+	.site-header__inner { transition: transform .35s var(--ease); }
+	.site-header.is-scrolled .site-header__inner { transform: translateY(-5px); }
 	.site-header__inner { min-height: 64px; padding-inline: calc(var(--gutter) + 14px) calc(var(--gutter) + 8px); }
 	.hero, .h-hero { margin-top: -74px; }
 }
